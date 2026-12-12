@@ -415,6 +415,51 @@ function ImportedSectionTratamentosParaRostoE() {
 }
 
 function ImportedSectionResultadosReais() {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const offsetRef = useRef(0);
+  const dragStartRef = useRef<{ x: number; offset: number } | null>(null);
+  const [offset, setOffset] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [dragging, setDragging] = useState(false);
+
+  useEffect(() => {
+    if (paused || dragging || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let frame = 0;
+    let previous = performance.now();
+    const animate = (now: number) => {
+      const elapsed = Math.min(50, now - previous);
+      previous = now;
+      const track = trackRef.current;
+      const halfway = track ? track.scrollWidth / 2 : 0;
+      let next = offsetRef.current - elapsed * 0.03;
+      if (halfway > 0 && next <= -halfway) next += halfway;
+      offsetRef.current = next;
+      setOffset(next);
+      frame = requestAnimationFrame(animate);
+    };
+    frame = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(frame);
+  }, [paused, dragging]);
+
+  const startDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (event.button !== 0) return;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    dragStartRef.current = { x: event.clientX, offset: offsetRef.current };
+    setDragging(true);
+  };
+  const moveDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const start = dragStartRef.current;
+    if (!start) return;
+    const next = start.offset + event.clientX - start.x;
+    offsetRef.current = next;
+    setOffset(next);
+  };
+  const endDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
+    dragStartRef.current = null;
+    setDragging(false);
+  };
+
   return (
     <section className={"\x73croll-mt-24 pb-16 md:pb-24"} id="resultados-reais" aria-label="Resultados reais">
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
@@ -427,7 +472,7 @@ function ImportedSectionResultadosReais() {
       <div className="reveal-group">
         <div className="relative">
           <div className="overflow-hidden">
-            <div className={"flex w-max cursor-grab touch-pan-y will-change-transform select-none \x64ata-[\x64ragging=\x74rue]:\x63ursor-grabbing"} style={{ transform: "translate3d(-5071.52px, 0px, 0px)" }}>
+            <div ref={trackRef} className={"flex w-max cursor-grab touch-pan-y will-change-transform select-none \x64ata-[\x64ragging=\x74rue]:\x63ursor-grabbing"} data-dragging={dragging} style={{ transform: `translate3d(${offset}px, 0px, 0px)` }} onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={endDrag}>
               <div className="flex shrink-0">
                 <figure className={"reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden \x62g-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"} style={{ "--reveal-delay": "0ms" } as CSSProperties}>
                   <img className="pointer-events-none size-full object-cover" src="/site-assets/5c73ae3cb8be7aa3.jpg" alt="Avaliação clínica facial individualizada em consultório" loading="lazy" width="1104" height="1472" draggable="false" />
@@ -594,10 +639,9 @@ function ImportedSectionResultadosReais() {
               </div>
             </div>
           </div>
-          <BookingButton className={"absolute flex size-8 cursor-pointer items-center justify-center rounded-full \x62order \x62order-border \x62g-card/\x385 text-foreground \x62ackdrop-blur-md transition-colors duration-200 \x68over:\x62g-card \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x6dotion-reduce:\x68idden top-3 right-3 sm:top-5 sm:right-5"} type="button" aria-label="Pausar galeria de fotos">
+          <BookingButton className={"absolute flex size-8 cursor-pointer items-center justify-center rounded-full \x62order \x62order-border \x62g-card/\x385 text-foreground \x62ackdrop-blur-md transition-colors duration-200 \x68over:\x62g-card \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x6dotion-reduce:\x68idden top-3 right-3 sm:top-5 sm:right-5"} type="button" aria-label={paused ? "Retomar galeria de fotos" : "Pausar galeria de fotos"} onClick={() => setPaused((value) => !value)}>
             <svg className="size-3.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <rect x="14" y="3" width="5" height="18" rx="1" />
-              <rect x="5" y="3" width="5" height="18" rx="1" />
+              {paused ? <path d="m6 3 14 9-14 9V3Z" /> : <><rect x="14" y="3" width="5" height="18" rx="1" /><rect x="5" y="3" width="5" height="18" rx="1" /></>}
             </svg>
           </BookingButton>
         </div>
