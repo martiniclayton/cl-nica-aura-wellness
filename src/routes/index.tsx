@@ -12,7 +12,16 @@ import { createFileRoute } from "@tanstack/react-router";
 import capturedCSS from "../styles/site.css?raw";
 
 export const Route = createFileRoute("/")({
-  head: () => ({ meta: [{ title: "Clínica Aura — Naturalidade, cuidado e precisão em cada detalhe" }] }),
+  head: () => ({
+    meta: [
+      { title: "Clínica Aura — Naturalidade, cuidado e precisão em cada detalhe" },
+      { name: "description", content: "Medicina estética em São Paulo com avaliação individualizada, tratamentos faciais e corporais e resultados naturais." },
+      { property: "og:title", content: "Clínica Aura — Naturalidade, cuidado e precisão" },
+      { property: "og:description", content: "Conheça a Clínica Aura, seus tratamentos e agende uma avaliação individualizada com a Dra. Helena Vasconcelos." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   staticData: { importedDocument: { html: { "lang": "pt-BR" }, body: {  } } },
   component: Index,
 });
