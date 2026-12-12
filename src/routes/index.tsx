@@ -958,6 +958,7 @@ function ImportedSectionConheAACl() {
           </ul>
         </div>
       </div>
+      {lightboxIndex !== null && <ClinicLightbox index={lightboxIndex} onChange={setLightboxIndex} onClose={closeLightbox} />}
     </section>
   );
 }
@@ -1568,6 +1569,63 @@ function BookingDialog({ initialTreatment, onClose }: { initialTreatment: string
         </button>
       </div>
     </>
+  );
+}
+
+function ClinicLightbox({ index, onChange, onClose }: { index: number; onChange: (index: number) => void; onClose: () => void }) {
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const photo = CLINIC_PHOTOS[index] || CLINIC_PHOTOS[0];
+  const previous = () => onChange((index - 1 + CLINIC_PHOTOS.length) % CLINIC_PHOTOS.length);
+  const next = () => onChange((index + 1) % CLINIC_PHOTOS.length);
+
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeRef.current?.focus();
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+      if (event.key === "ArrowLeft") previous();
+      if (event.key === "ArrowRight") next();
+      if (event.key === "Tab") {
+        const controls = Array.from(document.querySelectorAll<HTMLElement>('[role="dialog"] button'));
+        const first = controls[0];
+        const last = controls.at(-1);
+        if (!first || !last) return;
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  });
+
+  return (
+    <div role="dialog" aria-modal="true" aria-labelledby="clinic-lightbox-title" className="fixed inset-0 z-50 flex animate-in fade-in-0 flex-col bg-black text-primary-foreground outline-hidden" tabIndex={-1}>
+      <div className="flex items-center justify-between gap-4 px-5 py-4 sm:px-8">
+        <span data-testid="lightbox-counter" className="text-sm font-medium tracking-[0.08em]">{String(index + 1).padStart(2, "0")} / {String(CLINIC_PHOTOS.length).padStart(2, "0")}</span>
+        <button ref={closeRef} type="button" aria-label="Fechar" onClick={onClose} className="flex size-11 cursor-pointer items-center justify-center rounded-full border border-primary-foreground/30 transition-colors duration-200 hover:bg-primary-foreground/10 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-foreground">
+          <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+        </button>
+      </div>
+      <div className="relative flex min-h-0 flex-1 items-center justify-center px-4 sm:px-20">
+        <img key={photo.src} src={photo.src} alt={photo.alt} width="1600" height="1200" className="max-h-full w-auto max-w-full animate-in rounded-[14px] object-contain fade-in-0 duration-300" />
+        <button type="button" aria-label="Foto anterior" onClick={previous} className="absolute top-1/2 left-3 flex size-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-card text-foreground shadow-sm transition-colors duration-200 hover:bg-card/85 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-foreground sm:left-5">
+          <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+        </button>
+        <button type="button" aria-label="Próxima foto" onClick={next} className="absolute top-1/2 right-3 flex size-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-card text-foreground shadow-sm transition-colors duration-200 hover:bg-card/85 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-foreground sm:right-5">
+          <svg className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+        </button>
+      </div>
+      <h2 id="clinic-lightbox-title" className="px-5 py-5 text-center text-base font-normal sm:px-8">{photo.name}</h2>
+    </div>
   );
 }
 
