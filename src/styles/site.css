@@ -1552,4 +1552,302 @@
   box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--primary);
 }
 
+/* Clínica Aura — clean, welcoming clinical direction. */
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.9851 0 0);
+  --foreground: oklch(0.23158 0.00381 286.1);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.38732 0.06424 220.08);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.97 0.005 220.08);
+  --secondary-foreground: var(--primary);
+  --muted: oklch(0.97 0.005 220.08);
+  --muted-foreground: oklch(0.44186 0.01462 285.79);
+  --accent: oklch(0.96 0.012 220.08);
+  --accent-foreground: var(--primary);
+  --border: oklch(0.91973 0.00403 286.32);
+  --input: var(--border);
+  --ring: var(--primary);
+  --rating: var(--primary);
+  --cta: oklch(0.71541 0.0924 75.26);
+  --cta-foreground: oklch(0.23158 0.00381 286.1);
+  --shadow-soft: 0 12px 36px -24px oklch(0.38732 0.06424 220.08 / 0.24);
+  --scrim-soft: linear-gradient(to top, oklch(0.38732 0.06424 220.08 / 0.9), oklch(0.38732 0.06424 220.08 / 0.66));
+  --scrim-strong: linear-gradient(to top, oklch(0.38732 0.06424 220.08 / 0.92), oklch(0.38732 0.06424 220.08 / 0.74));
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.type-display,
+.type-headline,
+.type-statement {
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.type-display {
+  font-size: clamp(2.5rem, 2rem + 2.2vw, 4rem);
+  line-height: 1.08;
+}
+
+.type-headline {
+  font-size: clamp(2rem, 1.65rem + 1.35vw, 3rem);
+  line-height: 1.14;
+}
+
+.type-statement {
+  line-height: 1.35;
+}
+
+.type-title {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.type-body {
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.type-small {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.type-eyebrow {
+  letter-spacing: 0.16em;
+}
+
+.booking-cta {
+  border: 1px solid transparent;
+  background: var(--cta);
+  color: var(--cta-foreground);
+  box-shadow: 0 10px 26px -18px color-mix(in oklab, var(--cta) 80%, transparent);
+  font-weight: 600;
+  backdrop-filter: none;
+}
+
+.booking-cta:hover {
+  border-color: transparent;
+  background: color-mix(in oklab, var(--cta) 91%, var(--primary));
+  color: var(--cta-foreground);
+  box-shadow: 0 14px 30px -18px color-mix(in oklab, var(--cta) 88%, transparent);
+}
+
+.site-header > div {
+  border-radius: 16px;
+}
+
+.site-header.top-0 > div {
+  border-radius: 0 0 16px 16px;
+}
+
+.site-header nav a {
+  font-weight: 500;
+}
+
+.hero-section {
+  background: var(--background);
+}
+
+.hero-visual {
+  min-height: 390px;
+}
+
+.hero-visual video {
+  object-position: 64% 42%;
+}
+
+#resultados,
+#procedimentos,
+#quem-cuida,
+#clinica,
+#depoimentos,
+#faq,
+#localizacao {
+  padding-block: 5rem;
+}
+
+#procedimentos ul[data-filter] {
+  align-items: stretch;
+}
+
+#procedimentos ul[data-filter] > li,
+#procedimentos ul[data-filter] > li > div {
+  height: 100%;
+}
+
+#procedimentos article {
+  aspect-ratio: auto;
+  min-height: 0;
+  height: 100%;
+  justify-content: flex-start;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+}
+
+#procedimentos article > img {
+  position: relative;
+  inset: auto;
+  z-index: 0;
+  width: 100%;
+  height: 250px;
+  aspect-ratio: 4 / 3;
+  flex-shrink: 0;
+}
+
+#procedimentos article > .bg-scrim-card {
+  display: none;
+}
+
+#procedimentos article > span.type-eyebrow {
+  z-index: 2;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--primary);
+  box-shadow: none;
+}
+
+#procedimentos article > div:last-child {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  padding: 1.75rem;
+  color: var(--foreground);
+}
+
+#procedimentos article .type-title {
+  color: var(--primary);
+  font-size: 1.25rem;
+}
+
+#procedimentos article p {
+  color: var(--muted-foreground);
+}
+
+#procedimentos article .booking-cta {
+  align-self: flex-start;
+  margin-top: auto;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+#resultados-reais figure {
+  margin-right: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-soft);
+}
+
+#quem-cuida dd {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+#quem-cuida .aspect-\[4\/5\],
+#conheca button[aria-label^="Ampliar foto:"],
+#localizacao iframe,
+main figure.rounded-\[20px\],
+main div.rounded-\[20px\],
+footer > div {
+  border-radius: 16px;
+}
+
+#sobre-clinica ul[aria-label="Diferenciais da clínica"] {
+  align-self: start;
+  padding: 0.5rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+}
+
+#clinica ol {
+  gap: 1.25rem;
+}
+
+#clinica ol > li {
+  padding: 1.75rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--background);
+  box-shadow: var(--shadow-soft);
+}
+
+#clinica ol > li > .type-eyebrow {
+  color: var(--primary);
+}
+
+#depoimentos article,
+#depoimentos .lg\:shrink-0 {
+  border-color: var(--border);
+  box-shadow: var(--shadow-soft);
+}
+
+#depoimentos blockquote {
+  font-weight: 400;
+}
+
+#faq button[aria-expanded] {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.booking-dialog {
+  box-shadow: 0 28px 80px -32px color-mix(in oklab, var(--primary) 45%, transparent);
+}
+
+.booking-dialog input,
+.booking-dialog select,
+.booking-dialog textarea {
+  border-radius: 8px;
+}
+
+@media (min-width: 64rem) {
+  #resultados,
+  #procedimentos,
+  #quem-cuida,
+  #clinica,
+  #depoimentos,
+  #faq,
+  #localizacao {
+    padding-block: 7rem;
+  }
+
+  .hero-visual {
+    min-height: 600px;
+  }
+}
+
+@media (max-width: 40rem) {
+  .type-display {
+    font-size: clamp(2.35rem, 10vw, 3rem);
+  }
+
+  #procedimentos article > img {
+    height: 230px;
+  }
+
+  #procedimentos article > div:last-child {
+    padding: 1.5rem;
+  }
+}
+
 

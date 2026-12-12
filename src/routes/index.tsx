@@ -86,11 +86,11 @@ function ImportedHeader() {
   }, [menuOpen]);
 
   return (
-    <header data-import-menu-open={menuOpen ? "true" : undefined} className={"fixed z-40 transition-[top,left,right] duration-300 ease-calm \x69nset-x-3 top-3 \x73m:\x69nset-x-5 sm:top-5"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"inset-x-0\",\"top-0\"],\"removed\":[\"inset-x-3\",\"top-3\",\"sm:inset-x-5\",\"sm:top-5\"],\"threshold\":648},\"mobile\":{\"added\":[\"inset-x-0\",\"top-0\"],\"removed\":[\"inset-x-3\",\"top-3\",\"sm:inset-x-5\",\"sm:top-5\"],\"threshold\":633}}"}>
-      <div data-import-menu-open={menuOpen ? "true" : undefined} className={`mx-auto w-full max-w-[1400px] rounded-b-2xl border transition-[background-color,border-color,box-shadow,color] duration-300 ease-calm ${menuOpen ? "border-border/70 bg-background text-foreground shadow-[0_10px_30px_-18px_color-mix(in_oklab,var(--primary)_35%,transparent)] backdrop-blur-md" : "border-transparent bg-transparent text-primary-foreground"}`} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"border-border/70\",\"bg-background/75\",\"text-foreground\",\"shadow-[0_10px_30px_-18px_color-mix(in_oklab,var(--primary)_35%,transparent)]\",\"backdrop-blur-md\"],\"removed\":[\"border-transparent\",\"bg-transparent\",\"text-primary-foreground\"],\"threshold\":648},\"mobile\":{\"added\":[\"border-border/70\",\"bg-background/75\",\"text-foreground\",\"shadow-[0_10px_30px_-18px_color-mix(in_oklab,var(--primary)_35%,transparent)]\",\"backdrop-blur-md\"],\"removed\":[\"border-transparent\",\"bg-transparent\",\"text-primary-foreground\"],\"threshold\":633}}"}>
+    <header data-import-menu-open={menuOpen ? "true" : undefined} className={"site-header fixed z-40 transition-[top,left,right] duration-300 ease-calm \x69nset-x-3 top-3 \x73m:\x69nset-x-5 sm:top-5"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"inset-x-0\",\"top-0\"],\"removed\":[\"inset-x-3\",\"top-3\",\"sm:inset-x-5\",\"sm:top-5\"],\"threshold\":24},\"mobile\":{\"added\":[\"inset-x-0\",\"top-0\"],\"removed\":[\"inset-x-3\",\"top-3\",\"sm:inset-x-5\",\"sm:top-5\"],\"threshold\":24}}"}>
+      <div data-import-menu-open={menuOpen ? "true" : undefined} className={`mx-auto w-full max-w-[1400px] rounded-b-2xl border transition-[background-color,border-color,box-shadow,color] duration-300 ease-calm ${menuOpen ? "border-border/70 bg-background text-foreground shadow-[0_10px_30px_-18px_color-mix(in_oklab,var(--primary)_35%,transparent)] backdrop-blur-md" : "border-transparent bg-transparent text-foreground"}`} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"border-border/70\",\"bg-background/75\",\"text-foreground\",\"shadow-[0_10px_30px_-18px_color-mix(in_oklab,var(--primary)_35%,transparent)]\",\"backdrop-blur-md\"],\"removed\":[\"border-transparent\",\"bg-transparent\",\"text-primary-foreground\"],\"threshold\":24},\"mobile\":{\"added\":[\"border-border/70\",\"bg-background/75\",\"text-foreground\",\"shadow-[0_10px_30px_-18px_color-mix(in_oklab,var(--primary)_35%,transparent)]\",\"backdrop-blur-md\"],\"removed\":[\"border-transparent\",\"bg-transparent\",\"text-primary-foreground\"],\"threshold\":24}}"}>
         <div className="grid h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 sm:px-7 xl:grid-cols-[auto_minmax(0,1fr)_auto]">
           <a className={"flex w-fit items-center \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x75nderline"} href="#inicio">
-            <img data-import-menu-open={menuOpen ? "true" : undefined} className={`h-8 w-auto max-w-[140px] transition-[filter] duration-300 ${menuOpen ? "" : "brightness-0 invert"}`} src="/site-assets/c853c2c20642cf47-63743d8649b573a84f634811b3831880.png" alt="Clínica Aura" data-site-import-scroll-header={"{\"desktop\":{\"added\":[],\"removed\":[\"brightness-0\",\"invert\"],\"threshold\":648},\"mobile\":{\"added\":[],\"removed\":[\"brightness-0\",\"invert\"],\"threshold\":633}}"} />
+            <img data-import-menu-open={menuOpen ? "true" : undefined} className="h-8 w-auto max-w-[140px] transition-[filter] duration-300" src="/site-assets/c853c2c20642cf47-63743d8649b573a84f634811b3831880.png" alt="Clínica Aura" data-site-import-scroll-header={"{\"desktop\":{\"added\":[],\"removed\":[\"brightness-0\",\"invert\"],\"threshold\":24},\"mobile\":{\"added\":[],\"removed\":[\"brightness-0\",\"invert\"],\"threshold\":24}}"} />
           </a>
           <nav className={"hidden \x78l:\x62lock"} aria-label="Navegação principal">
             <ul className="flex items-center justify-center gap-6">
@@ -169,19 +169,22 @@ function ImportedSectionNaturalidadeCuidadoEPrecis() {
   }, [playing]);
 
   return (
-    <section className="px-3 pt-3 sm:px-5 sm:pt-5">
-      <div className="relative isolate mx-auto flex h-[calc(100svh-1.5rem)] max-h-[820px] min-h-[560px] w-full max-w-[1400px] flex-col items-center justify-center overflow-hidden rounded-[20px] sm:h-[calc(100svh-2.5rem)]">
-        <video ref={videoRef} data-manual-playback className={"absolute inset-0 -z-20 size-full object-cover hero-zoom \x6fbject-[\x364%\x5f42%]"} style={{ transform: "scale(1)" }} src="/site-assets/3f999a39259719f0.mp4" poster="/site-assets/527788bc489303a4.jpg" muted loop playsInline preload="auto" aria-label="Paciente recebendo procedimento facial em clínica de estética." />
-        <BookingButton className={"absolute right-3 bottom-3 z-10 flex size-8 cursor-pointer items-center justify-center rounded-full \x62order \x62order-border \x62g-card/\x385 text-foreground \x62ackdrop-blur-md transition-colors duration-200 \x68over:\x62g-card \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x66ocus-visible:\x6futline-hidden sm:right-5 sm:bottom-5"} type="button" aria-label={playing ? "Pausar vídeo" : "Reproduzir vídeo"} onClick={() => setPlaying((value) => !value)}>
-          <svg className="size-3.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            {playing ? <><rect x="14" y="3" width="5" height="18" rx="1" /><rect x="5" y="3" width="5" height="18" rx="1" /></> : <path d="m6 3 14 9-14 9V3Z" />}
-          </svg>
-        </BookingButton>
-        <div className={"\x62g-scrim-hero absolute inset-0 -z-10"} aria-hidden="true" />
-        <div className="flex max-w-3xl flex-col items-center gap-7 px-6 pt-16 text-center sm:gap-8 sm:px-9">
-          <span className={"type-eyebrow hero-rise \x74ext-primary-foreground/\x385"} style={{ "--reveal-delay": "150ms", transform: "translateY(0px)", opacity: "1" } as CSSProperties}>Clínica Aura</span>
-          <h1 className="type-display hero-rise text-primary-foreground" style={{ "--reveal-delay": "300ms", transform: "translateY(0px)", opacity: "1" } as CSSProperties}>Naturalidade, cuidado e precisão em cada detalhe</h1>
-          <BookingButton className={"inline-flex h-12 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-7 text-sm font-medium tracking-[0.01em] transition-[background-color,color,border-color,transform,box-shadow] duration-200 ease-calm \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x66ocus-visible:\x72ing-offset-background \x61ctive:\x73cale-[\x30.\x398] \x64isabled:\x70ointer-events-none disabled:opacity-50 \x62order \x62order-black/\x310 \x62g-white/\x375 text-neutral-900 \x73hadow-sm \x62ackdrop-blur-md \x68over:\x62g-white/\x390 hero-rise"} style={{ "--reveal-delay": "450ms", transform: "translateY(0px)", opacity: "1" } as CSSProperties} type="button">Agendar avaliação</BookingButton>
+    <section className="hero-section px-5 pt-28 pb-16 sm:px-8 sm:pt-32 md:pb-24" aria-labelledby="hero-title">
+      <div className="mx-auto grid w-full max-w-[1200px] items-center gap-10 lg:grid-cols-12 lg:gap-16">
+        <div className="flex max-w-2xl flex-col items-start gap-6 lg:col-span-6">
+          <span className="type-eyebrow hero-rise text-primary" style={{ "--reveal-delay": "150ms", transform: "translateY(0px)", opacity: "1" } as CSSProperties}>Clínica Aura · Medicina estética</span>
+          <h1 id="hero-title" className="type-display hero-rise text-primary" style={{ "--reveal-delay": "300ms", transform: "translateY(0px)", opacity: "1" } as CSSProperties}>Naturalidade, cuidado e precisão em cada detalhe</h1>
+          <p className="type-body hero-rise max-w-xl text-muted-foreground" style={{ "--reveal-delay": "375ms", transform: "translateY(0px)", opacity: "1" } as CSSProperties}>Atendimento humanizado e tecnologia avançada para cuidar de você com segurança, precisão e resultados naturais.</p>
+          <BookingButton className="hero-rise mt-2 inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full px-7 text-sm font-semibold tracking-[0.01em] whitespace-nowrap transition-[background-color,color,border-color,transform,box-shadow] duration-200 ease-calm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.98]" style={{ "--reveal-delay": "450ms", transform: "translateY(0px)", opacity: "1" } as CSSProperties} type="button">Agendar avaliação</BookingButton>
+          <p className="hero-rise text-sm font-medium text-muted-foreground" style={{ "--reveal-delay": "525ms", transform: "translateY(0px)", opacity: "1" } as CSSProperties}>Avaliação individualizada · Atendimento com hora marcada</p>
+        </div>
+        <div className="hero-visual relative isolate w-full overflow-hidden rounded-[16px] border border-border bg-muted shadow-soft lg:col-span-6">
+          <video ref={videoRef} data-manual-playback className="hero-zoom absolute inset-0 size-full object-cover" style={{ transform: "scale(1)" }} src="/site-assets/3f999a39259719f0.mp4" poster="/site-assets/527788bc489303a4.jpg" muted loop playsInline preload="auto" aria-label="Paciente recebendo procedimento facial em clínica de estética." />
+          <BookingButton className="absolute right-4 bottom-4 z-10 flex size-10 cursor-pointer items-center justify-center rounded-full border border-border bg-card/85 text-foreground shadow-sm backdrop-blur-md transition-colors duration-200 hover:bg-card focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:outline-hidden" type="button" aria-label={playing ? "Pausar vídeo" : "Reproduzir vídeo"} onClick={() => setPlaying((value) => !value)}>
+            <svg className="size-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              {playing ? <><rect x="14" y="3" width="5" height="18" rx="1" /><rect x="5" y="3" width="5" height="18" rx="1" /></> : <path d="m6 3 14 9-14 9V3Z" />}
+            </svg>
+          </BookingButton>
         </div>
       </div>
     </section>
@@ -1434,7 +1437,7 @@ function BookingProvider({ children }: { children: ReactNode }) {
   );
 }
 
-function BookingButton({ children, onClick, ref, ...props }: ComponentPropsWithRef<"button">) {
+function BookingButton({ children, className, onClick, ref, ...props }: ComponentPropsWithRef<"button">) {
   const context = useContext(BookingContext);
   const label = props["aria-label"];
   const treatment = typeof label === "string" && label.startsWith("Agendar avaliação para ")
@@ -1446,6 +1449,8 @@ function BookingButton({ children, onClick, ref, ...props }: ComponentPropsWithR
     <button
       ref={ref}
       {...props}
+      className={[className, isBooking && "booking-cta"].filter(Boolean).join(" ")}
+      data-booking-cta={isBooking ? "true" : undefined}
       onClick={(event) => {
         onClick?.(event);
         if (isBooking && !event.defaultPrevented) context?.openBooking(treatment);
@@ -1520,24 +1525,24 @@ function BookingDialog({ initialTreatment, onClose }: { initialTreatment: string
     window.open(`https://wa.me/5511999990000?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
   };
 
-  const inputClass = "h-12 w-full rounded-xl border border-input bg-card px-4 text-[0.9375rem] font-normal text-foreground transition-colors duration-150 placeholder:text-muted-foreground/70 focus:border-foreground focus:outline-hidden focus-visible:ring-2 focus-visible:ring-ring/15 aria-invalid:border-destructive";
+  const inputClass = "h-12 w-full rounded-[8px] border border-input bg-card px-4 text-base font-normal text-foreground transition-colors duration-150 placeholder:text-muted-foreground/70 focus:border-primary focus:outline-hidden focus-visible:ring-2 focus-visible:ring-ring/15 aria-invalid:border-destructive";
   const periodClass = (active: boolean) => `h-10 cursor-pointer rounded-full border px-5 text-sm font-medium transition-colors duration-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${active ? "border-primary bg-primary text-primary-foreground" : "border-input text-muted-foreground hover:border-foreground hover:text-foreground"}`;
 
   return (
     <>
-      <div className="fixed inset-0 z-50 bg-black/80 animate-in fade-in-0" aria-hidden="true" onClick={onClose} />
+      <div className="fixed inset-0 z-50 bg-primary/40 backdrop-blur-sm animate-in fade-in-0" aria-hidden="true" onClick={onClose} />
       <div
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="booking-title"
         aria-describedby="booking-description"
-        className="fixed left-[50%] top-[50%] z-50 grid max-h-[92dvh] w-[calc(100%-2rem)] max-w-lg translate-x-[-50%] translate-y-[-50%] gap-0 overflow-y-auto rounded-[20px] border border-border bg-card p-6 shadow-lg animate-in fade-in-0 zoom-in-95 duration-200 sm:p-9"
+        className="booking-dialog fixed left-[50%] top-[50%] z-50 grid max-h-[92dvh] w-[calc(100%-2rem)] max-w-lg translate-x-[-50%] translate-y-[-50%] gap-0 overflow-y-auto rounded-[16px] border border-border bg-card p-6 shadow-lg animate-in fade-in-0 zoom-in-95 duration-200 sm:p-9"
         tabIndex={-1}
       >
         <div className="flex flex-col gap-2 space-y-0 pr-8 text-left sm:text-left">
           <span className="type-eyebrow text-muted-foreground">Avaliação individualizada</span>
-          <h2 id="booking-title" className="text-2xl font-light tracking-tight sm:text-[1.75rem]">Agendar avaliação</h2>
+          <h2 id="booking-title" className="font-display text-2xl font-semibold tracking-[-0.02em] text-primary sm:text-[1.75rem]">Agendar avaliação</h2>
           <p id="booking-description" className="type-small text-sm text-muted-foreground">Preencha seus dados e continue pelo WhatsApp da clínica para confirmar o horário.</p>
         </div>
         <form noValidate className="mt-7 flex flex-col gap-5" onSubmit={submit}>
@@ -1603,7 +1608,7 @@ function BookingDialog({ initialTreatment, onClose }: { initialTreatment: string
               onChange={(event) => setNotes(event.target.value)}
             />
           </div>
-          <button type="submit" className="mt-1 inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-7 text-sm font-medium tracking-[0.01em] whitespace-nowrap text-primary-foreground transition-colors duration-200 hover:bg-primary/85 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">Continuar no WhatsApp</button>
+          <button type="submit" data-booking-cta="true" className="booking-cta mt-1 inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full px-7 text-sm font-semibold tracking-[0.01em] whitespace-nowrap transition-[background-color,color,border-color,transform,box-shadow] duration-200 hover:bg-cta/90 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">Continuar no WhatsApp</button>
         </form>
         <button type="button" onClick={onClose} className="absolute top-4 right-4 cursor-pointer rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:outline-hidden focus:ring-2 focus:ring-ring focus:ring-offset-2">
           <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
