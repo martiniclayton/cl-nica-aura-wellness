@@ -1580,7 +1580,7 @@ function BookingDialog({ initialTreatment, onClose }: { initialTreatment: string
 
 function ClinicLightbox({ index, onChange, onClose }: { index: number; onChange: (index: number) => void; onClose: () => void }) {
   const closeRef = useRef<HTMLButtonElement>(null);
-  const photo = CLINIC_PHOTOS[index] || CLINIC_PHOTOS[0];
+  const photo = CLINIC_PHOTOS[index] || CLINIC_PHOTOS[0]!;
   const previous = () => onChange((index - 1 + CLINIC_PHOTOS.length) % CLINIC_PHOTOS.length);
   const next = () => onChange((index + 1) % CLINIC_PHOTOS.length);
 
