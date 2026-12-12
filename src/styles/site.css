@@ -1532,4 +1532,24 @@
   }
 }
 
+/* Interactive states restored from the source page. */
+#procedimentos ul[data-filter="Facial"] > li:nth-child(n + 4),
+#procedimentos ul[data-filter="Corporal"] > li:nth-child(-n + 3) {
+  display: none;
+}
+
+#conheca ul[aria-label="Miniaturas"] > li > button {
+  opacity: 0.55;
+  box-shadow: none;
+}
+
+#conheca ul[aria-label="Miniaturas"] > li > button:hover,
+#conheca ul[aria-label="Miniaturas"] > li > button[aria-current="true"] {
+  opacity: 1;
+}
+
+#conheca ul[aria-label="Miniaturas"] > li > button[aria-current="true"] {
+  box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--primary);
+}
+
 
