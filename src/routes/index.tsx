@@ -1177,6 +1177,223 @@ function ImportedFooter() {
 }
 
 
+const DEFAULT_TREATMENT = "Ainda não sei — quero orientação";
+const TREATMENTS = [
+  DEFAULT_TREATMENT,
+  "Bioestimuladores de Colágeno",
+  "Harmonização Sutil",
+  "Toxina Botulínica",
+  "Bioestimulação Corporal",
+  "Ultrassom Microfocado",
+  "Revitalização e Drenagem",
+];
+
+type BookingContextValue = { openBooking: (treatment?: string) => void };
+const BookingContext = createContext<BookingContextValue | null>(null);
+
+function BookingProvider({ children }: { children: ReactNode }) {
+  const [booking, setBooking] = useState<{ open: boolean; treatment: string }>({
+    open: false,
+    treatment: DEFAULT_TREATMENT,
+  });
+  const openerRef = useRef<HTMLElement | null>(null);
+
+  const openBooking = (treatment?: string) => {
+    openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    setBooking({ open: true, treatment: treatment || DEFAULT_TREATMENT });
+  };
+  const closeBooking = () => {
+    setBooking((current) => ({ ...current, open: false }));
+    requestAnimationFrame(() => openerRef.current?.focus());
+  };
+
+  return (
+    <BookingContext.Provider value={{ openBooking }}>
+      {children}
+      {booking.open && <BookingDialog initialTreatment={booking.treatment} onClose={closeBooking} />}
+    </BookingContext.Provider>
+  );
+}
+
+function BookingButton({ children, onClick, ...props }: ButtonHTMLAttributes<HTMLButtonElement>) {
+  const context = useContext(BookingContext);
+  const label = props["aria-label"];
+  const treatment = typeof label === "string" && label.startsWith("Agendar avaliação para ")
+    ? label.replace("Agendar avaliação para ", "")
+    : undefined;
+  const isBooking = children === "Agendar avaliação" || label === "Agendar avaliação" || Boolean(treatment);
+
+  return (
+    <button
+      {...props}
+      onClick={(event) => {
+        onClick?.(event);
+        if (isBooking && !event.defaultPrevented) context?.openBooking(treatment);
+      }}
+    >
+      {children}
+    </button>
+  );
+}
+
+function BookingDialog({ initialTreatment, onClose }: { initialTreatment: string; onClose: () => void }) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const nameRef = useRef<HTMLInputElement>(null);
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [treatment, setTreatment] = useState(initialTreatment);
+  const [period, setPeriod] = useState("Manhã");
+  const [notes, setNotes] = useState("");
+  const [errors, setErrors] = useState<{ name?: string; phone?: string }>({});
+
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    nameRef.current?.focus();
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onClose();
+        return;
+      }
+      if (event.key !== "Tab" || !dialogRef.current) return;
+      const focusable = Array.from(
+        dialogRef.current.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])',
+        ),
+      );
+      const first = focusable[0];
+      const last = focusable.at(-1);
+      if (!first || !last) return;
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [onClose]);
+
+  const submit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const nextErrors: { name?: string; phone?: string } = {};
+    if (name.trim().length < 2) nextErrors.name = "Informe seu nome.";
+    const digits = phone.replace(/\D/g, "");
+    if (digits.length < 10 || digits.length > 11) nextErrors.phone = "Informe um telefone com DDD.";
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) return;
+
+    const message = [
+      "Olá, Clínica Aura! Gostaria de agendar uma avaliação.",
+      `Nome: ${name.trim()}`,
+      `WhatsApp: ${phone.trim()}`,
+      `Tratamento de interesse: ${treatment}`,
+      `Período preferido: ${period}`,
+      notes.trim() ? `Observações: ${notes.trim()}` : "",
+    ].filter(Boolean).join("\n");
+    window.open(`https://wa.me/5511999990000?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+  };
+
+  const inputClass = "h-12 w-full rounded-xl border border-input bg-card px-4 text-[0.9375rem] font-normal text-foreground transition-colors duration-150 placeholder:text-muted-foreground/70 focus:border-foreground focus:outline-hidden focus-visible:ring-2 focus-visible:ring-ring/15 aria-invalid:border-destructive";
+  const periodClass = (active: boolean) => `h-10 cursor-pointer rounded-full border px-5 text-sm font-medium transition-colors duration-200 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${active ? "border-primary bg-primary text-primary-foreground" : "border-input text-muted-foreground hover:border-foreground hover:text-foreground"}`;
+
+  return (
+    <>
+      <div className="fixed inset-0 z-50 bg-black/80 animate-in fade-in-0" aria-hidden="true" onClick={onClose} />
+      <div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="booking-title"
+        aria-describedby="booking-description"
+        className="fixed left-[50%] top-[50%] z-50 grid max-h-[92dvh] w-[calc(100%-2rem)] max-w-lg translate-x-[-50%] translate-y-[-50%] gap-0 overflow-y-auto rounded-[20px] border border-border bg-card p-6 shadow-lg animate-in fade-in-0 zoom-in-95 duration-200 sm:p-9"
+        tabIndex={-1}
+      >
+        <div className="flex flex-col gap-2 space-y-0 pr-8 text-left sm:text-left">
+          <span className="type-eyebrow text-muted-foreground">Avaliação individualizada</span>
+          <h2 id="booking-title" className="text-2xl font-light tracking-tight sm:text-[1.75rem]">Agendar avaliação</h2>
+          <p id="booking-description" className="type-small text-sm text-muted-foreground">Preencha seus dados e continue pelo WhatsApp da clínica para confirmar o horário.</p>
+        </div>
+        <form noValidate className="mt-7 flex flex-col gap-5" onSubmit={submit}>
+          <div className="flex flex-col gap-2">
+            <label htmlFor="booking-name" className="type-eyebrow text-muted-foreground">Nome</label>
+            <input
+              ref={nameRef}
+              id="booking-name"
+              name="name"
+              autoComplete="name"
+              maxLength={100}
+              placeholder="Como podemos chamar você?"
+              className={inputClass}
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+              aria-invalid={Boolean(errors.name)}
+              aria-describedby={errors.name ? "booking-name-error" : undefined}
+            />
+            {errors.name && <p id="booking-name-error" className="text-sm text-destructive">{errors.name}</p>}
+          </div>
+          <div className="flex flex-col gap-2">
+            <label htmlFor="booking-phone" className="type-eyebrow text-muted-foreground">WhatsApp</label>
+            <input
+              id="booking-phone"
+              name="phone"
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              maxLength={20}
+              placeholder="(11) 90000-0000"
+              className={inputClass}
+              value={phone}
+              onChange={(event) => setPhone(event.target.value)}
+              aria-invalid={Boolean(errors.phone)}
+              aria-describedby={errors.phone ? "booking-phone-error" : undefined}
+            />
+            {errors.phone && <p id="booking-phone-error" className="text-sm text-destructive">{errors.phone}</p>}
+          </div>
+          <div className="flex flex-col gap-2">
+            <label htmlFor="booking-treatment" className="type-eyebrow text-muted-foreground">Tratamento de interesse</label>
+            <select id="booking-treatment" className={`${inputClass} cursor-pointer appearance-none pr-10`} value={treatment} onChange={(event) => setTreatment(event.target.value)}>
+              {TREATMENTS.map((item) => <option key={item} value={item}>{item}</option>)}
+            </select>
+          </div>
+          <fieldset className="flex flex-col gap-2">
+            <legend className="type-eyebrow mb-2 text-muted-foreground">Período preferido</legend>
+            <div className="flex flex-wrap gap-2">
+              {["Manhã", "Tarde", "Sábado"].map((item) => (
+                <button key={item} type="button" aria-pressed={period === item} className={periodClass(period === item)} onClick={() => setPeriod(item)}>{item}</button>
+              ))}
+            </div>
+          </fieldset>
+          <div className="flex flex-col gap-2">
+            <label htmlFor="booking-notes" className="type-eyebrow text-muted-foreground">Observações (opcional)</label>
+            <textarea
+              id="booking-notes"
+              name="notes"
+              rows={3}
+              maxLength={500}
+              placeholder="Conte brevemente o que você gostaria de cuidar."
+              className={`${inputClass} h-auto resize-none py-3 leading-relaxed`}
+              value={notes}
+              onChange={(event) => setNotes(event.target.value)}
+            />
+          </div>
+          <button type="submit" className="mt-1 inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-primary px-7 text-sm font-medium tracking-[0.01em] whitespace-nowrap text-primary-foreground transition-colors duration-200 hover:bg-primary/85 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">Continuar no WhatsApp</button>
+        </form>
+        <button type="button" onClick={onClose} className="absolute top-4 right-4 cursor-pointer rounded-sm opacity-70 transition-opacity hover:opacity-100 focus:outline-hidden focus:ring-2 focus:ring-ring focus:ring-offset-2">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4" aria-hidden="true"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></svg>
+          <span className="sr-only">Fechar</span>
+        </button>
+      </div>
+    </>
+  );
+}
+
 function useImportedLayout() {
   useEffect(() => {
     const scrollingAreas = Array.from(document.querySelectorAll<HTMLElement>("[data-site-import-scroll-root]"));
