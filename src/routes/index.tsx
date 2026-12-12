@@ -301,7 +301,13 @@ function ImportedSectionCadaResultadoComeA() {
   );
 }
 
+function treatmentFilterClass(active: boolean) {
+  return `h-10 cursor-pointer rounded-full px-5 text-sm font-medium transition-colors duration-200 ease-calm focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 ${active ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`;
+}
+
 function ImportedSectionTratamentosParaRostoE() {
+  const [category, setCategory] = useState<"Todos" | "Facial" | "Corporal">("Todos");
+
   return (
     <section className={"\x73croll-mt-24 py-16 md:py-24"} id="procedimentos">
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
@@ -312,12 +318,12 @@ function ImportedSectionTratamentosParaRostoE() {
             <p className="type-body text-muted-foreground">Cada protocolo é definido após avaliação clínica individualizada, combinando técnicas seguras e evidência científica para resultados naturais.</p>
           </div>
           <div className={"inline-flex shrink-0 self-start rounded-full \x62order \x62order-border \x62g-card p-1 md:self-auto"} role="group" aria-label="Filtrar tratamentos por categoria">
-            <BookingButton className={"h-10 cursor-pointer rounded-full px-5 text-sm font-medium transition-colors duration-200 ease-calm \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x62g-primary text-primary-foreground"} type="button" aria-pressed="true">Todos</BookingButton>
-            <BookingButton className={"h-10 cursor-pointer rounded-full px-5 text-sm font-medium transition-colors duration-200 ease-calm \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 text-muted-foreground hover:text-foreground"} type="button" aria-pressed="false">Facial</BookingButton>
-            <BookingButton className={"h-10 cursor-pointer rounded-full px-5 text-sm font-medium transition-colors duration-200 ease-calm \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 text-muted-foreground hover:text-foreground"} type="button" aria-pressed="false">Corporal</BookingButton>
+            <BookingButton className={treatmentFilterClass(category === "Todos")} type="button" aria-pressed={category === "Todos"} onClick={() => setCategory("Todos")}>Todos</BookingButton>
+            <BookingButton className={treatmentFilterClass(category === "Facial")} type="button" aria-pressed={category === "Facial"} onClick={() => setCategory("Facial")}>Facial</BookingButton>
+            <BookingButton className={treatmentFilterClass(category === "Corporal")} type="button" aria-pressed={category === "Corporal"} onClick={() => setCategory("Corporal")}>Corporal</BookingButton>
           </div>
         </div>
-        <ul className="mt-10 grid min-w-0 gap-4 sm:grid-cols-2 md:mt-14 lg:grid-cols-3 lg:gap-5">
+        <ul className="mt-10 grid min-w-0 gap-4 sm:grid-cols-2 md:mt-14 lg:grid-cols-3 lg:gap-5" data-filter={category}>
           <li className="reveal w-full min-w-0 max-w-full" style={{ "--reveal-delay": "0ms" } as CSSProperties}>
             <div className={"\x61nimate-in fade-in-0 slide-in-from-bottom-3 min-w-0 w-full max-w-full \x66ill-mode-both duration-700 ease-calm"} style={{ animationDelay: "0ms", transform: "translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotate(0deg)", filter: "blur(0px)", opacity: "1" } as CSSProperties}>
               <article className={"group relative isolate flex aspect-[4/5] min-h-[440px] w-full min-w-0 max-w-full flex-col justify-end overflow-hidden rounded-[20px] \x62g-muted"}>
