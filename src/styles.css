@@ -30,6 +30,10 @@
  */
 
 @theme inline {
+  --font-display: "Playfair Display", Georgia, serif;
+  --color-cta: var(--cta);
+  --color-cta-foreground: var(--cta-foreground);
+  --shadow-soft: var(--shadow-soft);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -73,8 +77,11 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
+  --radius: 0.75rem;
+  --cta: oklch(0.71541 0.0924 75.26);
+  --cta-foreground: oklch(0.23158 0.00381 286.1);
+  --shadow-soft: 0 12px 36px -24px oklch(0.38732 0.06424 220.08 / 0.24);
+  --background: oklch(0.9851 0 0);
   --foreground: oklch(0.129 0.042 264.695);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.129 0.042 264.695);
@@ -110,6 +117,9 @@
 
 .dark {
   color-scheme: dark;
+  --cta: oklch(0.71541 0.0924 75.26);
+  --cta-foreground: oklch(0.23158 0.00381 286.1);
+  --shadow-soft: 0 12px 36px -24px oklch(0 0 0 / 0.4);
   --background: oklch(0.129 0.042 264.695);
   --foreground: oklch(0.984 0.003 247.858);
   --card: oklch(0.208 0.042 265.755);
@@ -160,28 +170,29 @@
    (bg-site-import-primary, text-site-import-foreground, …); edit the
    --site-import-* variables to restyle the clone. Unprefixed roles theme new UI. */
 :root {
-  --background: oklch(0.98212 0 0);
-  --site-import-background: oklch(0.98212 0 0);
-  --foreground: oklch(0.21998 0.00306 196.93);
-  --site-import-foreground: oklch(0.21998 0.00306 196.93);
-  --primary: oklch(0.78903 0.15984 81.77);
-  --site-import-primary: oklch(0.78903 0.15984 81.77);
-  --primary-foreground: oklch(0.145 0 0);
-  --site-import-primary-foreground: oklch(0.145 0 0);
-  --border: oklch(0.90521 0.00218 17.2);
-  --site-import-border: oklch(0.90521 0.00218 17.2);
-  --muted-foreground: oklch(0.47119 0 0);
-  --site-import-muted-foreground: oklch(0.47119 0 0);
-  --card: oklch(0.94912 0 0);
-  --site-import-card: oklch(0.94912 0 0);
-  --muted: oklch(1 0 0 / 0.9);
-  --site-import-muted: oklch(1 0 0 / 0.9);
+  --background: oklch(0.9851 0 0);
+  --site-import-background: oklch(0.9851 0 0);
+  --foreground: oklch(0.23158 0.00381 286.1);
+  --site-import-foreground: oklch(0.23158 0.00381 286.1);
+  --primary: oklch(0.38732 0.06424 220.08);
+  --site-import-primary: oklch(0.38732 0.06424 220.08);
+  --primary-foreground: oklch(1 0 0);
+  --site-import-primary-foreground: oklch(1 0 0);
+  --border: oklch(0.91973 0.00403 286.32);
+  --site-import-border: oklch(0.91973 0.00403 286.32);
+  --muted-foreground: oklch(0.44186 0.01462 285.79);
+  --site-import-muted-foreground: oklch(0.44186 0.01462 285.79);
+  --card: oklch(1 0 0);
+  --site-import-card: oklch(1 0 0);
+  --muted: oklch(0.97 0.005 220.08);
+  --site-import-muted: oklch(0.97 0.005 220.08);
 }
 /* Design tokens captured from the imported site, registered as Tailwind
    utilities (bg-<name>, text-<name>, font-<name>). var() values live in
    the imported stylesheet's :root. */
 @theme inline {
-  --font-sans: Manrope, ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
   --color-site-import-background: var(--site-import-background);
   --color-site-import-foreground: var(--site-import-foreground);
   --color-site-import-primary: var(--site-import-primary);
