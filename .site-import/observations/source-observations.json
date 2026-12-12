@@ -1,0 +1,531 @@
+{
+  "source": "https://clinica-aura-git.netlify.app/",
+  "desktop": {
+    "rows": [
+      {
+        "route": "/",
+        "trigger": "initial desktop load",
+        "expected": "Header, hero, video and booking CTA visible",
+        "observed": "Antes e depois\nEspecialidades\nResultados reais\nQuem cuida de você\nConheça a clínica\nFAQ\nLocalização\nAgendar avaliação",
+        "status": "pass",
+        "viewport": "1440x1000",
+        "scroll": "0",
+        "screenshot": "/tmp/browser/aura-source/screenshots/source-desktop-top.png"
+      },
+      {
+        "route": "/",
+        "trigger": "Pausar vídeo",
+        "expected": "Video advances while playing and pauses on click",
+        "observed": "currentTime 1.51 -> 2.72; paused after click=True",
+        "status": "pass",
+        "viewport": "1440x1000",
+        "screenshot": "/tmp/browser/aura-source/screenshots/source-desktop-video-paused.png"
+      },
+      {
+        "route": "/",
+        "trigger": "Hero Agendar avaliação",
+        "expected": "Booking dialog opens with its next action",
+        "observed": "AVALIAÇÃO INDIVIDUALIZADA\nAgendar avaliação\n\nPreencha seus dados e continue pelo WhatsApp da clínica para confirmar o horário.\n\nNOME\nWHATSAPP\nTRATAMENTO DE INTERESSE\nAinda não sei — quero orientação\nBioestimuladores de Colágeno\nHarmonização Sutil\nToxina Botulínica\nBioestimulação Corporal\nUltrassom Microfocado\nRevitalização e Drenagem\nPERÍODO PREFERIDO\nManhã\nTarde\nSábado\nOBSERVAÇÕES (OPCIONAL)\nContinuar no WhatsApp\nFechar",
+        "status": "pass",
+        "viewport": "1440x1000",
+        "screenshot": "/tmp/browser/aura-source/screenshots/source-desktop-booking.png",
+        "dom": ".site-import/observations/source-booking-dialog.html",
+        "buttons": [
+          "Agendar avaliação",
+          "",
+          "",
+          "Agendar avaliação",
+          "",
+          "Todos",
+          "Facial",
+          "Corporal",
+          "Agendar avaliação",
+          "Agendar avaliação",
+          "Agendar avaliação",
+          "Agendar avaliação",
+          "Agendar avaliação",
+          "Agendar avaliação",
+          "",
+          "Agendar avaliação",
+          "Recepção",
+          "Entrada",
+          "Sala de avaliação",
+          "Sala de atendimento",
+          "Sala de estética facial",
+          "Sala de estética corporal",
+          "Sala de espera",
+          "Coffee",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "Agendar avaliação",
+          "Agendar avaliação",
+          "Agendar avaliação",
+          "Como funciona a avaliação individualizada?",
+          "Como posso agendar minha consulta?",
+          "Quais são os horários de atendimento?",
+          "Como são definidos os protocolos e valores?",
+          "Quanto tempo dura a sessão e preciso de afastamento?",
+          "Como funciona o acompanhamento após a sessão?",
+          "Agendar avaliação",
+          "Agendar avaliação",
+          "Manhã",
+          "Tarde",
+          "Sábado",
+          "Continuar no WhatsApp",
+          "Fechar"
+        ]
+      },
+      {
+        "route": "/",
+        "trigger": "Desktop Especialidades navigation",
+        "expected": "Navigates to #procedimentos and shows scrolled header",
+        "observed": "url=https://clinica-aura-git.netlify.app/#procedimentos; headerClass=fixed z-40 transition-[top,left,right] duration-300 ease-calm inset-x-0 top-0",
+        "status": "pass",
+        "viewport": "1440x1000",
+        "scroll": 1513,
+        "screenshot": "/tmp/browser/aura-source/screenshots/source-desktop-procedures.png"
+      },
+      {
+        "route": "/",
+        "trigger": "Filter Facial",
+        "expected": "Only selected treatment category is shown",
+        "observed": "3 visible cards",
+        "status": "pass",
+        "viewport": "1440x1000",
+        "screenshot": "/tmp/browser/aura-source/screenshots/source-desktop-filter-facial.png"
+      },
+      {
+        "route": "/",
+        "trigger": "Filter Corporal",
+        "expected": "Only selected treatment category is shown",
+        "observed": "3 visible cards",
+        "status": "pass",
+        "viewport": "1440x1000",
+        "screenshot": "/tmp/browser/aura-source/screenshots/source-desktop-filter-corporal.png"
+      },
+      {
+        "route": "/",
+        "trigger": "Filter Todos",
+        "expected": "Only selected treatment category is shown",
+        "observed": "6 visible cards",
+        "status": "pass",
+        "viewport": "1440x1000",
+        "screenshot": "/tmp/browser/aura-source/screenshots/source-desktop-filter-todos.png"
+      },
+      {
+        "route": "/",
+        "trigger": "Before/after slider ArrowRight",
+        "expected": "Comparison percentage changes",
+        "observed": "aria-valuenow 50 -> 54",
+        "status": "pass",
+        "viewport": "1440x1000",
+        "screenshot": "/tmp/browser/aura-source/screenshots/source-desktop-slider.png"
+      },
+      {
+        "route": "/",
+        "trigger": "FAQ Como posso agendar minha consulta?",
+        "expected": "FAQ answer opens",
+        "observed": "expanded=true; answer=O agendamento é feito com hora marcada pelo botão de avaliação ou pelo nosso canal de atendimento. Após escolher o melhor horário, enviamos a confirmação e todas as orientações prévias.",
+        "status": "pass",
+        "viewport": "1440x1000",
+        "screenshot": "/tmp/browser/aura-source/screenshots/source-desktop-faq.png"
+      },
+      {
+        "route": "/",
+        "trigger": "Ampliar foto: Recepção",
+        "expected": "Clinic image opens enlarged with working dismissal",
+        "observed": "01 / 08\nRecepção",
+        "status": "pass",
+        "viewport": "1440x1000",
+        "screenshot": "/tmp/browser/aura-source/screenshots/source-desktop-gallery-popup.png",
+        "dom": ".site-import/observations/source-gallery-dialog.html",
+        "assets": [
+          "https://clinica-aura-git.netlify.app/media/espaco-recepcao.jpg"
+        ],
+        "buttons": [
+          "",
+          "",
+          ""
+        ]
+      },
+      {
+        "route": "/",
+        "trigger": "Scroll to bottom",
+        "expected": "Footer and all preceding content reachable",
+        "observed": "scrollY=10379; footer visible=True",
+        "status": "pass",
+        "viewport": "1440x1000",
+        "screenshot": "/tmp/browser/aura-source/screenshots/source-desktop-bottom.png"
+      },
+      {
+        "route": "/",
+        "trigger": "Return to top",
+        "expected": "Transparent floating hero header restored",
+        "observed": "fixed z-40 transition-[top,left,right] duration-300 ease-calm inset-x-3 top-3 sm:inset-x-5 sm:top-5",
+        "status": "pass",
+        "viewport": "1440x1000",
+        "screenshot": "/tmp/browser/aura-source/screenshots/source-desktop-return-top.png"
+      }
+    ],
+    "sections": [
+      {
+        "index": 1,
+        "heading": "Naturalidade, cuidado e precisão em cada detalhe",
+        "id": null,
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 1440,
+          "height": 840
+        }
+      },
+      {
+        "index": 2,
+        "heading": "Tratamentos e procedimentos da clínica",
+        "id": null,
+        "box": {
+          "x": 0,
+          "y": 840,
+          "width": 1440,
+          "height": 84.5
+        }
+      },
+      {
+        "index": 3,
+        "heading": "Cada resultado começa com uma avaliação.",
+        "id": "resultados",
+        "box": {
+          "x": 0,
+          "y": 219.5,
+          "width": 1440,
+          "height": 780.25
+        }
+      },
+      {
+        "index": 4,
+        "heading": "Tratamentos para rosto e corpo",
+        "id": "procedimentos",
+        "box": {
+          "x": 0,
+          "y": 191.75,
+          "width": 1440,
+          "height": 1360.671875
+        }
+      },
+      {
+        "index": 5,
+        "heading": "Resultados reais",
+        "id": "resultados-reais",
+        "box": {
+          "x": 0,
+          "y": 200.421875,
+          "width": 1440,
+          "height": 792.109375
+        }
+      },
+      {
+        "index": 6,
+        "heading": "Dra. Helena Vasconcelos",
+        "id": "quem-cuida",
+        "box": {
+          "x": 0,
+          "y": 191.53125,
+          "width": 1440,
+          "height": 967.09375
+        }
+      },
+      {
+        "index": 7,
+        "heading": "Conheça a clínica",
+        "id": "conheca",
+        "box": {
+          "x": 0,
+          "y": -89.375,
+          "width": 1440,
+          "height": 1371.546875
+        }
+      },
+      {
+        "index": 8,
+        "heading": "Do primeiro contato ao cuidado contínuo",
+        "id": "clinica",
+        "box": {
+          "x": 0,
+          "y": 222.171875,
+          "width": 1440,
+          "height": 747.234375
+        }
+      },
+      {
+        "index": 9,
+        "heading": "section-9",
+        "id": null,
+        "box": {
+          "x": 0,
+          "y": 388.40625,
+          "width": 1440,
+          "height": 612
+        }
+      },
+      {
+        "index": 10,
+        "heading": "O que dizem sobre nós",
+        "id": "depoimentos",
+        "box": {
+          "x": 0,
+          "y": 53.40625,
+          "width": 1440,
+          "height": 1085.671875
+        }
+      },
+      {
+        "index": 11,
+        "heading": "Perguntas e respostas",
+        "id": "faq",
+        "box": {
+          "x": 0,
+          "y": 236.078125,
+          "width": 1440,
+          "height": 719.140625
+        }
+      },
+      {
+        "index": 12,
+        "heading": "Onde estamos",
+        "id": "localizacao",
+        "box": {
+          "x": 0,
+          "y": 192.21875,
+          "width": 1440,
+          "height": 815.015625
+        }
+      },
+      {
+        "index": 13,
+        "heading": "Pronta para cuidar da sua pele com naturalidade?",
+        "id": null,
+        "box": {
+          "x": 0,
+          "y": 261.234375,
+          "width": 1440,
+          "height": 573
+        }
+      }
+    ],
+    "consoleErrors": [],
+    "requestFailures": []
+  },
+  "mobile": {
+    "rows": [
+      {
+        "route": "/",
+        "trigger": "initial phone load",
+        "expected": "Compact header and hero visible",
+        "observed": "",
+        "status": "pass",
+        "viewport": "390x844",
+        "scroll": "0",
+        "screenshot": "/tmp/browser/aura-source/screenshots/source-mobile-top.png"
+      },
+      {
+        "route": "/",
+        "trigger": "Abrir menu",
+        "expected": "Phone navigation opens with all links and booking action",
+        "observed": "expanded=true; content=Antes e depois\nEspecialidades\nResultados reais\nQuem cuida de você\nConheça a clínica\nComo Funciona\nDepoimentos\nFAQ\nLocalização\nAgendar avaliação",
+        "status": "pass",
+        "viewport": "390x844",
+        "screenshot": "/tmp/browser/aura-source/screenshots/source-mobile-menu-open.png",
+        "dom": ".site-import/observations/source-mobile-menu.html",
+        "assets": [],
+        "panelBox": {
+          "x": 13,
+          "y": 77,
+          "width": 364,
+          "height": 610
+        }
+      },
+      {
+        "route": "/",
+        "trigger": "Phone Especialidades navigation",
+        "expected": "Navigates to #procedimentos and closes menu",
+        "observed": "url=https://clinica-aura-git.netlify.app/#procedimentos; menu visible=False",
+        "status": "pass",
+        "viewport": "390x844",
+        "scroll": 1611,
+        "screenshot": "/tmp/browser/aura-source/screenshots/source-mobile-procedures.png"
+      },
+      {
+        "route": "/",
+        "trigger": "Close phone menu",
+        "expected": "Menu closes and focus returns",
+        "observed": "menu visible=False",
+        "status": "pass",
+        "viewport": "390x844",
+        "screenshot": "/tmp/browser/aura-source/screenshots/source-mobile-menu-closed.png"
+      },
+      {
+        "route": "/",
+        "trigger": "Scroll to bottom",
+        "expected": "Footer and all preceding content reachable",
+        "observed": "scrollY=14897; footer visible=True",
+        "status": "pass",
+        "viewport": "390x844",
+        "screenshot": "/tmp/browser/aura-source/screenshots/source-mobile-bottom.png"
+      }
+    ],
+    "sections": [
+      {
+        "index": 1,
+        "heading": "Naturalidade, cuidado e precisão em cada detalhe",
+        "id": null,
+        "box": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 832
+        }
+      },
+      {
+        "index": 2,
+        "heading": "Tratamentos e procedimentos da clínica",
+        "id": null,
+        "box": {
+          "x": 0,
+          "y": 767,
+          "width": 390,
+          "height": 76.5
+        }
+      },
+      {
+        "index": 3,
+        "heading": "Cada resultado começa com uma avaliação.",
+        "id": "resultados",
+        "box": {
+          "x": 0,
+          "y": 191.5,
+          "width": 390,
+          "height": 894.40625
+        }
+      },
+      {
+        "index": 4,
+        "heading": "Tratamentos para rosto e corpo",
+        "id": "procedimentos",
+        "box": {
+          "x": 0,
+          "y": -1059.09375,
+          "width": 390,
+          "height": 3154.484375
+        }
+      },
+      {
+        "index": 5,
+        "heading": "Resultados reais",
+        "id": "resultados-reais",
+        "box": {
+          "x": 0,
+          "y": 182.390625,
+          "width": 390,
+          "height": 672.1875
+        }
+      },
+      {
+        "index": 6,
+        "heading": "Dra. Helena Vasconcelos",
+        "id": "quem-cuida",
+        "box": {
+          "x": 0,
+          "y": -218.421875,
+          "width": 390,
+          "height": 1472.9375
+        }
+      },
+      {
+        "index": 7,
+        "heading": "Conheça a clínica",
+        "id": "conheca",
+        "box": {
+          "x": 0,
+          "y": -264.484375,
+          "width": 390,
+          "height": 1565.015625
+        }
+      },
+      {
+        "index": 8,
+        "heading": "Do primeiro contato ao cuidado contínuo",
+        "id": "clinica",
+        "box": {
+          "x": 0,
+          "y": 4.53125,
+          "width": 390,
+          "height": 1026.390625
+        }
+      },
+      {
+        "index": 9,
+        "heading": "section-9",
+        "id": null,
+        "box": {
+          "x": 0,
+          "y": 235.921875,
+          "width": 390,
+          "height": 468
+        }
+      },
+      {
+        "index": 10,
+        "heading": "O que dizem sobre nós",
+        "id": "depoimentos",
+        "box": {
+          "x": 0,
+          "y": 191.921875,
+          "width": 390,
+          "height": 1849.796875
+        }
+      },
+      {
+        "index": 11,
+        "heading": "Perguntas e respostas",
+        "id": "faq",
+        "box": {
+          "x": 0,
+          "y": 12.71875,
+          "width": 390,
+          "height": 1010.046875
+        }
+      },
+      {
+        "index": 12,
+        "heading": "Onde estamos",
+        "id": "localizacao",
+        "box": {
+          "x": 0,
+          "y": -88.234375,
+          "width": 390,
+          "height": 1212.890625
+        }
+      },
+      {
+        "index": 13,
+        "heading": "Pronta para cuidar da sua pele com naturalidade?",
+        "id": null,
+        "box": {
+          "x": 0,
+          "y": 239.65625,
+          "width": 390,
+          "height": 461
+        }
+      }
+    ],
+    "consoleErrors": []
+  }
+}

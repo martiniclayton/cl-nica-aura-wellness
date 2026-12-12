@@ -1,0 +1,94 @@
+{
+  "source": [
+    {
+      "control": "hero video phone",
+      "pass": true,
+      "observed": {
+        "start": 0.8768,
+        "end": 1.7888,
+        "paused": true,
+        "label": "Reproduzir vídeo"
+      }
+    },
+    {
+      "control": "procedure marquee phone",
+      "pass": true,
+      "observed": {
+        "label": "Retomar faixa de procedimentos",
+        "state": "paused"
+      }
+    },
+    {
+      "control": "results gallery phone",
+      "pass": true,
+      "observed": {
+        "stablePaused": true,
+        "dragChanged": true,
+        "label": "Retomar galeria de fotos"
+      }
+    },
+    {
+      "control": "lightbox next phone",
+      "pass": true,
+      "observed": "02 / 08\nEntrada"
+    },
+    {
+      "control": "phone menu close button",
+      "pass": true,
+      "observed": {
+        "expanded": "false"
+      }
+    },
+    {
+      "control": "booking validation phone",
+      "pass": true,
+      "observed": "Both validation messages visible"
+    }
+  ],
+  "preview": [
+    {
+      "control": "hero video phone",
+      "pass": true,
+      "observed": {
+        "start": 0.7943,
+        "end": 1.7091,
+        "paused": true,
+        "label": "Reproduzir vídeo"
+      }
+    },
+    {
+      "control": "procedure marquee phone",
+      "pass": true,
+      "observed": {
+        "label": "Retomar faixa de procedimentos",
+        "state": "paused"
+      }
+    },
+    {
+      "control": "results gallery phone",
+      "pass": true,
+      "observed": {
+        "stablePaused": true,
+        "dragChanged": true,
+        "label": "Retomar galeria de fotos"
+      }
+    },
+    {
+      "control": "lightbox next phone",
+      "pass": true,
+      "observed": "02 / 08\nEntrada"
+    },
+    {
+      "control": "phone menu close button",
+      "pass": true,
+      "observed": {
+        "expanded": "false"
+      }
+    },
+    {
+      "control": "booking validation phone",
+      "pass": true,
+      "observed": "Both validation messages visible"
+    }
+  ]
+}

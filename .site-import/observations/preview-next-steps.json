@@ -1,0 +1,113 @@
+[
+  {
+    "control": "booking validation",
+    "trigger": "Continuar no WhatsApp with empty fields",
+    "observed": "AVALIAÇÃO INDIVIDUALIZADA\nAgendar avaliação\n\nPreencha seus dados e continue pelo WhatsApp da clínica para confirmar o horário.\n\nNOME\n\nInforme seu nome.\n\nWHATSAPP\n\nInforme um telefone com DDD.\n\nTRATAMENTO DE INTERESSE\nAinda não sei — quero orientação\nBioestimuladores de Colágeno\nHarmonização Sutil\nToxina Botulínica\nBioestimulação Corporal\nUltrassom Microfocado\nRevitalização e Drenagem\nPERÍODO PREFERIDO\nManhã\nTarde\nSábado\nOBSERVAÇÕES (OPCIONAL)\nContinuar no WhatsApp\nFechar",
+    "invalid": 2,
+    "status": "pass",
+    "screenshot": "preview-desktop-booking-validation.png"
+  },
+  {
+    "control": "booking options",
+    "trigger": "Select treatment and Tarde",
+    "observed": {
+      "treatment": "Harmonização Sutil",
+      "tardePressed": "true",
+      "manhaPressed": "false"
+    },
+    "status": "pass"
+  },
+  {
+    "control": "booking dismissal",
+    "trigger": "Fechar",
+    "observed": {
+      "dialogs": 0,
+      "focusReturned": true
+    },
+    "status": "pass"
+  },
+  {
+    "control": "procedure marquee",
+    "trigger": "Pausar faixa de procedimentos",
+    "observed": {
+      "button": "",
+      "label": "Retomar faixa de procedimentos",
+      "playState": "paused"
+    },
+    "status": "pass"
+  },
+  {
+    "control": "results gallery pause",
+    "trigger": "Pausar galeria de fotos",
+    "observed": {
+      "label": "Retomar galeria de fotos",
+      "stableTransform": true,
+      "style": "transform: translate3d(-82.062px, 0px, 0px);"
+    },
+    "status": "pass"
+  },
+  {
+    "control": "results gallery drag",
+    "trigger": "Drag gallery left",
+    "observed": {
+      "before": "transform: translate3d(-82.062px, 0px, 0px);",
+      "after": "transform: translate3d(-262.062px, 0px, 0px);",
+      "changed": true
+    },
+    "status": "pass",
+    "screenshot": "preview-desktop-results-drag.png"
+  },
+  {
+    "control": "clinic lightbox next",
+    "trigger": "Próxima foto",
+    "observed": "02 / 08\nEntrada",
+    "image": "/site-assets/5f9ecb9d92f9c2c7.jpg",
+    "status": "pass",
+    "screenshot": "preview-desktop-lightbox-next.png"
+  },
+  {
+    "control": "clinic lightbox keyboard",
+    "trigger": "ArrowLeft",
+    "observed": "01 / 08\nRecepção",
+    "status": "pass"
+  },
+  {
+    "control": "clinic lightbox dismissal",
+    "trigger": "Escape",
+    "observed": {
+      "dialogs": 0,
+      "focusReturned": true
+    },
+    "status": "pass"
+  },
+  {
+    "control": "clinic thumbnails",
+    "trigger": "Ir para a foto 3",
+    "observed": {
+      "current": "true",
+      "scrollLeft": 771
+    },
+    "status": "pass",
+    "screenshot": "preview-desktop-clinic-thumbnail.png"
+  },
+  {
+    "control": "reduced motion",
+    "trigger": "Phone with prefers-reduced-motion reduce",
+    "observed": {
+      "scrollBehavior": "auto",
+      "heroAnimation": "none",
+      "marqueeAnimation": "none",
+      "videoPaused": true
+    },
+    "status": "pass",
+    "viewport": "390x844"
+  },
+  {
+    "control": "mobile booking",
+    "trigger": "Phone menu Agendar avaliação",
+    "observed": "AVALIAÇÃO INDIVIDUALIZADA\nAgendar avaliação\n\nPreencha seus dados e continue pelo WhatsApp da clínica para confirmar o horário.\n\nNOME\nWHATSAPP\nTRATAMENTO DE INTERESSE\nAinda não sei — quero orientação\nBioestimuladores de Colágeno\nHarmonização Sutil\nToxina Botulínica\nBioestimulação Corporal\nUltrassom Microfocado\nRevitalização e Drenagem\nPERÍODO PREFERIDO\nManhã\nTarde\nSábado\nOBSERVAÇÕES (OPCIONAL)\nContinuar no WhatsApp\nFechar",
+    "status": "pass",
+    "viewport": "390x844",
+    "screenshot": "preview-mobile-booking.png"
+  }
+]
