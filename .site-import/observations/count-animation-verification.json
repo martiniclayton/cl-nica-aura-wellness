@@ -1,0 +1,23 @@
+{
+  "desktop": {
+    "values": [
+      "13+",
+      "5.000+"
+    ],
+    "pass": true
+  },
+  "phone": {
+    "values": [
+      "13+",
+      "5.000+"
+    ],
+    "pass": true
+  },
+  "reduced-motion": {
+    "values": [
+      "13+",
+      "5.000+"
+    ],
+    "pass": true
+  }
+}
