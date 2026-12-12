@@ -179,11 +179,13 @@ function ImportedSectionNaturalidadeCuidadoEPrecis() {
 }
 
 function ImportedSectionTratamentosEProcedimentosDa() {
+  const [paused, setPaused] = useState(false);
+
   return (
     <section className={"\x62order-b \x62order-border"} aria-label="Tratamentos e procedimentos da clínica">
       <div className="relative">
         <div className={"overflow-hidden \x6dotion-reduce:\x6fverflow-x-auto [mask-image:linear-gradient(to_right,transparent,black_7%,black_86%,transparent_95%)]"}>
-          <div className={"marquee-track flex w-max hover:[animation-play-state:paused] \x64ata-[\x70aused=\x74rue]:[\x61nimation-play-state:\x70aused]"} style={{ animationDuration: "48s" } as CSSProperties}>
+          <div className={"marquee-track flex w-max hover:[animation-play-state:paused] \x64ata-[\x70aused=\x74rue]:[\x61nimation-play-state:\x70aused]"} data-paused={paused} style={{ animationDuration: "48s" } as CSSProperties}>
             <div className="flex shrink-0">
               <ul className="flex shrink-0 items-center py-7 sm:py-8">
                 <li className="flex shrink-0 items-center gap-8 pr-8 text-[0.8125rem] font-medium tracking-[0.02em] whitespace-nowrap text-muted-foreground sm:gap-12 sm:pr-12">Bioestimuladores de Colágeno<span className={"size-1 rounded-full \x62g-input"} aria-hidden="true" /></li>
@@ -230,10 +232,9 @@ function ImportedSectionTratamentosEProcedimentosDa() {
             </div>
           </div>
         </div>
-        <BookingButton className={"absolute flex size-8 cursor-pointer items-center justify-center rounded-full \x62order \x62order-border \x62g-card/\x385 text-foreground \x62ackdrop-blur-md transition-colors duration-200 \x68over:\x62g-card \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x6dotion-reduce:\x68idden top-1/2 right-3 \x2dtranslate-y-1/\x32 sm:right-5"} type="button" aria-label="Pausar faixa de procedimentos">
+        <BookingButton className={"absolute flex size-8 cursor-pointer items-center justify-center rounded-full \x62order \x62order-border \x62g-card/\x385 text-foreground \x62ackdrop-blur-md transition-colors duration-200 \x68over:\x62g-card \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x6dotion-reduce:\x68idden top-1/2 right-3 \x2dtranslate-y-1/\x32 sm:right-5"} type="button" aria-label={paused ? "Retomar faixa de procedimentos" : "Pausar faixa de procedimentos"} onClick={() => setPaused((value) => !value)}>
           <svg className="size-3.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <rect x="14" y="3" width="5" height="18" rx="1" />
-            <rect x="5" y="3" width="5" height="18" rx="1" />
+            {paused ? <path d="m6 3 14 9-14 9V3Z" /> : <><rect x="14" y="3" width="5" height="18" rx="1" /><rect x="5" y="3" width="5" height="18" rx="1" /></>}
           </svg>
         </BookingButton>
       </div>
