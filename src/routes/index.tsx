@@ -142,14 +142,29 @@ function ImportedHeader() {
 }
 
 function ImportedSectionNaturalidadeCuidadoEPrecis() {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(true);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      video.pause();
+      setPlaying(false);
+    } else if (playing) {
+      void video.play().catch(() => setPlaying(false));
+    } else {
+      video.pause();
+    }
+  }, [playing]);
+
   return (
     <section className="px-3 pt-3 sm:px-5 sm:pt-5">
       <div className="relative isolate mx-auto flex h-[calc(100svh-1.5rem)] max-h-[820px] min-h-[560px] w-full max-w-[1400px] flex-col items-center justify-center overflow-hidden rounded-[20px] sm:h-[calc(100svh-2.5rem)]">
-        <video className={"absolute inset-0 -z-20 size-full object-cover hero-zoom \x6fbject-[\x364%\x5f42%]"} style={{ transform: "scale(1)" }} src="/site-assets/3f999a39259719f0.mp4" poster="/site-assets/527788bc489303a4.jpg" muted loop playsInline preload="auto" aria-label="Paciente recebendo procedimento facial em clínica de estética." />
-        <BookingButton className={"absolute right-3 bottom-3 z-10 flex size-8 cursor-pointer items-center justify-center rounded-full \x62order \x62order-border \x62g-card/\x385 text-foreground \x62ackdrop-blur-md transition-colors duration-200 \x68over:\x62g-card \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x66ocus-visible:\x6futline-hidden sm:right-5 sm:bottom-5"} type="button" aria-label="Pausar vídeo">
+        <video ref={videoRef} data-manual-playback className={"absolute inset-0 -z-20 size-full object-cover hero-zoom \x6fbject-[\x364%\x5f42%]"} style={{ transform: "scale(1)" }} src="/site-assets/3f999a39259719f0.mp4" poster="/site-assets/527788bc489303a4.jpg" muted loop playsInline preload="auto" aria-label="Paciente recebendo procedimento facial em clínica de estética." />
+        <BookingButton className={"absolute right-3 bottom-3 z-10 flex size-8 cursor-pointer items-center justify-center rounded-full \x62order \x62order-border \x62g-card/\x385 text-foreground \x62ackdrop-blur-md transition-colors duration-200 \x68over:\x62g-card \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x66ocus-visible:\x6futline-hidden sm:right-5 sm:bottom-5"} type="button" aria-label={playing ? "Pausar vídeo" : "Reproduzir vídeo"} onClick={() => setPlaying((value) => !value)}>
           <svg className="size-3.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <rect x="14" y="3" width="5" height="18" rx="1" />
-            <rect x="5" y="3" width="5" height="18" rx="1" />
+            {playing ? <><rect x="14" y="3" width="5" height="18" rx="1" /><rect x="5" y="3" width="5" height="18" rx="1" /></> : <path d="m6 3 14 9-14 9V3Z" />}
           </svg>
         </BookingButton>
         <div className={"\x62g-scrim-hero absolute inset-0 -z-10"} aria-hidden="true" />
@@ -1526,7 +1541,7 @@ function useImportedLayout() {
     const loopingVideos = Array.from(
       document.querySelectorAll<HTMLVideoElement>("video[loop]:not([autoplay]):not([controls])"),
     )
-      .filter((video) => video.muted && !video.closest("[data-site-import-carousel-store]"))
+      .filter((video) => video.muted && !video.hasAttribute("data-manual-playback") && !video.closest("[data-site-import-carousel-store]"))
       .slice(0, 32);
     const videoObserver = new IntersectionObserver((entries) => {
       for (const entry of entries) {
