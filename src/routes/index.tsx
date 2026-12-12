@@ -243,6 +243,32 @@ function ImportedSectionTratamentosEProcedimentosDa() {
 }
 
 function ImportedSectionCadaResultadoComeA() {
+  const [position, setPosition] = useState(50);
+  const comparisonRef = useRef<HTMLDivElement>(null);
+
+  const updateFromClientX = (clientX: number) => {
+    const bounds = comparisonRef.current?.getBoundingClientRect();
+    if (!bounds) return;
+    setPosition(Math.min(100, Math.max(0, ((clientX - bounds.left) / bounds.width) * 100)));
+  };
+  const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    event.currentTarget.setPointerCapture(event.pointerId);
+    updateFromClientX(event.clientX);
+  };
+  const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) updateFromClientX(event.clientX);
+  };
+  const handleSliderKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    const changes: Record<string, number> = { ArrowLeft: -4, ArrowDown: -4, ArrowRight: 4, ArrowUp: 4 };
+    if (event.key in changes) {
+      event.preventDefault();
+      setPosition((value) => Math.min(100, Math.max(0, value + (changes[event.key] || 0))));
+    } else if (event.key === "Home" || event.key === "End") {
+      event.preventDefault();
+      setPosition(event.key === "Home" ? 0 : 100);
+    }
+  };
+
   return (
     <section className={"\x73croll-mt-24 py-16 md:py-24"} id="resultados">
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8 grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
@@ -252,15 +278,15 @@ function ImportedSectionCadaResultadoComeA() {
           <p className="type-body text-muted-foreground">Naturalidade e harmonia começam com uma avaliação individualizada, respeitando seus traços e objetivos. Arraste a alça central para comparar o antes e o depois.</p>
         </div>
         <div className="reveal flex flex-col gap-4 lg:col-span-7" style={{ "--reveal-delay": "120ms" } as CSSProperties}>
-          <div className={"relative aspect-[4/5] w-full \x63ursor-ew-resize touch-pan-y overflow-hidden rounded-[20px] \x62g-muted select-none sm:aspect-square lg:aspect-[6/5]"}>
+          <div ref={comparisonRef} className={"relative aspect-[4/5] w-full \x63ursor-ew-resize touch-pan-y overflow-hidden rounded-[20px] \x62g-muted select-none sm:aspect-square lg:aspect-[6/5]"} onPointerDown={handlePointerDown} onPointerMove={handlePointerMove}>
             <img className={"absolute inset-0 size-full object-cover \x6fbject-[\x350%\x5f30%]"} src="/site-assets/e50b6590347e12dc.jpg" alt="Depois do protocolo de cuidado facial individualizado" loading="lazy" draggable="false" width="1152" height="1440" />
-            <div className="absolute inset-0" style={{ clipPath: "inset(0px 50% 0px 0px)" } as CSSProperties}>
+            <div className="absolute inset-0" style={{ clipPath: `inset(0px ${100 - position}% 0px 0px)` } as CSSProperties}>
               <img className={"absolute inset-0 size-full object-cover \x6fbject-[\x350%\x5f30%]"} src="/site-assets/b9813368c8893c6f.jpg" alt="Antes do protocolo de cuidado facial individualizado" loading="lazy" draggable="false" width="1152" height="1440" />
             </div>
             <span className={"type-eyebrow pointer-events-none absolute top-4 left-4 rounded-full \x62g-card/\x380 px-3 py-1.5 text-foreground \x62ackdrop-blur-md"}>Antes</span>
             <span className={"type-eyebrow pointer-events-none absolute top-4 right-4 rounded-full \x62g-card/\x380 px-3 py-1.5 text-foreground \x62ackdrop-blur-md"}>Depois</span>
-            <div className={"absolute \x69nset-y-0 w-px \x2dtranslate-x-1/\x32 \x62g-card \x73hadow-[\x30_0_0_1px_color-mix(\x69n_oklab,\x76ar(\x2d-primary)\x5f10%,\x74ransparent)]"} style={{ left: "50%" }}>
-              <div className={"absolute top-1/2 left-1/2 flex size-12 \x2dtranslate-x-1/\x32 \x2dtranslate-y-1/\x32 items-center justify-center rounded-full \x62g-card text-foreground \x73hadow-lg transition-transform duration-200 ease-calm \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x68over:\x73cale-105"} role="slider" tabIndex={0} aria-label="Comparar antes e depois" aria-orientation="horizontal" aria-valuemin={0} aria-valuemax={100} aria-valuenow={50} aria-valuetext="50% da imagem mostra o antes">
+            <div className={"absolute \x69nset-y-0 w-px \x2dtranslate-x-1/\x32 \x62g-card \x73hadow-[\x30_0_0_1px_color-mix(\x69n_oklab,\x76ar(\x2d-primary)\x5f10%,\x74ransparent)]"} style={{ left: `${position}%` }}>
+              <div className={"absolute top-1/2 left-1/2 flex size-12 \x2dtranslate-x-1/\x32 \x2dtranslate-y-1/\x32 items-center justify-center rounded-full \x62g-card text-foreground \x73hadow-lg transition-transform duration-200 ease-calm \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x68over:\x73cale-105"} role="slider" tabIndex={0} onKeyDown={handleSliderKeyDown} aria-label="Comparar antes e depois" aria-orientation="horizontal" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(position)} aria-valuetext={`${Math.round(position)}% da imagem mostra o antes`}>
                 <svg className="size-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="m9 7-5 5 5 5" />
                   <path d="m15 7 5 5-5 5" />
