@@ -3,6 +3,7 @@ import type {
   CSSProperties,
   FormEvent,
   KeyboardEvent as ReactKeyboardEvent,
+  MouseEvent as ReactMouseEvent,
   PointerEvent as ReactPointerEvent,
   ReactNode,
 } from "react";
@@ -748,17 +749,68 @@ function ImportedSectionDraHelenaVasconcelos() {
   );
 }
 
+const CLINIC_PHOTOS = [
+  { name: "Recepção", src: "/site-assets/f60bfddd5c994add.jpg", alt: "Recepção ampla e clara, com poltronas e um jardim interno" },
+  { name: "Entrada", src: "/site-assets/5f9ecb9d92f9c2c7.jpg", alt: "Hall de entrada com poltronas e portas de vidro" },
+  { name: "Sala de avaliação", src: "/site-assets/33ab2839f7799720.jpg", alt: "Consultório com mesa de atendimento e poltronas" },
+  { name: "Sala de atendimento", src: "/site-assets/56ad6481a2cb4bbc.jpg", alt: "Sala reservada com maca e poltronas" },
+  { name: "Sala de estética facial", src: "/site-assets/b994f91ebc59975a.jpg", alt: "Sala com maca e equipamentos para tratamentos faciais" },
+  { name: "Sala de estética corporal", src: "/site-assets/6faa048d43493ff0.jpg", alt: "Sala com maca para tratamentos corporais" },
+  { name: "Sala de espera", src: "/site-assets/305e72712409764f.jpg", alt: "Ambiente de espera com poltrona e bancada" },
+  { name: "Coffee", src: "/site-assets/809590311977b2a0.jpg", alt: "Cantinho do café com máquina e xícaras" },
+];
+
 function ImportedSectionConheAACl() {
+  const stripRef = useRef<HTMLUListElement>(null);
+  const lightboxOpenerRef = useRef<HTMLElement | null>(null);
+  const [selectedPhoto, setSelectedPhoto] = useState(0);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
+  const goToPhoto = (index: number) => {
+    const bounded = Math.min(CLINIC_PHOTOS.length - 1, Math.max(0, index));
+    setSelectedPhoto(bounded);
+    const strip = stripRef.current;
+    const item = strip?.children.item(bounded) as HTMLElement | null;
+    if (strip && item) strip.scrollTo({ left: item.offsetLeft - strip.offsetLeft, behavior: "smooth" });
+  };
+  const handleGalleryClick = (event: ReactMouseEvent<HTMLDivElement>) => {
+    const button = (event.target as HTMLElement).closest("button");
+    const label = button?.getAttribute("aria-label") || "";
+    if (label.startsWith("Ampliar foto: ")) {
+      const index = CLINIC_PHOTOS.findIndex((photo) => label === `Ampliar foto: ${photo.name}`);
+      if (index >= 0) {
+        lightboxOpenerRef.current = button;
+        setLightboxIndex(index);
+      }
+    } else if (label.startsWith("Ir para a foto ")) {
+      const index = Number(label.match(/\d+/)?.[0]) - 1;
+      if (Number.isFinite(index)) goToPhoto(index);
+    } else if (label === "Fotos anteriores") {
+      stripRef.current?.scrollBy({ left: -(stripRef.current.clientWidth * 0.8), behavior: "smooth" });
+    } else if (label === "Próximas fotos") {
+      stripRef.current?.scrollBy({ left: stripRef.current.clientWidth * 0.8, behavior: "smooth" });
+    }
+  };
+  const closeLightbox = () => {
+    setLightboxIndex(null);
+    requestAnimationFrame(() => lightboxOpenerRef.current?.focus());
+  };
+
   return (
-    <section className={"\x73croll-mt-24 pt-16 pb-8 md:pt-24 md:pb-12"} id="conheca">
+    <section className={"\x73croll-mt-24 pt-16 pb-8 md:pt-24 md:pb-12"} id="conheca" data-selected-photo={selectedPhoto}>
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
         <div className="flex max-w-xl flex-col gap-4 reveal">
           <span className="type-eyebrow text-muted-foreground">Nosso espaço</span>
           <h2 className="type-headline text-foreground">Conheça a clínica</h2>
           <p className="type-body text-muted-foreground">Ambientes pensados para receber você com conforto, privacidade e tranquilidade, da chegada ao pós-atendimento.</p>
         </div>
-        <div className="reveal-group relative mt-10 md:mt-14">
-          <ul className={"flex \x73nap-x \x73nap-mandatory gap-4 overflow-x-auto [scrollbar-width:none] lg:gap-5"} aria-label="Fotos do espaço da clínica">
+        <div className="reveal-group relative mt-10 md:mt-14" onClick={handleGalleryClick}>
+          <ul ref={stripRef} className={"flex \x73nap-x \x73nap-mandatory gap-4 overflow-x-auto [scrollbar-width:none] lg:gap-5"} aria-label="Fotos do espaço da clínica" onScroll={(event) => {
+            const strip = event.currentTarget;
+            const items = Array.from(strip.children) as HTMLElement[];
+            const nearest = items.reduce((best, item, index) => Math.abs(item.offsetLeft - strip.offsetLeft - strip.scrollLeft) < best.distance ? { index, distance: Math.abs(item.offsetLeft - strip.offsetLeft - strip.scrollLeft) } : best, { index: 0, distance: Number.POSITIVE_INFINITY });
+            setSelectedPhoto(nearest.index);
+          }}>
             <li className={"reveal-mask shrink-0 basis-[84%] \x73nap-start sm:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-2.5rem)/3)]"} style={{ "--reveal-delay": "0ms" } as CSSProperties}>
               <BookingButton className={"group relative block aspect-[4/5] w-full \x63ursor-zoom-in overflow-hidden rounded-[20px] \x62g-muted \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2"} type="button" aria-label="Ampliar foto: Recepção">
                 <img className={"size-full object-cover transition-transform duration-700 ease-calm \x67roup-hover:\x73cale-[\x31.\x303]"} src="/site-assets/f60bfddd5c994add.jpg" alt="Recepção ampla e clara, com poltronas e um jardim interno" loading="lazy" width="1600" height="1200" />
@@ -808,12 +860,12 @@ function ImportedSectionConheAACl() {
               </BookingButton>
             </li>
           </ul>
-          <BookingButton className={"flex size-11 cursor-pointer items-center justify-center rounded-full \x62order \x62order-border \x62g-card text-foreground \x73hadow-sm transition-[opacity,background-color] duration-200 \x68over:\x62g-secondary \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x64isabled:\x70ointer-events-none disabled:opacity-0 absolute top-1/2 left-3 \x2dtranslate-y-1/\x32 lg:-left-5"} type="button" disabled aria-label="Fotos anteriores">
+          <BookingButton className={"flex size-11 cursor-pointer items-center justify-center rounded-full \x62order \x62order-border \x62g-card text-foreground \x73hadow-sm transition-[opacity,background-color] duration-200 \x68over:\x62g-secondary \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x64isabled:\x70ointer-events-none disabled:opacity-0 absolute top-1/2 left-3 \x2dtranslate-y-1/\x32 lg:-left-5"} type="button" disabled={selectedPhoto === 0} aria-label="Fotos anteriores">
             <svg className="size-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="m15 18-6-6 6-6" />
             </svg>
           </BookingButton>
-          <BookingButton className={"flex size-11 cursor-pointer items-center justify-center rounded-full \x62order \x62order-border \x62g-card text-foreground \x73hadow-sm transition-[opacity,background-color] duration-200 \x68over:\x62g-secondary \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x64isabled:\x70ointer-events-none disabled:opacity-0 absolute top-1/2 right-3 \x2dtranslate-y-1/\x32 lg:-right-5"} type="button" aria-label="Próximas fotos">
+          <BookingButton className={"flex size-11 cursor-pointer items-center justify-center rounded-full \x62order \x62order-border \x62g-card text-foreground \x73hadow-sm transition-[opacity,background-color] duration-200 \x68over:\x62g-secondary \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x64isabled:\x70ointer-events-none disabled:opacity-0 absolute top-1/2 right-3 \x2dtranslate-y-1/\x32 lg:-right-5"} type="button" disabled={selectedPhoto === CLINIC_PHOTOS.length - 1} aria-label="Próximas fotos">
             <svg className="size-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="m9 18 6-6-6-6" />
             </svg>
