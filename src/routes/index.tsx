@@ -1,5 +1,5 @@
 import type {
-  ButtonHTMLAttributes,
+  ComponentPropsWithRef,
   CSSProperties,
   FormEvent,
   KeyboardEvent as ReactKeyboardEvent,
@@ -1247,7 +1247,7 @@ function BookingProvider({ children }: { children: ReactNode }) {
   );
 }
 
-function BookingButton({ children, onClick, ...props }: ButtonHTMLAttributes<HTMLButtonElement>) {
+function BookingButton({ children, onClick, ref, ...props }: ComponentPropsWithRef<"button">) {
   const context = useContext(BookingContext);
   const label = props["aria-label"];
   const treatment = typeof label === "string" && label.startsWith("Agendar avaliação para ")
@@ -1257,6 +1257,7 @@ function BookingButton({ children, onClick, ...props }: ButtonHTMLAttributes<HTM
 
   return (
     <button
+      ref={ref}
       {...props}
       onClick={(event) => {
         onClick?.(event);
