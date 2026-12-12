@@ -773,7 +773,7 @@ function ImportedSectionConheAACl() {
     const item = strip?.children.item(bounded) as HTMLElement | null;
     if (strip && item) strip.scrollTo({ left: item.offsetLeft - strip.offsetLeft, behavior: "smooth" });
   };
-  const handleGalleryClick = (event: ReactMouseEvent<HTMLDivElement>) => {
+  const handleGalleryClick = (event: ReactMouseEvent<HTMLElement>) => {
     const button = (event.target as HTMLElement).closest("button");
     const label = button?.getAttribute("aria-label") || "";
     if (label.startsWith("Ampliar foto: ")) {
@@ -871,44 +871,44 @@ function ImportedSectionConheAACl() {
             </svg>
           </BookingButton>
         </div>
-        <ul className={"reveal mt-4 flex gap-2 overflow-x-auto p-1 [scrollbar-width:none] sm:gap-3 \x6cg:\x6austify-center"} aria-label="Miniaturas">
+        <ul className={"reveal mt-4 flex gap-2 overflow-x-auto p-1 [scrollbar-width:none] sm:gap-3 \x6cg:\x6austify-center"} aria-label="Miniaturas" onClick={handleGalleryClick}>
           <li className="shrink-0">
-            <BookingButton className={"block aspect-[4/3] w-16 cursor-pointer overflow-hidden rounded-lg \x62g-muted transition-opacity duration-200 \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 sm:w-20 opacity-100 \x72ing-2 \x72ing-primary \x72ing-offset-2 \x72ing-offset-background"} type="button" aria-label="Ir para a foto 1: Recepção" aria-current="true">
+            <BookingButton className={"block aspect-[4/3] w-16 cursor-pointer overflow-hidden rounded-lg \x62g-muted transition-opacity duration-200 \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 sm:w-20 opacity-100 \x72ing-2 \x72ing-primary \x72ing-offset-2 \x72ing-offset-background"} type="button" aria-label="Ir para a foto 1: Recepção" aria-current={selectedPhoto === 0}>
               <img className="size-full object-cover" src="/site-assets/f60bfddd5c994add.jpg" alt="" loading="lazy" width="160" height="120" />
             </BookingButton>
           </li>
           <li className="shrink-0">
-            <BookingButton className={"block aspect-[4/3] w-16 cursor-pointer overflow-hidden rounded-lg \x62g-muted transition-opacity duration-200 \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 sm:w-20 opacity-55 hover:opacity-100"} type="button" aria-label="Ir para a foto 2: Entrada" aria-current="false">
+            <BookingButton className={"block aspect-[4/3] w-16 cursor-pointer overflow-hidden rounded-lg \x62g-muted transition-opacity duration-200 \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 sm:w-20 opacity-55 hover:opacity-100"} type="button" aria-label="Ir para a foto 2: Entrada" aria-current={selectedPhoto === 1}>
               <img className="size-full object-cover" src="/site-assets/5f9ecb9d92f9c2c7.jpg" alt="" loading="lazy" width="160" height="120" />
             </BookingButton>
           </li>
           <li className="shrink-0">
-            <BookingButton className={"block aspect-[4/3] w-16 cursor-pointer overflow-hidden rounded-lg \x62g-muted transition-opacity duration-200 \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 sm:w-20 opacity-55 hover:opacity-100"} type="button" aria-label="Ir para a foto 3: Sala de avaliação" aria-current="false">
+            <BookingButton className={"block aspect-[4/3] w-16 cursor-pointer overflow-hidden rounded-lg \x62g-muted transition-opacity duration-200 \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 sm:w-20 opacity-55 hover:opacity-100"} type="button" aria-label="Ir para a foto 3: Sala de avaliação" aria-current={selectedPhoto === 2}>
               <img className="size-full object-cover" src="/site-assets/33ab2839f7799720.jpg" alt="" loading="lazy" width="160" height="120" />
             </BookingButton>
           </li>
           <li className="shrink-0">
-            <BookingButton className={"block aspect-[4/3] w-16 cursor-pointer overflow-hidden rounded-lg \x62g-muted transition-opacity duration-200 \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 sm:w-20 opacity-55 hover:opacity-100"} type="button" aria-label="Ir para a foto 4: Sala de atendimento" aria-current="false">
+            <BookingButton className={"block aspect-[4/3] w-16 cursor-pointer overflow-hidden rounded-lg \x62g-muted transition-opacity duration-200 \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 sm:w-20 opacity-55 hover:opacity-100"} type="button" aria-label="Ir para a foto 4: Sala de atendimento" aria-current={selectedPhoto === 3}>
               <img className="size-full object-cover" src="/site-assets/56ad6481a2cb4bbc.jpg" alt="" loading="lazy" width="160" height="120" />
             </BookingButton>
           </li>
           <li className="shrink-0">
-            <BookingButton className={"block aspect-[4/3] w-16 cursor-pointer overflow-hidden rounded-lg \x62g-muted transition-opacity duration-200 \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 sm:w-20 opacity-55 hover:opacity-100"} type="button" aria-label="Ir para a foto 5: Sala de estética facial" aria-current="false">
+            <BookingButton className={"block aspect-[4/3] w-16 cursor-pointer overflow-hidden rounded-lg \x62g-muted transition-opacity duration-200 \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 sm:w-20 opacity-55 hover:opacity-100"} type="button" aria-label="Ir para a foto 5: Sala de estética facial" aria-current={selectedPhoto === 4}>
               <img className="size-full object-cover" src="/site-assets/b994f91ebc59975a.jpg" alt="" loading="lazy" width="160" height="120" />
             </BookingButton>
           </li>
           <li className="shrink-0">
-            <BookingButton className={"block aspect-[4/3] w-16 cursor-pointer overflow-hidden rounded-lg \x62g-muted transition-opacity duration-200 \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 sm:w-20 opacity-55 hover:opacity-100"} type="button" aria-label="Ir para a foto 6: Sala de estética corporal" aria-current="false">
+            <BookingButton className={"block aspect-[4/3] w-16 cursor-pointer overflow-hidden rounded-lg \x62g-muted transition-opacity duration-200 \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 sm:w-20 opacity-55 hover:opacity-100"} type="button" aria-label="Ir para a foto 6: Sala de estética corporal" aria-current={selectedPhoto === 5}>
               <img className="size-full object-cover" src="/site-assets/6faa048d43493ff0.jpg" alt="" loading="lazy" width="160" height="120" />
             </BookingButton>
           </li>
           <li className="shrink-0">
-            <BookingButton className={"block aspect-[4/3] w-16 cursor-pointer overflow-hidden rounded-lg \x62g-muted transition-opacity duration-200 \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 sm:w-20 opacity-55 hover:opacity-100"} type="button" aria-label="Ir para a foto 7: Sala de espera" aria-current="false">
+            <BookingButton className={"block aspect-[4/3] w-16 cursor-pointer overflow-hidden rounded-lg \x62g-muted transition-opacity duration-200 \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 sm:w-20 opacity-55 hover:opacity-100"} type="button" aria-label="Ir para a foto 7: Sala de espera" aria-current={selectedPhoto === 6}>
               <img className="size-full object-cover" src="/site-assets/305e72712409764f.jpg" alt="" loading="lazy" width="160" height="120" />
             </BookingButton>
           </li>
           <li className="shrink-0">
-            <BookingButton className={"block aspect-[4/3] w-16 cursor-pointer overflow-hidden rounded-lg \x62g-muted transition-opacity duration-200 \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 sm:w-20 opacity-55 hover:opacity-100"} type="button" aria-label="Ir para a foto 8: Coffee" aria-current="false">
+            <BookingButton className={"block aspect-[4/3] w-16 cursor-pointer overflow-hidden rounded-lg \x62g-muted transition-opacity duration-200 \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 sm:w-20 opacity-55 hover:opacity-100"} type="button" aria-label="Ir para a foto 8: Coffee" aria-current={selectedPhoto === 7}>
               <img className="size-full object-cover" src="/site-assets/809590311977b2a0.jpg" alt="" loading="lazy" width="160" height="120" />
             </BookingButton>
           </li>
