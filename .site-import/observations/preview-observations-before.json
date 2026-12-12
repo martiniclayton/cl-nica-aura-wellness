@@ -22,14 +22,14 @@
         "trigger": "Pausar vídeo",
         "expected": "Video advances and pauses",
         "observed": {
-          "pass": false,
+          "pass": true,
           "times": [
-            1.135,
-            2.147
+            1.1912,
+            2.2022
           ],
-          "pausedAfterClick": false
+          "pausedAfterClick": true
         },
-        "status": "failed"
+        "status": "pass"
       },
       {
         "route": "/",
@@ -38,11 +38,11 @@
         "trigger": "Agendar avaliação",
         "expected": "Booking form opens",
         "observed": {
-          "pass": false,
-          "dialogs": 0,
-          "text": "No dialog opened"
+          "pass": true,
+          "dialogs": 1,
+          "text": "AVALIAÇÃO INDIVIDUALIZADA\nAgendar avaliação\n\nPreencha seus dados e continue pelo WhatsApp da clínica para confirmar o horário.\n\nNOME\nWHATSAPP\nTRATAMENTO DE INTERESSE\nAinda não sei — quero orientação\nBioestimuladores de Colágeno\nHarmonização Sutil\nToxina Botulínica\nBioestimulação Corporal\nUltrassom Microfocado\nRevitalização e Drenagem\nPERÍODO PREFERIDO\nManhã\nTarde\nSábado\nOBSERVAÇÕES (OPCIONAL)\nContinuar no WhatsApp\nFechar"
         },
-        "status": "failed"
+        "status": "pass"
       },
       {
         "route": "/",
@@ -53,7 +53,7 @@
         "observed": {
           "pass": true,
           "url": "http://localhost:8080/#procedimentos",
-          "scrollY": 1481
+          "scrollY": 1488
         },
         "status": "pass"
       },
@@ -64,14 +64,14 @@
         "trigger": "Facial, Corporal, Todos",
         "expected": "Show 3, 3 and 6 cards respectively",
         "observed": {
-          "pass": false,
+          "pass": true,
           "counts": {
-            "Facial": 6,
-            "Corporal": 6,
+            "Facial": 3,
+            "Corporal": 3,
             "Todos": 6
           }
         },
-        "status": "failed"
+        "status": "pass"
       },
       {
         "route": "/",
@@ -80,11 +80,11 @@
         "trigger": "ArrowRight",
         "expected": "Slider value changes",
         "observed": {
-          "pass": false,
+          "pass": true,
           "before": "50",
-          "after": "50"
+          "after": "54"
         },
-        "status": "failed"
+        "status": "pass"
       },
       {
         "route": "/",
@@ -93,11 +93,11 @@
         "trigger": "Como posso agendar minha consulta?",
         "expected": "Answer opens",
         "observed": {
-          "pass": false,
-          "expanded": "false",
-          "answer": ""
+          "pass": true,
+          "expanded": "true",
+          "answer": "O agendamento é feito com hora marcada pelo botão de avaliação ou pelo nosso canal de atendimento. Após escolher o melhor horário, enviamos a confirmação e todas as orientações prévias."
         },
-        "status": "failed"
+        "status": "pass"
       },
       {
         "route": "/",
@@ -106,11 +106,11 @@
         "trigger": "Ampliar foto: Recepção",
         "expected": "Enlarged image viewer opens",
         "observed": {
-          "pass": false,
-          "dialogs": 0,
-          "text": "No image dialog"
+          "pass": true,
+          "dialogs": 1,
+          "text": "01 / 08\nRecepção"
         },
-        "status": "failed"
+        "status": "pass"
       },
       {
         "route": "/",
@@ -119,12 +119,12 @@
         "trigger": "Ir para a foto 3",
         "expected": "Selects and scrolls to third photo",
         "observed": {
-          "pass": false,
+          "pass": true,
           "before": 0,
-          "after": 0,
-          "current": "false"
+          "after": 745,
+          "current": "true"
         },
-        "status": "failed"
+        "status": "pass"
       }
     ],
     "sections": [
@@ -336,11 +336,11 @@
         "trigger": "Agendar avaliação",
         "expected": "Booking form opens",
         "observed": {
-          "pass": false,
-          "dialogs": 0,
-          "text": "No dialog opened"
+          "pass": true,
+          "dialogs": 1,
+          "text": "AVALIAÇÃO INDIVIDUALIZADA\nAgendar avaliação\n\nPreencha seus dados e continue pelo WhatsApp da clínica para confirmar o horário.\n\nNOME\nWHATSAPP\nTRATAMENTO DE INTERESSE\nAinda não sei — quero orientação\nBioestimuladores de Colágeno\nHarmonização Sutil\nToxina Botulínica\nBioestimulação Corporal\nUltrassom Microfocado\nRevitalização e Drenagem\nPERÍODO PREFERIDO\nManhã\nTarde\nSábado\nOBSERVAÇÕES (OPCIONAL)\nContinuar no WhatsApp\nFechar"
         },
-        "status": "failed"
+        "status": "pass"
       },
       {
         "route": "/",
@@ -349,11 +349,23 @@
         "trigger": "Abrir menu",
         "expected": "Menu opens with all navigation links",
         "observed": {
-          "pass": false,
-          "expanded": "false",
-          "text": "No menu panel"
+          "pass": true,
+          "expanded": "true",
+          "text": "Antes e depois\nEspecialidades\nResultados reais\nQuem cuida de você\nConheça a clínica\nComo Funciona\nDepoimentos\nFAQ\nLocalização\nAgendar avaliação"
         },
-        "status": "failed"
+        "status": "pass"
+      },
+      {
+        "route": "/",
+        "viewport": "390x844",
+        "control": "phone menu link",
+        "trigger": "Especialidades",
+        "expected": "Navigates and closes menu",
+        "observed": {
+          "pass": true,
+          "url": "http://localhost:8080/#procedimentos"
+        },
+        "status": "pass"
       },
       {
         "route": "/",
@@ -362,14 +374,14 @@
         "trigger": "Facial, Corporal, Todos",
         "expected": "Show 3, 3 and 6 cards respectively",
         "observed": {
-          "pass": false,
+          "pass": true,
           "counts": {
-            "Facial": 6,
-            "Corporal": 6,
+            "Facial": 3,
+            "Corporal": 3,
             "Todos": 6
           }
         },
-        "status": "failed"
+        "status": "pass"
       },
       {
         "route": "/",
@@ -378,11 +390,11 @@
         "trigger": "ArrowRight",
         "expected": "Slider value changes",
         "observed": {
-          "pass": false,
+          "pass": true,
           "before": "50",
-          "after": "50"
+          "after": "54"
         },
-        "status": "failed"
+        "status": "pass"
       },
       {
         "route": "/",
@@ -391,11 +403,11 @@
         "trigger": "Como posso agendar minha consulta?",
         "expected": "Answer opens",
         "observed": {
-          "pass": false,
-          "expanded": "false",
-          "answer": ""
+          "pass": true,
+          "expanded": "true",
+          "answer": "O agendamento é feito com hora marcada pelo botão de avaliação ou pelo nosso canal de atendimento. Após escolher o melhor horário, enviamos a confirmação e todas as orientações prévias."
         },
-        "status": "failed"
+        "status": "pass"
       },
       {
         "route": "/",
@@ -404,11 +416,11 @@
         "trigger": "Ampliar foto: Recepção",
         "expected": "Enlarged image viewer opens",
         "observed": {
-          "pass": false,
-          "dialogs": 0,
-          "text": "No image dialog"
+          "pass": true,
+          "dialogs": 1,
+          "text": "01 / 08\nRecepção"
         },
-        "status": "failed"
+        "status": "pass"
       },
       {
         "route": "/",
@@ -417,12 +429,12 @@
         "trigger": "Ir para a foto 3",
         "expected": "Selects and scrolls to third photo",
         "observed": {
-          "pass": false,
+          "pass": true,
           "before": 0,
-          "after": 0,
-          "current": "false"
+          "after": 611,
+          "current": "true"
         },
-        "status": "failed"
+        "status": "pass"
       }
     ],
     "sections": [
@@ -573,11 +585,11 @@
         "visible": true,
         "box": {
           "x": 0,
-          "y": -67.28125,
+          "y": -54.28125,
           "width": 390,
-          "height": 1010.046875
+          "height": 985
         },
-        "scrollY": 12079,
+        "scrollY": 12066,
         "screenshot": "/tmp/browser/aura-preview/screenshots/preview-mobile-section-11.png"
       },
       {
@@ -587,11 +599,11 @@
         "visible": true,
         "box": {
           "x": 0,
-          "y": -168.234375,
+          "y": -168.28125,
           "width": 390,
           "height": 1212.890625
         },
-        "scrollY": 13190,
+        "scrollY": 13165,
         "screenshot": "/tmp/browser/aura-preview/screenshots/preview-mobile-section-12.png"
       },
       {
@@ -601,11 +613,11 @@
         "visible": true,
         "box": {
           "x": 0,
-          "y": 159.65625,
+          "y": 159.609375,
           "width": 390,
           "height": 461
         },
-        "scrollY": 14075,
+        "scrollY": 14050,
         "screenshot": "/tmp/browser/aura-preview/screenshots/preview-mobile-section-13.png"
       }
     ],
