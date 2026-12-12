@@ -1614,7 +1614,9 @@ function ClinicLightbox({ index, onChange, onClose }: { index: number; onChange:
   });
 
   return (
-    <div role="dialog" aria-modal="true" aria-labelledby="clinic-lightbox-title" className="fixed inset-0 z-50 flex animate-in fade-in-0 flex-col bg-black text-primary-foreground outline-hidden" tabIndex={-1}>
+    <>
+      <div className="fixed inset-0 z-50 animate-in bg-primary/90 backdrop-blur-sm fade-in-0" aria-hidden="true" />
+    <div role="dialog" aria-modal="true" aria-labelledby="clinic-lightbox-title" className="fixed inset-0 z-50 flex animate-in fade-in-0 flex-col text-primary-foreground outline-hidden" tabIndex={-1}>
       <div className="flex items-center justify-between gap-4 px-5 py-4 sm:px-8">
         <span data-testid="lightbox-counter" className="text-sm font-medium tracking-[0.08em]">{String(index + 1).padStart(2, "0")} / {String(CLINIC_PHOTOS.length).padStart(2, "0")}</span>
         <button ref={closeRef} type="button" aria-label="Fechar" onClick={onClose} className="flex size-11 cursor-pointer items-center justify-center rounded-full border border-primary-foreground/30 transition-colors duration-200 hover:bg-primary-foreground/10 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-foreground">
@@ -1632,6 +1634,7 @@ function ClinicLightbox({ index, onChange, onClose }: { index: number; onChange:
       </div>
       <h2 id="clinic-lightbox-title" className="px-5 py-5 text-center text-base font-normal sm:px-8">{photo.name}</h2>
     </div>
+    </>
   );
 }
 
