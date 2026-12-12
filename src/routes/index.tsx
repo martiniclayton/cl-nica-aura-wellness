@@ -1,5 +1,12 @@
-import type { CSSProperties } from "react";
-import { useEffect } from "react";
+import type {
+  ButtonHTMLAttributes,
+  CSSProperties,
+  FormEvent,
+  KeyboardEvent as ReactKeyboardEvent,
+  PointerEvent as ReactPointerEvent,
+  ReactNode,
+} from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import capturedCSS from "../styles/site.css?raw";
 
@@ -12,7 +19,7 @@ export const Route = createFileRoute("/")({
 function Index() {
   useImportedLayout();
   return (
-    <>
+    <BookingProvider>
       <style>{capturedCSS}</style>
       <ImportedHeader />
       <main id="inicio">
@@ -43,13 +50,13 @@ function Index() {
               <div className={"\x62g-scrim-soft absolute inset-0 -z-10"} aria-hidden="true" />
               <span className={"type-eyebrow \x74ext-primary-foreground/\x380"}>Avaliação Individualizada</span>
               <h2 className="type-headline max-w-2xl text-primary-foreground">Pronta para cuidar da sua pele com naturalidade?</h2>
-              <button className={"inline-flex h-12 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-7 text-sm font-medium tracking-[0.01em] transition-[background-color,color,border-color,transform,box-shadow] duration-200 ease-calm \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x66ocus-visible:\x72ing-offset-background \x61ctive:\x73cale-[\x30.\x398] \x64isabled:\x70ointer-events-none disabled:opacity-50 \x62order \x62order-black/\x310 \x62g-white/\x375 text-neutral-900 \x73hadow-sm \x62ackdrop-blur-md \x68over:\x62g-white/\x390 mt-2"} type="button">Agendar avaliação</button>
+              <BookingButton className={"inline-flex h-12 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-7 text-sm font-medium tracking-[0.01em] transition-[background-color,color,border-color,transform,box-shadow] duration-200 ease-calm \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x66ocus-visible:\x72ing-offset-background \x61ctive:\x73cale-[\x30.\x398] \x64isabled:\x70ointer-events-none disabled:opacity-50 \x62order \x62order-black/\x310 \x62g-white/\x375 text-neutral-900 \x73hadow-sm \x62ackdrop-blur-md \x68over:\x62g-white/\x390 mt-2"} type="button">Agendar avaliação</BookingButton>
             </div>
           </div>
         </section>
       </main>
       <ImportedFooter />
-    </>
+    </BookingProvider>
   );
 }
 
@@ -87,14 +94,14 @@ function ImportedHeader() {
             </ul>
           </nav>
           <div className="flex items-center justify-end gap-2">
-            <button className={"cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium tracking-[0.01em] transition-[background-color,color,border-color,transform,box-shadow] duration-200 ease-calm \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x66ocus-visible:\x72ing-offset-background \x61ctive:\x73cale-[\x30.\x398] \x64isabled:\x70ointer-events-none disabled:opacity-50 \x62order \x62order-black/\x310 \x62g-white/\x375 text-neutral-900 \x73hadow-sm \x62ackdrop-blur-md \x68over:\x62g-white/\x390 hidden h-10 px-5 \x73m:\x69nline-flex"} type="button">Agendar avaliação</button>
-            <button className={"flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors duration-200 \x68over:\x62g-current/\x310 \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-current \x78l:\x68idden"} type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu">
+            <BookingButton className={"cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium tracking-[0.01em] transition-[background-color,color,border-color,transform,box-shadow] duration-200 ease-calm \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x66ocus-visible:\x72ing-offset-background \x61ctive:\x73cale-[\x30.\x398] \x64isabled:\x70ointer-events-none disabled:opacity-50 \x62order \x62order-black/\x310 \x62g-white/\x375 text-neutral-900 \x73hadow-sm \x62ackdrop-blur-md \x68over:\x62g-white/\x390 hidden h-10 px-5 \x73m:\x69nline-flex"} type="button">Agendar avaliação</BookingButton>
+            <BookingButton className={"flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors duration-200 \x68over:\x62g-current/\x310 \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-current \x78l:\x68idden"} type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu">
               <svg className="size-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M4 5h16" />
                 <path d="M4 12h16" />
                 <path d="M4 19h16" />
               </svg>
-            </button>
+            </BookingButton>
           </div>
         </div>
       </div>
@@ -107,17 +114,17 @@ function ImportedSectionNaturalidadeCuidadoEPrecis() {
     <section className="px-3 pt-3 sm:px-5 sm:pt-5">
       <div className="relative isolate mx-auto flex h-[calc(100svh-1.5rem)] max-h-[820px] min-h-[560px] w-full max-w-[1400px] flex-col items-center justify-center overflow-hidden rounded-[20px] sm:h-[calc(100svh-2.5rem)]">
         <video className={"absolute inset-0 -z-20 size-full object-cover hero-zoom \x6fbject-[\x364%\x5f42%]"} style={{ transform: "scale(1)" }} src="/site-assets/3f999a39259719f0.mp4" poster="/site-assets/527788bc489303a4.jpg" muted loop playsInline preload="auto" aria-label="Paciente recebendo procedimento facial em clínica de estética." />
-        <button className={"absolute right-3 bottom-3 z-10 flex size-8 cursor-pointer items-center justify-center rounded-full \x62order \x62order-border \x62g-card/\x385 text-foreground \x62ackdrop-blur-md transition-colors duration-200 \x68over:\x62g-card \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x66ocus-visible:\x6futline-hidden sm:right-5 sm:bottom-5"} type="button" aria-label="Pausar vídeo">
+        <BookingButton className={"absolute right-3 bottom-3 z-10 flex size-8 cursor-pointer items-center justify-center rounded-full \x62order \x62order-border \x62g-card/\x385 text-foreground \x62ackdrop-blur-md transition-colors duration-200 \x68over:\x62g-card \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x66ocus-visible:\x6futline-hidden sm:right-5 sm:bottom-5"} type="button" aria-label="Pausar vídeo">
           <svg className="size-3.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <rect x="14" y="3" width="5" height="18" rx="1" />
             <rect x="5" y="3" width="5" height="18" rx="1" />
           </svg>
-        </button>
+        </BookingButton>
         <div className={"\x62g-scrim-hero absolute inset-0 -z-10"} aria-hidden="true" />
         <div className="flex max-w-3xl flex-col items-center gap-7 px-6 pt-16 text-center sm:gap-8 sm:px-9">
           <span className={"type-eyebrow hero-rise \x74ext-primary-foreground/\x385"} style={{ "--reveal-delay": "150ms", transform: "translateY(0px)", opacity: "1" } as CSSProperties}>Clínica Aura</span>
           <h1 className="type-display hero-rise text-primary-foreground" style={{ "--reveal-delay": "300ms", transform: "translateY(0px)", opacity: "1" } as CSSProperties}>Naturalidade, cuidado e precisão em cada detalhe</h1>
-          <button className={"inline-flex h-12 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-7 text-sm font-medium tracking-[0.01em] transition-[background-color,color,border-color,transform,box-shadow] duration-200 ease-calm \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x66ocus-visible:\x72ing-offset-background \x61ctive:\x73cale-[\x30.\x398] \x64isabled:\x70ointer-events-none disabled:opacity-50 \x62order \x62order-black/\x310 \x62g-white/\x375 text-neutral-900 \x73hadow-sm \x62ackdrop-blur-md \x68over:\x62g-white/\x390 hero-rise"} style={{ "--reveal-delay": "450ms", transform: "translateY(0px)", opacity: "1" } as CSSProperties} type="button">Agendar avaliação</button>
+          <BookingButton className={"inline-flex h-12 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-7 text-sm font-medium tracking-[0.01em] transition-[background-color,color,border-color,transform,box-shadow] duration-200 ease-calm \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x66ocus-visible:\x72ing-offset-background \x61ctive:\x73cale-[\x30.\x398] \x64isabled:\x70ointer-events-none disabled:opacity-50 \x62order \x62order-black/\x310 \x62g-white/\x375 text-neutral-900 \x73hadow-sm \x62ackdrop-blur-md \x68over:\x62g-white/\x390 hero-rise"} style={{ "--reveal-delay": "450ms", transform: "translateY(0px)", opacity: "1" } as CSSProperties} type="button">Agendar avaliação</BookingButton>
         </div>
       </div>
     </section>
@@ -176,12 +183,12 @@ function ImportedSectionTratamentosEProcedimentosDa() {
             </div>
           </div>
         </div>
-        <button className={"absolute flex size-8 cursor-pointer items-center justify-center rounded-full \x62order \x62order-border \x62g-card/\x385 text-foreground \x62ackdrop-blur-md transition-colors duration-200 \x68over:\x62g-card \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x6dotion-reduce:\x68idden top-1/2 right-3 \x2dtranslate-y-1/\x32 sm:right-5"} type="button" aria-label="Pausar faixa de procedimentos">
+        <BookingButton className={"absolute flex size-8 cursor-pointer items-center justify-center rounded-full \x62order \x62order-border \x62g-card/\x385 text-foreground \x62ackdrop-blur-md transition-colors duration-200 \x68over:\x62g-card \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x6dotion-reduce:\x68idden top-1/2 right-3 \x2dtranslate-y-1/\x32 sm:right-5"} type="button" aria-label="Pausar faixa de procedimentos">
           <svg className="size-3.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <rect x="14" y="3" width="5" height="18" rx="1" />
             <rect x="5" y="3" width="5" height="18" rx="1" />
           </svg>
-        </button>
+        </BookingButton>
       </div>
     </section>
   );
@@ -231,9 +238,9 @@ function ImportedSectionTratamentosParaRostoE() {
             <p className="type-body text-muted-foreground">Cada protocolo é definido após avaliação clínica individualizada, combinando técnicas seguras e evidência científica para resultados naturais.</p>
           </div>
           <div className={"inline-flex shrink-0 self-start rounded-full \x62order \x62order-border \x62g-card p-1 md:self-auto"} role="group" aria-label="Filtrar tratamentos por categoria">
-            <button className={"h-10 cursor-pointer rounded-full px-5 text-sm font-medium transition-colors duration-200 ease-calm \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x62g-primary text-primary-foreground"} type="button" aria-pressed="true">Todos</button>
-            <button className={"h-10 cursor-pointer rounded-full px-5 text-sm font-medium transition-colors duration-200 ease-calm \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 text-muted-foreground hover:text-foreground"} type="button" aria-pressed="false">Facial</button>
-            <button className={"h-10 cursor-pointer rounded-full px-5 text-sm font-medium transition-colors duration-200 ease-calm \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 text-muted-foreground hover:text-foreground"} type="button" aria-pressed="false">Corporal</button>
+            <BookingButton className={"h-10 cursor-pointer rounded-full px-5 text-sm font-medium transition-colors duration-200 ease-calm \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x62g-primary text-primary-foreground"} type="button" aria-pressed="true">Todos</BookingButton>
+            <BookingButton className={"h-10 cursor-pointer rounded-full px-5 text-sm font-medium transition-colors duration-200 ease-calm \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 text-muted-foreground hover:text-foreground"} type="button" aria-pressed="false">Facial</BookingButton>
+            <BookingButton className={"h-10 cursor-pointer rounded-full px-5 text-sm font-medium transition-colors duration-200 ease-calm \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 text-muted-foreground hover:text-foreground"} type="button" aria-pressed="false">Corporal</BookingButton>
           </div>
         </div>
         <ul className="mt-10 grid min-w-0 gap-4 sm:grid-cols-2 md:mt-14 lg:grid-cols-3 lg:gap-5">
@@ -246,7 +253,7 @@ function ImportedSectionTratamentosParaRostoE() {
                 <div className="flex min-w-0 max-w-full flex-col gap-2 p-6 text-primary-foreground sm:p-7">
                   <h3 className={"type-title min-w-0 \x62reak-words"}>Bioestimuladores de Colágeno</h3>
                   <p className={"type-small min-w-0 \x62reak-words \x74ext-primary-foreground/\x385"}>Estímulo gradual da firmeza e elasticidade cutânea, promovendo sustentação e viço de forma progressiva.</p>
-                  <button className={"inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium tracking-[0.01em] transition-[background-color,color,border-color,transform,box-shadow] duration-200 ease-calm \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x66ocus-visible:\x72ing-offset-background \x61ctive:\x73cale-[\x30.\x398] \x64isabled:\x70ointer-events-none disabled:opacity-50 \x62order \x62order-black/\x310 \x62g-white/\x375 text-neutral-900 \x73hadow-sm \x62ackdrop-blur-md \x68over:\x62g-white/\x390 mt-4 h-11 self-start px-6"} type="button" aria-label="Agendar avaliação para Bioestimuladores de Colágeno">Agendar avaliação<svg className={"size-4 transition-transform duration-300 ease-calm \x67roup-hover:\x74ranslate-x-1"} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></button>
+                  <BookingButton className={"inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium tracking-[0.01em] transition-[background-color,color,border-color,transform,box-shadow] duration-200 ease-calm \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x66ocus-visible:\x72ing-offset-background \x61ctive:\x73cale-[\x30.\x398] \x64isabled:\x70ointer-events-none disabled:opacity-50 \x62order \x62order-black/\x310 \x62g-white/\x375 text-neutral-900 \x73hadow-sm \x62ackdrop-blur-md \x68over:\x62g-white/\x390 mt-4 h-11 self-start px-6"} type="button" aria-label="Agendar avaliação para Bioestimuladores de Colágeno">Agendar avaliação<svg className={"size-4 transition-transform duration-300 ease-calm \x67roup-hover:\x74ranslate-x-1"} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></BookingButton>
                 </div>
               </article>
             </div>
@@ -260,7 +267,7 @@ function ImportedSectionTratamentosParaRostoE() {
                 <div className="flex min-w-0 max-w-full flex-col gap-2 p-6 text-primary-foreground sm:p-7">
                   <h3 className={"type-title min-w-0 \x62reak-words"}>Harmonização Sutil</h3>
                   <p className={"type-small min-w-0 \x62reak-words \x74ext-primary-foreground/\x385"}>Equilíbrio de proporções e contorno facial com preenchimento estratégico e respeito absoluto aos traços naturais.</p>
-                  <button className={"inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium tracking-[0.01em] transition-[background-color,color,border-color,transform,box-shadow] duration-200 ease-calm \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x66ocus-visible:\x72ing-offset-background \x61ctive:\x73cale-[\x30.\x398] \x64isabled:\x70ointer-events-none disabled:opacity-50 \x62order \x62order-black/\x310 \x62g-white/\x375 text-neutral-900 \x73hadow-sm \x62ackdrop-blur-md \x68over:\x62g-white/\x390 mt-4 h-11 self-start px-6"} type="button" aria-label="Agendar avaliação para Harmonização Sutil">Agendar avaliação<svg className={"size-4 transition-transform duration-300 ease-calm \x67roup-hover:\x74ranslate-x-1"} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></button>
+                  <BookingButton className={"inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium tracking-[0.01em] transition-[background-color,color,border-color,transform,box-shadow] duration-200 ease-calm \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x66ocus-visible:\x72ing-offset-background \x61ctive:\x73cale-[\x30.\x398] \x64isabled:\x70ointer-events-none disabled:opacity-50 \x62order \x62order-black/\x310 \x62g-white/\x375 text-neutral-900 \x73hadow-sm \x62ackdrop-blur-md \x68over:\x62g-white/\x390 mt-4 h-11 self-start px-6"} type="button" aria-label="Agendar avaliação para Harmonização Sutil">Agendar avaliação<svg className={"size-4 transition-transform duration-300 ease-calm \x67roup-hover:\x74ranslate-x-1"} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></BookingButton>
                 </div>
               </article>
             </div>
@@ -274,7 +281,7 @@ function ImportedSectionTratamentosParaRostoE() {
                 <div className="flex min-w-0 max-w-full flex-col gap-2 p-6 text-primary-foreground sm:p-7">
                   <h3 className={"type-title min-w-0 \x62reak-words"}>Toxina Botulínica</h3>
                   <p className={"type-small min-w-0 \x62reak-words \x74ext-primary-foreground/\x385"}>Suavização de linhas dinâmicas de expressão preservando a leveza do olhar e a naturalidade dos movimentos.</p>
-                  <button className={"inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium tracking-[0.01em] transition-[background-color,color,border-color,transform,box-shadow] duration-200 ease-calm \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x66ocus-visible:\x72ing-offset-background \x61ctive:\x73cale-[\x30.\x398] \x64isabled:\x70ointer-events-none disabled:opacity-50 \x62order \x62order-black/\x310 \x62g-white/\x375 text-neutral-900 \x73hadow-sm \x62ackdrop-blur-md \x68over:\x62g-white/\x390 mt-4 h-11 self-start px-6"} type="button" aria-label="Agendar avaliação para Toxina Botulínica">Agendar avaliação<svg className={"size-4 transition-transform duration-300 ease-calm \x67roup-hover:\x74ranslate-x-1"} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></button>
+                  <BookingButton className={"inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium tracking-[0.01em] transition-[background-color,color,border-color,transform,box-shadow] duration-200 ease-calm \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x66ocus-visible:\x72ing-offset-background \x61ctive:\x73cale-[\x30.\x398] \x64isabled:\x70ointer-events-none disabled:opacity-50 \x62order \x62order-black/\x310 \x62g-white/\x375 text-neutral-900 \x73hadow-sm \x62ackdrop-blur-md \x68over:\x62g-white/\x390 mt-4 h-11 self-start px-6"} type="button" aria-label="Agendar avaliação para Toxina Botulínica">Agendar avaliação<svg className={"size-4 transition-transform duration-300 ease-calm \x67roup-hover:\x74ranslate-x-1"} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></BookingButton>
                 </div>
               </article>
             </div>
@@ -288,7 +295,7 @@ function ImportedSectionTratamentosParaRostoE() {
                 <div className="flex min-w-0 max-w-full flex-col gap-2 p-6 text-primary-foreground sm:p-7">
                   <h3 className={"type-title min-w-0 \x62reak-words"}>Bioestimulação Corporal</h3>
                   <p className={"type-small min-w-0 \x62reak-words \x74ext-primary-foreground/\x385"}>Protocolos voltados à firmeza e melhora da qualidade dérmica em áreas como abdômen, braços e glúteos.</p>
-                  <button className={"inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium tracking-[0.01em] transition-[background-color,color,border-color,transform,box-shadow] duration-200 ease-calm \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x66ocus-visible:\x72ing-offset-background \x61ctive:\x73cale-[\x30.\x398] \x64isabled:\x70ointer-events-none disabled:opacity-50 \x62order \x62order-black/\x310 \x62g-white/\x375 text-neutral-900 \x73hadow-sm \x62ackdrop-blur-md \x68over:\x62g-white/\x390 mt-4 h-11 self-start px-6"} type="button" aria-label="Agendar avaliação para Bioestimulação Corporal">Agendar avaliação<svg className={"size-4 transition-transform duration-300 ease-calm \x67roup-hover:\x74ranslate-x-1"} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></button>
+                  <BookingButton className={"inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium tracking-[0.01em] transition-[background-color,color,border-color,transform,box-shadow] duration-200 ease-calm \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x66ocus-visible:\x72ing-offset-background \x61ctive:\x73cale-[\x30.\x398] \x64isabled:\x70ointer-events-none disabled:opacity-50 \x62order \x62order-black/\x310 \x62g-white/\x375 text-neutral-900 \x73hadow-sm \x62ackdrop-blur-md \x68over:\x62g-white/\x390 mt-4 h-11 self-start px-6"} type="button" aria-label="Agendar avaliação para Bioestimulação Corporal">Agendar avaliação<svg className={"size-4 transition-transform duration-300 ease-calm \x67roup-hover:\x74ranslate-x-1"} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></BookingButton>
                 </div>
               </article>
             </div>
@@ -302,7 +309,7 @@ function ImportedSectionTratamentosParaRostoE() {
                 <div className="flex min-w-0 max-w-full flex-col gap-2 p-6 text-primary-foreground sm:p-7">
                   <h3 className={"type-title min-w-0 \x62reak-words"}>Ultrassom Microfocado</h3>
                   <p className={"type-small min-w-0 \x62reak-words \x74ext-primary-foreground/\x385"}>Tecnologia não invasiva para sustentação tecidual, redução de flacidez localizada e definição de contorno.</p>
-                  <button className={"inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium tracking-[0.01em] transition-[background-color,color,border-color,transform,box-shadow] duration-200 ease-calm \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x66ocus-visible:\x72ing-offset-background \x61ctive:\x73cale-[\x30.\x398] \x64isabled:\x70ointer-events-none disabled:opacity-50 \x62order \x62order-black/\x310 \x62g-white/\x375 text-neutral-900 \x73hadow-sm \x62ackdrop-blur-md \x68over:\x62g-white/\x390 mt-4 h-11 self-start px-6"} type="button" aria-label="Agendar avaliação para Ultrassom Microfocado">Agendar avaliação<svg className={"size-4 transition-transform duration-300 ease-calm \x67roup-hover:\x74ranslate-x-1"} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></button>
+                  <BookingButton className={"inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium tracking-[0.01em] transition-[background-color,color,border-color,transform,box-shadow] duration-200 ease-calm \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x66ocus-visible:\x72ing-offset-background \x61ctive:\x73cale-[\x30.\x398] \x64isabled:\x70ointer-events-none disabled:opacity-50 \x62order \x62order-black/\x310 \x62g-white/\x375 text-neutral-900 \x73hadow-sm \x62ackdrop-blur-md \x68over:\x62g-white/\x390 mt-4 h-11 self-start px-6"} type="button" aria-label="Agendar avaliação para Ultrassom Microfocado">Agendar avaliação<svg className={"size-4 transition-transform duration-300 ease-calm \x67roup-hover:\x74ranslate-x-1"} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></BookingButton>
                 </div>
               </article>
             </div>
@@ -316,7 +323,7 @@ function ImportedSectionTratamentosParaRostoE() {
                 <div className="flex min-w-0 max-w-full flex-col gap-2 p-6 text-primary-foreground sm:p-7">
                   <h3 className={"type-title min-w-0 \x62reak-words"}>Revitalização e Drenagem</h3>
                   <p className={"type-small min-w-0 \x62reak-words \x74ext-primary-foreground/\x385"}>Associação personalizada de drenagem clínica e ativos para reduzir retenção e uniformizar a textura da pele.</p>
-                  <button className={"inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium tracking-[0.01em] transition-[background-color,color,border-color,transform,box-shadow] duration-200 ease-calm \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x66ocus-visible:\x72ing-offset-background \x61ctive:\x73cale-[\x30.\x398] \x64isabled:\x70ointer-events-none disabled:opacity-50 \x62order \x62order-black/\x310 \x62g-white/\x375 text-neutral-900 \x73hadow-sm \x62ackdrop-blur-md \x68over:\x62g-white/\x390 mt-4 h-11 self-start px-6"} type="button" aria-label="Agendar avaliação para Revitalização e Drenagem">Agendar avaliação<svg className={"size-4 transition-transform duration-300 ease-calm \x67roup-hover:\x74ranslate-x-1"} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></button>
+                  <BookingButton className={"inline-flex cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium tracking-[0.01em] transition-[background-color,color,border-color,transform,box-shadow] duration-200 ease-calm \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x66ocus-visible:\x72ing-offset-background \x61ctive:\x73cale-[\x30.\x398] \x64isabled:\x70ointer-events-none disabled:opacity-50 \x62order \x62order-black/\x310 \x62g-white/\x375 text-neutral-900 \x73hadow-sm \x62ackdrop-blur-md \x68over:\x62g-white/\x390 mt-4 h-11 self-start px-6"} type="button" aria-label="Agendar avaliação para Revitalização e Drenagem">Agendar avaliação<svg className={"size-4 transition-transform duration-300 ease-calm \x67roup-hover:\x74ranslate-x-1"} xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></BookingButton>
                 </div>
               </article>
             </div>
@@ -507,12 +514,12 @@ function ImportedSectionResultadosReais() {
               </div>
             </div>
           </div>
-          <button className={"absolute flex size-8 cursor-pointer items-center justify-center rounded-full \x62order \x62order-border \x62g-card/\x385 text-foreground \x62ackdrop-blur-md transition-colors duration-200 \x68over:\x62g-card \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x6dotion-reduce:\x68idden top-3 right-3 sm:top-5 sm:right-5"} type="button" aria-label="Pausar galeria de fotos">
+          <BookingButton className={"absolute flex size-8 cursor-pointer items-center justify-center rounded-full \x62order \x62order-border \x62g-card/\x385 text-foreground \x62ackdrop-blur-md transition-colors duration-200 \x68over:\x62g-card \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x6dotion-reduce:\x68idden top-3 right-3 sm:top-5 sm:right-5"} type="button" aria-label="Pausar galeria de fotos">
             <svg className="size-3.5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <rect x="14" y="3" width="5" height="18" rx="1" />
               <rect x="5" y="3" width="5" height="18" rx="1" />
             </svg>
-          </button>
+          </BookingButton>
         </div>
       </div>
     </section>
@@ -609,7 +616,7 @@ function ImportedSectionDraHelenaVasconcelos() {
             </ul>
           </div>
           <div>
-            <button className={"inline-flex h-12 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-7 text-sm font-medium tracking-[0.01em] transition-[background-color,color,border-color,transform,box-shadow] duration-200 ease-calm \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x66ocus-visible:\x72ing-offset-background \x61ctive:\x73cale-[\x30.\x398] \x64isabled:\x70ointer-events-none disabled:opacity-50 \x62order \x62order-black/\x310 \x62g-white/\x375 text-neutral-900 \x73hadow-sm \x62ackdrop-blur-md \x68over:\x62g-white/\x390"} type="button">Agendar avaliação</button>
+            <BookingButton className={"inline-flex h-12 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-7 text-sm font-medium tracking-[0.01em] transition-[background-color,color,border-color,transform,box-shadow] duration-200 ease-calm \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x66ocus-visible:\x72ing-offset-background \x61ctive:\x73cale-[\x30.\x398] \x64isabled:\x70ointer-events-none disabled:opacity-50 \x62order \x62order-black/\x310 \x62g-white/\x375 text-neutral-900 \x73hadow-sm \x62ackdrop-blur-md \x68over:\x62g-white/\x390"} type="button">Agendar avaliação</BookingButton>
           </div>
         </div>
       </div>
@@ -629,105 +636,105 @@ function ImportedSectionConheAACl() {
         <div className="reveal-group relative mt-10 md:mt-14">
           <ul className={"flex \x73nap-x \x73nap-mandatory gap-4 overflow-x-auto [scrollbar-width:none] lg:gap-5"} aria-label="Fotos do espaço da clínica">
             <li className={"reveal-mask shrink-0 basis-[84%] \x73nap-start sm:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-2.5rem)/3)]"} style={{ "--reveal-delay": "0ms" } as CSSProperties}>
-              <button className={"group relative block aspect-[4/5] w-full \x63ursor-zoom-in overflow-hidden rounded-[20px] \x62g-muted \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2"} type="button" aria-label="Ampliar foto: Recepção">
+              <BookingButton className={"group relative block aspect-[4/5] w-full \x63ursor-zoom-in overflow-hidden rounded-[20px] \x62g-muted \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2"} type="button" aria-label="Ampliar foto: Recepção">
                 <img className={"size-full object-cover transition-transform duration-700 ease-calm \x67roup-hover:\x73cale-[\x31.\x303]"} src="/site-assets/f60bfddd5c994add.jpg" alt="Recepção ampla e clara, com poltronas e um jardim interno" loading="lazy" width="1600" height="1200" />
                 <span className={"absolute bottom-4 left-4 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md"}>Recepção</span>
-              </button>
+              </BookingButton>
             </li>
             <li className={"reveal-mask shrink-0 basis-[84%] \x73nap-start sm:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-2.5rem)/3)]"} style={{ "--reveal-delay": "90ms" } as CSSProperties}>
-              <button className={"group relative block aspect-[4/5] w-full \x63ursor-zoom-in overflow-hidden rounded-[20px] \x62g-muted \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2"} type="button" aria-label="Ampliar foto: Entrada">
+              <BookingButton className={"group relative block aspect-[4/5] w-full \x63ursor-zoom-in overflow-hidden rounded-[20px] \x62g-muted \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2"} type="button" aria-label="Ampliar foto: Entrada">
                 <img className={"size-full object-cover transition-transform duration-700 ease-calm \x67roup-hover:\x73cale-[\x31.\x303]"} src="/site-assets/5f9ecb9d92f9c2c7.jpg" alt="Hall de entrada com poltronas e portas de vidro" loading="lazy" width="1600" height="1200" />
                 <span className={"absolute bottom-4 left-4 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md"}>Entrada</span>
-              </button>
+              </BookingButton>
             </li>
             <li className={"reveal-mask shrink-0 basis-[84%] \x73nap-start sm:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-2.5rem)/3)]"} style={{ "--reveal-delay": "180ms" } as CSSProperties}>
-              <button className={"group relative block aspect-[4/5] w-full \x63ursor-zoom-in overflow-hidden rounded-[20px] \x62g-muted \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2"} type="button" aria-label="Ampliar foto: Sala de avaliação">
+              <BookingButton className={"group relative block aspect-[4/5] w-full \x63ursor-zoom-in overflow-hidden rounded-[20px] \x62g-muted \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2"} type="button" aria-label="Ampliar foto: Sala de avaliação">
                 <img className={"size-full object-cover transition-transform duration-700 ease-calm \x67roup-hover:\x73cale-[\x31.\x303]"} src="/site-assets/33ab2839f7799720.jpg" alt="Consultório com mesa de atendimento e poltronas" loading="lazy" width="1600" height="1200" />
                 <span className={"absolute bottom-4 left-4 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md"}>Sala de avaliação</span>
-              </button>
+              </BookingButton>
             </li>
             <li className={"reveal-mask shrink-0 basis-[84%] \x73nap-start sm:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-2.5rem)/3)]"} style={{ "--reveal-delay": "270ms" } as CSSProperties}>
-              <button className={"group relative block aspect-[4/5] w-full \x63ursor-zoom-in overflow-hidden rounded-[20px] \x62g-muted \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2"} type="button" aria-label="Ampliar foto: Sala de atendimento">
+              <BookingButton className={"group relative block aspect-[4/5] w-full \x63ursor-zoom-in overflow-hidden rounded-[20px] \x62g-muted \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2"} type="button" aria-label="Ampliar foto: Sala de atendimento">
                 <img className={"size-full object-cover transition-transform duration-700 ease-calm \x67roup-hover:\x73cale-[\x31.\x303]"} src="/site-assets/56ad6481a2cb4bbc.jpg" alt="Sala reservada com maca e poltronas" loading="lazy" width="1600" height="1200" />
                 <span className={"absolute bottom-4 left-4 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md"}>Sala de atendimento</span>
-              </button>
+              </BookingButton>
             </li>
             <li className={"reveal-mask shrink-0 basis-[84%] \x73nap-start sm:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-2.5rem)/3)]"} style={{ "--reveal-delay": "270ms" } as CSSProperties}>
-              <button className={"group relative block aspect-[4/5] w-full \x63ursor-zoom-in overflow-hidden rounded-[20px] \x62g-muted \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2"} type="button" aria-label="Ampliar foto: Sala de estética facial">
+              <BookingButton className={"group relative block aspect-[4/5] w-full \x63ursor-zoom-in overflow-hidden rounded-[20px] \x62g-muted \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2"} type="button" aria-label="Ampliar foto: Sala de estética facial">
                 <img className={"size-full object-cover transition-transform duration-700 ease-calm \x67roup-hover:\x73cale-[\x31.\x303]"} src="/site-assets/b994f91ebc59975a.jpg" alt="Sala com maca e equipamentos para tratamentos faciais" loading="lazy" width="1600" height="1200" />
                 <span className={"absolute bottom-4 left-4 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md"}>Sala de estética facial</span>
-              </button>
+              </BookingButton>
             </li>
             <li className={"reveal-mask shrink-0 basis-[84%] \x73nap-start sm:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-2.5rem)/3)]"} style={{ "--reveal-delay": "270ms" } as CSSProperties}>
-              <button className={"group relative block aspect-[4/5] w-full \x63ursor-zoom-in overflow-hidden rounded-[20px] \x62g-muted \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2"} type="button" aria-label="Ampliar foto: Sala de estética corporal">
+              <BookingButton className={"group relative block aspect-[4/5] w-full \x63ursor-zoom-in overflow-hidden rounded-[20px] \x62g-muted \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2"} type="button" aria-label="Ampliar foto: Sala de estética corporal">
                 <img className={"size-full object-cover transition-transform duration-700 ease-calm \x67roup-hover:\x73cale-[\x31.\x303]"} src="/site-assets/6faa048d43493ff0.jpg" alt="Sala com maca para tratamentos corporais" loading="lazy" width="1600" height="1200" />
                 <span className={"absolute bottom-4 left-4 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md"}>Sala de estética corporal</span>
-              </button>
+              </BookingButton>
             </li>
             <li className={"reveal-mask shrink-0 basis-[84%] \x73nap-start sm:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-2.5rem)/3)]"} style={{ "--reveal-delay": "270ms" } as CSSProperties}>
-              <button className={"group relative block aspect-[4/5] w-full \x63ursor-zoom-in overflow-hidden rounded-[20px] \x62g-muted \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2"} type="button" aria-label="Ampliar foto: Sala de espera">
+              <BookingButton className={"group relative block aspect-[4/5] w-full \x63ursor-zoom-in overflow-hidden rounded-[20px] \x62g-muted \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2"} type="button" aria-label="Ampliar foto: Sala de espera">
                 <img className={"size-full object-cover transition-transform duration-700 ease-calm \x67roup-hover:\x73cale-[\x31.\x303]"} src="/site-assets/305e72712409764f.jpg" alt="Ambiente de espera com poltrona e bancada" loading="lazy" width="1600" height="1200" />
                 <span className={"absolute bottom-4 left-4 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md"}>Sala de espera</span>
-              </button>
+              </BookingButton>
             </li>
             <li className={"reveal-mask shrink-0 basis-[84%] \x73nap-start sm:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-2.5rem)/3)]"} style={{ "--reveal-delay": "270ms" } as CSSProperties}>
-              <button className={"group relative block aspect-[4/5] w-full \x63ursor-zoom-in overflow-hidden rounded-[20px] \x62g-muted \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2"} type="button" aria-label="Ampliar foto: Coffee">
+              <BookingButton className={"group relative block aspect-[4/5] w-full \x63ursor-zoom-in overflow-hidden rounded-[20px] \x62g-muted \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2"} type="button" aria-label="Ampliar foto: Coffee">
                 <img className={"size-full object-cover transition-transform duration-700 ease-calm \x67roup-hover:\x73cale-[\x31.\x303]"} src="/site-assets/809590311977b2a0.jpg" alt="Cantinho do café com máquina e xícaras" loading="lazy" width="1600" height="1200" />
                 <span className={"absolute bottom-4 left-4 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md"}>Coffee</span>
-              </button>
+              </BookingButton>
             </li>
           </ul>
-          <button className={"flex size-11 cursor-pointer items-center justify-center rounded-full \x62order \x62order-border \x62g-card text-foreground \x73hadow-sm transition-[opacity,background-color] duration-200 \x68over:\x62g-secondary \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x64isabled:\x70ointer-events-none disabled:opacity-0 absolute top-1/2 left-3 \x2dtranslate-y-1/\x32 lg:-left-5"} type="button" disabled aria-label="Fotos anteriores">
+          <BookingButton className={"flex size-11 cursor-pointer items-center justify-center rounded-full \x62order \x62order-border \x62g-card text-foreground \x73hadow-sm transition-[opacity,background-color] duration-200 \x68over:\x62g-secondary \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x64isabled:\x70ointer-events-none disabled:opacity-0 absolute top-1/2 left-3 \x2dtranslate-y-1/\x32 lg:-left-5"} type="button" disabled aria-label="Fotos anteriores">
             <svg className="size-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="m15 18-6-6 6-6" />
             </svg>
-          </button>
-          <button className={"flex size-11 cursor-pointer items-center justify-center rounded-full \x62order \x62order-border \x62g-card text-foreground \x73hadow-sm transition-[opacity,background-color] duration-200 \x68over:\x62g-secondary \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x64isabled:\x70ointer-events-none disabled:opacity-0 absolute top-1/2 right-3 \x2dtranslate-y-1/\x32 lg:-right-5"} type="button" aria-label="Próximas fotos">
+          </BookingButton>
+          <BookingButton className={"flex size-11 cursor-pointer items-center justify-center rounded-full \x62order \x62order-border \x62g-card text-foreground \x73hadow-sm transition-[opacity,background-color] duration-200 \x68over:\x62g-secondary \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x64isabled:\x70ointer-events-none disabled:opacity-0 absolute top-1/2 right-3 \x2dtranslate-y-1/\x32 lg:-right-5"} type="button" aria-label="Próximas fotos">
             <svg className="size-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="m9 18 6-6-6-6" />
             </svg>
-          </button>
+          </BookingButton>
         </div>
         <ul className={"reveal mt-4 flex gap-2 overflow-x-auto p-1 [scrollbar-width:none] sm:gap-3 \x6cg:\x6austify-center"} aria-label="Miniaturas">
           <li className="shrink-0">
-            <button className={"block aspect-[4/3] w-16 cursor-pointer overflow-hidden rounded-lg \x62g-muted transition-opacity duration-200 \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 sm:w-20 opacity-100 \x72ing-2 \x72ing-primary \x72ing-offset-2 \x72ing-offset-background"} type="button" aria-label="Ir para a foto 1: Recepção" aria-current="true">
+            <BookingButton className={"block aspect-[4/3] w-16 cursor-pointer overflow-hidden rounded-lg \x62g-muted transition-opacity duration-200 \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 sm:w-20 opacity-100 \x72ing-2 \x72ing-primary \x72ing-offset-2 \x72ing-offset-background"} type="button" aria-label="Ir para a foto 1: Recepção" aria-current="true">
               <img className="size-full object-cover" src="/site-assets/f60bfddd5c994add.jpg" alt="" loading="lazy" width="160" height="120" />
-            </button>
+            </BookingButton>
           </li>
           <li className="shrink-0">
-            <button className={"block aspect-[4/3] w-16 cursor-pointer overflow-hidden rounded-lg \x62g-muted transition-opacity duration-200 \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 sm:w-20 opacity-55 hover:opacity-100"} type="button" aria-label="Ir para a foto 2: Entrada" aria-current="false">
+            <BookingButton className={"block aspect-[4/3] w-16 cursor-pointer overflow-hidden rounded-lg \x62g-muted transition-opacity duration-200 \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 sm:w-20 opacity-55 hover:opacity-100"} type="button" aria-label="Ir para a foto 2: Entrada" aria-current="false">
               <img className="size-full object-cover" src="/site-assets/5f9ecb9d92f9c2c7.jpg" alt="" loading="lazy" width="160" height="120" />
-            </button>
+            </BookingButton>
           </li>
           <li className="shrink-0">
-            <button className={"block aspect-[4/3] w-16 cursor-pointer overflow-hidden rounded-lg \x62g-muted transition-opacity duration-200 \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 sm:w-20 opacity-55 hover:opacity-100"} type="button" aria-label="Ir para a foto 3: Sala de avaliação" aria-current="false">
+            <BookingButton className={"block aspect-[4/3] w-16 cursor-pointer overflow-hidden rounded-lg \x62g-muted transition-opacity duration-200 \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 sm:w-20 opacity-55 hover:opacity-100"} type="button" aria-label="Ir para a foto 3: Sala de avaliação" aria-current="false">
               <img className="size-full object-cover" src="/site-assets/33ab2839f7799720.jpg" alt="" loading="lazy" width="160" height="120" />
-            </button>
+            </BookingButton>
           </li>
           <li className="shrink-0">
-            <button className={"block aspect-[4/3] w-16 cursor-pointer overflow-hidden rounded-lg \x62g-muted transition-opacity duration-200 \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 sm:w-20 opacity-55 hover:opacity-100"} type="button" aria-label="Ir para a foto 4: Sala de atendimento" aria-current="false">
+            <BookingButton className={"block aspect-[4/3] w-16 cursor-pointer overflow-hidden rounded-lg \x62g-muted transition-opacity duration-200 \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 sm:w-20 opacity-55 hover:opacity-100"} type="button" aria-label="Ir para a foto 4: Sala de atendimento" aria-current="false">
               <img className="size-full object-cover" src="/site-assets/56ad6481a2cb4bbc.jpg" alt="" loading="lazy" width="160" height="120" />
-            </button>
+            </BookingButton>
           </li>
           <li className="shrink-0">
-            <button className={"block aspect-[4/3] w-16 cursor-pointer overflow-hidden rounded-lg \x62g-muted transition-opacity duration-200 \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 sm:w-20 opacity-55 hover:opacity-100"} type="button" aria-label="Ir para a foto 5: Sala de estética facial" aria-current="false">
+            <BookingButton className={"block aspect-[4/3] w-16 cursor-pointer overflow-hidden rounded-lg \x62g-muted transition-opacity duration-200 \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 sm:w-20 opacity-55 hover:opacity-100"} type="button" aria-label="Ir para a foto 5: Sala de estética facial" aria-current="false">
               <img className="size-full object-cover" src="/site-assets/b994f91ebc59975a.jpg" alt="" loading="lazy" width="160" height="120" />
-            </button>
+            </BookingButton>
           </li>
           <li className="shrink-0">
-            <button className={"block aspect-[4/3] w-16 cursor-pointer overflow-hidden rounded-lg \x62g-muted transition-opacity duration-200 \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 sm:w-20 opacity-55 hover:opacity-100"} type="button" aria-label="Ir para a foto 6: Sala de estética corporal" aria-current="false">
+            <BookingButton className={"block aspect-[4/3] w-16 cursor-pointer overflow-hidden rounded-lg \x62g-muted transition-opacity duration-200 \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 sm:w-20 opacity-55 hover:opacity-100"} type="button" aria-label="Ir para a foto 6: Sala de estética corporal" aria-current="false">
               <img className="size-full object-cover" src="/site-assets/6faa048d43493ff0.jpg" alt="" loading="lazy" width="160" height="120" />
-            </button>
+            </BookingButton>
           </li>
           <li className="shrink-0">
-            <button className={"block aspect-[4/3] w-16 cursor-pointer overflow-hidden rounded-lg \x62g-muted transition-opacity duration-200 \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 sm:w-20 opacity-55 hover:opacity-100"} type="button" aria-label="Ir para a foto 7: Sala de espera" aria-current="false">
+            <BookingButton className={"block aspect-[4/3] w-16 cursor-pointer overflow-hidden rounded-lg \x62g-muted transition-opacity duration-200 \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 sm:w-20 opacity-55 hover:opacity-100"} type="button" aria-label="Ir para a foto 7: Sala de espera" aria-current="false">
               <img className="size-full object-cover" src="/site-assets/305e72712409764f.jpg" alt="" loading="lazy" width="160" height="120" />
-            </button>
+            </BookingButton>
           </li>
           <li className="shrink-0">
-            <button className={"block aspect-[4/3] w-16 cursor-pointer overflow-hidden rounded-lg \x62g-muted transition-opacity duration-200 \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 sm:w-20 opacity-55 hover:opacity-100"} type="button" aria-label="Ir para a foto 8: Coffee" aria-current="false">
+            <BookingButton className={"block aspect-[4/3] w-16 cursor-pointer overflow-hidden rounded-lg \x62g-muted transition-opacity duration-200 \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 sm:w-20 opacity-55 hover:opacity-100"} type="button" aria-label="Ir para a foto 8: Coffee" aria-current="false">
               <img className="size-full object-cover" src="/site-assets/809590311977b2a0.jpg" alt="" loading="lazy" width="160" height="120" />
-            </button>
+            </BookingButton>
           </li>
         </ul>
         <div className={"reveal \x73croll-mt-24 mt-14 grid gap-10 \x62order-t \x62order-border pt-12 md:mt-20 md:pt-16 lg:grid-cols-[minmax(0,9fr)_minmax(0,11fr)] lg:gap-16"} id="sobre-clinica">
@@ -735,7 +742,7 @@ function ImportedSectionConheAACl() {
             <h3 className="type-headline text-foreground">Cuidado com técnica, escuta e sem pressa</h3>
             <p className="type-body text-muted-foreground">Cada atendimento começa ouvindo você com atenção, respeitando seus traços, sua anatomia e seus objetivos pessoais. Unimos rigor técnico e transparência para indicar apenas o que faz sentido, priorizando resultados naturais e seguros.</p>
             <div className={"mt-3 flex flex-col gap-3 \x73m:\x66lex-row"}>
-              <button className={"inline-flex h-12 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-7 text-sm font-medium tracking-[0.01em] transition-[background-color,color,border-color,transform,box-shadow] duration-200 ease-calm \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x66ocus-visible:\x72ing-offset-background \x61ctive:\x73cale-[\x30.\x398] \x64isabled:\x70ointer-events-none disabled:opacity-50 \x62order \x62order-black/\x310 \x62g-white/\x375 text-neutral-900 \x73hadow-sm \x62ackdrop-blur-md \x68over:\x62g-white/\x390"} type="button">Agendar avaliação</button>
+              <BookingButton className={"inline-flex h-12 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-7 text-sm font-medium tracking-[0.01em] transition-[background-color,color,border-color,transform,box-shadow] duration-200 ease-calm \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x66ocus-visible:\x72ing-offset-background \x61ctive:\x73cale-[\x30.\x398] \x64isabled:\x70ointer-events-none disabled:opacity-50 \x62order \x62order-black/\x310 \x62g-white/\x375 text-neutral-900 \x73hadow-sm \x62ackdrop-blur-md \x68over:\x62g-white/\x390"} type="button">Agendar avaliação</BookingButton>
               <a className={"inline-flex h-12 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-7 text-sm font-medium tracking-[0.01em] transition-[background-color,color,border-color,transform,box-shadow] duration-200 ease-calm \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x66ocus-visible:\x72ing-offset-background \x61ctive:\x73cale-[\x30.\x398] \x64isabled:\x70ointer-events-none disabled:opacity-50 \x62order \x62order-input bg-transparent text-foreground \x68over:\x62order-foreground"} href="#procedimentos">Conhecer tratamentos</a>
             </div>
           </div>
@@ -806,7 +813,7 @@ function ImportedSectionDoPrimeiroContatoAo() {
           </li>
         </ol>
         <div className="mt-6 md:mt-10">
-          <button className={"inline-flex h-12 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-7 text-sm font-medium tracking-[0.01em] transition-[background-color,color,border-color,transform,box-shadow] duration-200 ease-calm \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x66ocus-visible:\x72ing-offset-background \x61ctive:\x73cale-[\x30.\x398] \x64isabled:\x70ointer-events-none disabled:opacity-50 \x62order \x62order-black/\x310 \x62g-white/\x375 text-neutral-900 \x73hadow-sm \x62ackdrop-blur-md \x68over:\x62g-white/\x390"} type="button">Agendar avaliação</button>
+          <BookingButton className={"inline-flex h-12 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-7 text-sm font-medium tracking-[0.01em] transition-[background-color,color,border-color,transform,box-shadow] duration-200 ease-calm \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x66ocus-visible:\x72ing-offset-background \x61ctive:\x73cale-[\x30.\x398] \x64isabled:\x70ointer-events-none disabled:opacity-50 \x62order \x62order-black/\x310 \x62g-white/\x375 text-neutral-900 \x73hadow-sm \x62ackdrop-blur-md \x68over:\x62g-white/\x390"} type="button">Agendar avaliação</BookingButton>
         </div>
       </div>
     </section>
@@ -977,12 +984,12 @@ function ImportedSectionPerguntasERespostas() {
             <h2 className="type-headline text-foreground">Perguntas e respostas</h2>
             <p className="type-body text-muted-foreground">Reunimos as informações essenciais para você chegar com tranquilidade à sua avaliação.</p>
           </div>
-          <button className={"inline-flex h-12 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-7 text-sm font-medium tracking-[0.01em] transition-[background-color,color,border-color,transform,box-shadow] duration-200 ease-calm \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x66ocus-visible:\x72ing-offset-background \x61ctive:\x73cale-[\x30.\x398] \x64isabled:\x70ointer-events-none disabled:opacity-50 \x62order \x62order-black/\x310 \x62g-white/\x375 text-neutral-900 \x73hadow-sm \x62ackdrop-blur-md \x68over:\x62g-white/\x390"} type="button">Agendar avaliação</button>
+          <BookingButton className={"inline-flex h-12 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-7 text-sm font-medium tracking-[0.01em] transition-[background-color,color,border-color,transform,box-shadow] duration-200 ease-calm \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x66ocus-visible:\x72ing-offset-background \x61ctive:\x73cale-[\x30.\x398] \x64isabled:\x70ointer-events-none disabled:opacity-50 \x62order \x62order-black/\x310 \x62g-white/\x375 text-neutral-900 \x73hadow-sm \x62ackdrop-blur-md \x68over:\x62g-white/\x390"} type="button">Agendar avaliação</BookingButton>
         </div>
         <div className={"reveal \x62order-t \x62order-border lg:col-span-7"} style={{ "--reveal-delay": "120ms" } as CSSProperties}>
           <div className={"\x62order-b \x62order-border"} data-state="open">
             <h3 className="flex" data-state="open">
-              <button className={"flex flex-1 items-center justify-between text-sm font-medium cursor-pointer transition-all text-left [&[\x64ata-state=\x6fpen]>\x73vg]:\x72otate-180 type-title gap-6 py-6 text-foreground \x68over:\x6eo-underline [&>\x73vg]:\x73ize-5 [&>\x73vg]:\x64uration-300"} type="button" aria-controls="radix-_R_9lpaq_" aria-expanded="true" data-state="open" id="radix-_R_1lpaq_">Como funciona a avaliação individualizada?<svg className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
+              <BookingButton className={"flex flex-1 items-center justify-between text-sm font-medium cursor-pointer transition-all text-left [&[\x64ata-state=\x6fpen]>\x73vg]:\x72otate-180 type-title gap-6 py-6 text-foreground \x68over:\x6eo-underline [&>\x73vg]:\x73ize-5 [&>\x73vg]:\x64uration-300"} type="button" aria-controls="radix-_R_9lpaq_" aria-expanded="true" data-state="open" id="radix-_R_1lpaq_">Como funciona a avaliação individualizada?<svg className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></BookingButton>
             </h3>
             <div className={"overflow-hidden text-sm duration-500 ease-calm \x64ata-[\x73tate=\x63losed]:\x61nimate-accordion-up \x64ata-[\x73tate=\x6fpen]:\x61nimate-accordion-down"} style={{ "--radix-accordion-content-height": "var(--radix-collapsible-content-height)", "--radix-accordion-content-width": "var(--radix-collapsible-content-width)", transitionDuration: "0s", animationName: "none", "--radix-collapsible-content-height": "112.140625px", "--radix-collapsible-content-width": "636px" } as CSSProperties} data-state="open" id="radix-_R_9lpaq_" role="region" aria-labelledby="radix-_R_1lpaq_">
               <div className="pt-0 type-body max-w-2xl pr-10 pb-7 text-muted-foreground">Começamos ouvindo seus objetivos sem pressa, avaliamos a qualidade da pele e as expressões em movimento e indicamos com transparência apenas os cuidados que realmente fazem sentido para o seu momento.</div>
@@ -990,31 +997,31 @@ function ImportedSectionPerguntasERespostas() {
           </div>
           <div className={"\x62order-b \x62order-border"} data-state="closed">
             <h3 className="flex" data-state="closed">
-              <button className={"flex flex-1 items-center justify-between text-sm font-medium cursor-pointer transition-all text-left [&[\x64ata-state=\x6fpen]>\x73vg]:\x72otate-180 type-title gap-6 py-6 text-foreground \x68over:\x6eo-underline [&>\x73vg]:\x73ize-5 [&>\x73vg]:\x64uration-300"} type="button" aria-expanded="false" data-state="closed" id="radix-_R_2lpaq_">Como posso agendar minha consulta?<svg className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
+              <BookingButton className={"flex flex-1 items-center justify-between text-sm font-medium cursor-pointer transition-all text-left [&[\x64ata-state=\x6fpen]>\x73vg]:\x72otate-180 type-title gap-6 py-6 text-foreground \x68over:\x6eo-underline [&>\x73vg]:\x73ize-5 [&>\x73vg]:\x64uration-300"} type="button" aria-expanded="false" data-state="closed" id="radix-_R_2lpaq_">Como posso agendar minha consulta?<svg className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></BookingButton>
             </h3>
             <div className={"overflow-hidden text-sm duration-500 ease-calm \x64ata-[\x73tate=\x63losed]:\x61nimate-accordion-up \x64ata-[\x73tate=\x6fpen]:\x61nimate-accordion-down"} style={{ "--radix-accordion-content-height": "var(--radix-collapsible-content-height)", "--radix-accordion-content-width": "var(--radix-collapsible-content-width)" } as CSSProperties} data-state="closed" id="radix-_R_alpaq_" hidden role="region" aria-labelledby="radix-_R_2lpaq_" />
           </div>
           <div className={"\x62order-b \x62order-border"} data-state="closed">
             <h3 className="flex" data-state="closed">
-              <button className={"flex flex-1 items-center justify-between text-sm font-medium cursor-pointer transition-all text-left [&[\x64ata-state=\x6fpen]>\x73vg]:\x72otate-180 type-title gap-6 py-6 text-foreground \x68over:\x6eo-underline [&>\x73vg]:\x73ize-5 [&>\x73vg]:\x64uration-300"} type="button" aria-expanded="false" data-state="closed" id="radix-_R_3lpaq_">Quais são os horários de atendimento?<svg className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
+              <BookingButton className={"flex flex-1 items-center justify-between text-sm font-medium cursor-pointer transition-all text-left [&[\x64ata-state=\x6fpen]>\x73vg]:\x72otate-180 type-title gap-6 py-6 text-foreground \x68over:\x6eo-underline [&>\x73vg]:\x73ize-5 [&>\x73vg]:\x64uration-300"} type="button" aria-expanded="false" data-state="closed" id="radix-_R_3lpaq_">Quais são os horários de atendimento?<svg className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></BookingButton>
             </h3>
             <div className={"overflow-hidden text-sm duration-500 ease-calm \x64ata-[\x73tate=\x63losed]:\x61nimate-accordion-up \x64ata-[\x73tate=\x6fpen]:\x61nimate-accordion-down"} style={{ "--radix-accordion-content-height": "var(--radix-collapsible-content-height)", "--radix-accordion-content-width": "var(--radix-collapsible-content-width)" } as CSSProperties} data-state="closed" id="radix-_R_blpaq_" hidden role="region" aria-labelledby="radix-_R_3lpaq_" />
           </div>
           <div className={"\x62order-b \x62order-border"} data-state="closed">
             <h3 className="flex" data-state="closed">
-              <button className={"flex flex-1 items-center justify-between text-sm font-medium cursor-pointer transition-all text-left [&[\x64ata-state=\x6fpen]>\x73vg]:\x72otate-180 type-title gap-6 py-6 text-foreground \x68over:\x6eo-underline [&>\x73vg]:\x73ize-5 [&>\x73vg]:\x64uration-300"} type="button" aria-expanded="false" data-state="closed" id="radix-_R_4lpaq_">Como são definidos os protocolos e valores?<svg className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
+              <BookingButton className={"flex flex-1 items-center justify-between text-sm font-medium cursor-pointer transition-all text-left [&[\x64ata-state=\x6fpen]>\x73vg]:\x72otate-180 type-title gap-6 py-6 text-foreground \x68over:\x6eo-underline [&>\x73vg]:\x73ize-5 [&>\x73vg]:\x64uration-300"} type="button" aria-expanded="false" data-state="closed" id="radix-_R_4lpaq_">Como são definidos os protocolos e valores?<svg className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></BookingButton>
             </h3>
             <div className={"overflow-hidden text-sm duration-500 ease-calm \x64ata-[\x73tate=\x63losed]:\x61nimate-accordion-up \x64ata-[\x73tate=\x6fpen]:\x61nimate-accordion-down"} style={{ "--radix-accordion-content-height": "var(--radix-collapsible-content-height)", "--radix-accordion-content-width": "var(--radix-collapsible-content-width)" } as CSSProperties} data-state="closed" id="radix-_R_clpaq_" hidden role="region" aria-labelledby="radix-_R_4lpaq_" />
           </div>
           <div className={"\x62order-b \x62order-border"} data-state="closed">
             <h3 className="flex" data-state="closed">
-              <button className={"flex flex-1 items-center justify-between text-sm font-medium cursor-pointer transition-all text-left [&[\x64ata-state=\x6fpen]>\x73vg]:\x72otate-180 type-title gap-6 py-6 text-foreground \x68over:\x6eo-underline [&>\x73vg]:\x73ize-5 [&>\x73vg]:\x64uration-300"} type="button" aria-expanded="false" data-state="closed" id="radix-_R_5lpaq_">Quanto tempo dura a sessão e preciso de afastamento?<svg className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
+              <BookingButton className={"flex flex-1 items-center justify-between text-sm font-medium cursor-pointer transition-all text-left [&[\x64ata-state=\x6fpen]>\x73vg]:\x72otate-180 type-title gap-6 py-6 text-foreground \x68over:\x6eo-underline [&>\x73vg]:\x73ize-5 [&>\x73vg]:\x64uration-300"} type="button" aria-expanded="false" data-state="closed" id="radix-_R_5lpaq_">Quanto tempo dura a sessão e preciso de afastamento?<svg className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></BookingButton>
             </h3>
             <div className={"overflow-hidden text-sm duration-500 ease-calm \x64ata-[\x73tate=\x63losed]:\x61nimate-accordion-up \x64ata-[\x73tate=\x6fpen]:\x61nimate-accordion-down"} style={{ "--radix-accordion-content-height": "var(--radix-collapsible-content-height)", "--radix-accordion-content-width": "var(--radix-collapsible-content-width)" } as CSSProperties} data-state="closed" id="radix-_R_dlpaq_" hidden role="region" aria-labelledby="radix-_R_5lpaq_" />
           </div>
           <div className={"\x62order-b \x62order-border"} data-state="closed">
             <h3 className="flex" data-state="closed">
-              <button className={"flex flex-1 items-center justify-between text-sm font-medium cursor-pointer transition-all text-left [&[\x64ata-state=\x6fpen]>\x73vg]:\x72otate-180 type-title gap-6 py-6 text-foreground \x68over:\x6eo-underline [&>\x73vg]:\x73ize-5 [&>\x73vg]:\x64uration-300"} type="button" aria-expanded="false" data-state="closed" id="radix-_R_6lpaq_">Como funciona o acompanhamento após a sessão?<svg className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button>
+              <BookingButton className={"flex flex-1 items-center justify-between text-sm font-medium cursor-pointer transition-all text-left [&[\x64ata-state=\x6fpen]>\x73vg]:\x72otate-180 type-title gap-6 py-6 text-foreground \x68over:\x6eo-underline [&>\x73vg]:\x73ize-5 [&>\x73vg]:\x64uration-300"} type="button" aria-expanded="false" data-state="closed" id="radix-_R_6lpaq_">Como funciona o acompanhamento após a sessão?<svg className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></BookingButton>
             </h3>
             <div className={"overflow-hidden text-sm duration-500 ease-calm \x64ata-[\x73tate=\x63losed]:\x61nimate-accordion-up \x64ata-[\x73tate=\x6fpen]:\x61nimate-accordion-down"} style={{ "--radix-accordion-content-height": "var(--radix-collapsible-content-height)", "--radix-accordion-content-width": "var(--radix-collapsible-content-width)" } as CSSProperties} data-state="closed" id="radix-_R_elpaq_" hidden role="region" aria-labelledby="radix-_R_6lpaq_" />
           </div>
@@ -1143,7 +1150,7 @@ function ImportedFooter() {
                   <a className="type-small text-muted-foreground transition-colors duration-200 hover:text-foreground" href="#localizacao">Localização</a>
                 </li>
                 <li>
-                  <button className="type-small text-muted-foreground transition-colors duration-200 hover:text-foreground cursor-pointer" type="button">Agendar avaliação</button>
+                  <BookingButton className="type-small text-muted-foreground transition-colors duration-200 hover:text-foreground cursor-pointer" type="button">Agendar avaliação</BookingButton>
                 </li>
               </ul>
             </nav>
