@@ -1151,57 +1151,54 @@ function ImportedSectionOQueDizemSobre() {
   );
 }
 
+const FAQ_ITEMS = [
+  ["Como funciona a avaliação individualizada?", "Começamos ouvindo seus objetivos sem pressa, avaliamos a qualidade da pele e as expressões em movimento e indicamos com transparência apenas os cuidados que realmente fazem sentido para o seu momento."],
+  ["Como posso agendar minha consulta?", "O agendamento é feito com hora marcada pelo botão de avaliação ou pelo nosso canal de atendimento. Após escolher o melhor horário, enviamos a confirmação e todas as orientações prévias."],
+  ["Quais são os horários de atendimento?", "Atendemos de segunda a sexta-feira, das 9h às 19h, e aos sábados, das 9h às 13h. Todos os horários são reservados individualmente para evitar espera e garantir atenção dedicada."],
+  ["Como são definidos os protocolos e valores?", "Como cada protocolo depende da análise clínica e das necessidades específicas de cada paciente, o plano de tratamento completo, os prazos e os valores são apresentados de forma clara durante a avaliação."],
+  ["Quanto tempo dura a sessão e preciso de afastamento?", "A maior parte dos procedimentos dura entre 30 e 60 minutos e permite retorno breve às atividades habituais, seguindo cuidados simples entregues por escrito ao final do atendimento."],
+  ["Como funciona o acompanhamento após a sessão?", "Após o procedimento, nossa equipe permanece disponível para tirar dúvidas e agendamos uma consulta de revisão para acompanhar a resposta da pele e cada detalhe da recuperação."],
+];
+
 function ImportedSectionPerguntasERespostas() {
+  const [openFaq, setOpenFaq] = useState(0);
+
   return (
-    <section className={"\x73croll-mt-24 py-16 md:py-24"} id="faq">
-      <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8 grid gap-10 lg:grid-cols-12 lg:gap-16">
-        <div className={"reveal flex flex-col items-start gap-8 \x6cg:\x73ticky lg:top-10 lg:col-span-5 lg:self-start"}>
+    <section className="scroll-mt-24 py-16 md:py-24" id="faq">
+      <div className="mx-auto grid w-full max-w-[1200px] gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-16">
+        <div className="reveal flex flex-col items-start gap-8 lg:sticky lg:top-10 lg:col-span-5 lg:self-start">
           <div className="flex max-w-xl flex-col gap-4">
             <span className="type-eyebrow text-muted-foreground">Dúvidas Frequentes</span>
             <h2 className="type-headline text-foreground">Perguntas e respostas</h2>
             <p className="type-body text-muted-foreground">Reunimos as informações essenciais para você chegar com tranquilidade à sua avaliação.</p>
           </div>
-          <BookingButton className={"inline-flex h-12 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-7 text-sm font-medium tracking-[0.01em] transition-[background-color,color,border-color,transform,box-shadow] duration-200 ease-calm \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x66ocus-visible:\x72ing-offset-background \x61ctive:\x73cale-[\x30.\x398] \x64isabled:\x70ointer-events-none disabled:opacity-50 \x62order \x62order-black/\x310 \x62g-white/\x375 text-neutral-900 \x73hadow-sm \x62ackdrop-blur-md \x68over:\x62g-white/\x390"} type="button">Agendar avaliação</BookingButton>
+          <BookingButton className="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full border border-black/10 bg-white/75 px-7 text-sm font-medium tracking-[0.01em] whitespace-nowrap text-neutral-900 shadow-sm backdrop-blur-md transition-[background-color,color,border-color,transform,box-shadow] duration-200 ease-calm hover:bg-white/90 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.98]" type="button">Agendar avaliação</BookingButton>
         </div>
-        <div className={"reveal \x62order-t \x62order-border lg:col-span-7"} style={{ "--reveal-delay": "120ms" } as CSSProperties}>
-          <div className={"\x62order-b \x62order-border"} data-state="open">
-            <h3 className="flex" data-state="open">
-              <BookingButton className={"flex flex-1 items-center justify-between text-sm font-medium cursor-pointer transition-all text-left [&[\x64ata-state=\x6fpen]>\x73vg]:\x72otate-180 type-title gap-6 py-6 text-foreground \x68over:\x6eo-underline [&>\x73vg]:\x73ize-5 [&>\x73vg]:\x64uration-300"} type="button" aria-controls="radix-_R_9lpaq_" aria-expanded="true" data-state="open" id="radix-_R_1lpaq_">Como funciona a avaliação individualizada?<svg className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></BookingButton>
-            </h3>
-            <div className={"overflow-hidden text-sm duration-500 ease-calm \x64ata-[\x73tate=\x63losed]:\x61nimate-accordion-up \x64ata-[\x73tate=\x6fpen]:\x61nimate-accordion-down"} style={{ "--radix-accordion-content-height": "var(--radix-collapsible-content-height)", "--radix-accordion-content-width": "var(--radix-collapsible-content-width)", transitionDuration: "0s", animationName: "none", "--radix-collapsible-content-height": "112.140625px", "--radix-collapsible-content-width": "636px" } as CSSProperties} data-state="open" id="radix-_R_9lpaq_" role="region" aria-labelledby="radix-_R_1lpaq_">
-              <div className="pt-0 type-body max-w-2xl pr-10 pb-7 text-muted-foreground">Começamos ouvindo seus objetivos sem pressa, avaliamos a qualidade da pele e as expressões em movimento e indicamos com transparência apenas os cuidados que realmente fazem sentido para o seu momento.</div>
-            </div>
-          </div>
-          <div className={"\x62order-b \x62order-border"} data-state="closed">
-            <h3 className="flex" data-state="closed">
-              <BookingButton className={"flex flex-1 items-center justify-between text-sm font-medium cursor-pointer transition-all text-left [&[\x64ata-state=\x6fpen]>\x73vg]:\x72otate-180 type-title gap-6 py-6 text-foreground \x68over:\x6eo-underline [&>\x73vg]:\x73ize-5 [&>\x73vg]:\x64uration-300"} type="button" aria-expanded="false" data-state="closed" id="radix-_R_2lpaq_">Como posso agendar minha consulta?<svg className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></BookingButton>
-            </h3>
-            <div className={"overflow-hidden text-sm duration-500 ease-calm \x64ata-[\x73tate=\x63losed]:\x61nimate-accordion-up \x64ata-[\x73tate=\x6fpen]:\x61nimate-accordion-down"} style={{ "--radix-accordion-content-height": "var(--radix-collapsible-content-height)", "--radix-accordion-content-width": "var(--radix-collapsible-content-width)" } as CSSProperties} data-state="closed" id="radix-_R_alpaq_" hidden role="region" aria-labelledby="radix-_R_2lpaq_" />
-          </div>
-          <div className={"\x62order-b \x62order-border"} data-state="closed">
-            <h3 className="flex" data-state="closed">
-              <BookingButton className={"flex flex-1 items-center justify-between text-sm font-medium cursor-pointer transition-all text-left [&[\x64ata-state=\x6fpen]>\x73vg]:\x72otate-180 type-title gap-6 py-6 text-foreground \x68over:\x6eo-underline [&>\x73vg]:\x73ize-5 [&>\x73vg]:\x64uration-300"} type="button" aria-expanded="false" data-state="closed" id="radix-_R_3lpaq_">Quais são os horários de atendimento?<svg className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></BookingButton>
-            </h3>
-            <div className={"overflow-hidden text-sm duration-500 ease-calm \x64ata-[\x73tate=\x63losed]:\x61nimate-accordion-up \x64ata-[\x73tate=\x6fpen]:\x61nimate-accordion-down"} style={{ "--radix-accordion-content-height": "var(--radix-collapsible-content-height)", "--radix-accordion-content-width": "var(--radix-collapsible-content-width)" } as CSSProperties} data-state="closed" id="radix-_R_blpaq_" hidden role="region" aria-labelledby="radix-_R_3lpaq_" />
-          </div>
-          <div className={"\x62order-b \x62order-border"} data-state="closed">
-            <h3 className="flex" data-state="closed">
-              <BookingButton className={"flex flex-1 items-center justify-between text-sm font-medium cursor-pointer transition-all text-left [&[\x64ata-state=\x6fpen]>\x73vg]:\x72otate-180 type-title gap-6 py-6 text-foreground \x68over:\x6eo-underline [&>\x73vg]:\x73ize-5 [&>\x73vg]:\x64uration-300"} type="button" aria-expanded="false" data-state="closed" id="radix-_R_4lpaq_">Como são definidos os protocolos e valores?<svg className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></BookingButton>
-            </h3>
-            <div className={"overflow-hidden text-sm duration-500 ease-calm \x64ata-[\x73tate=\x63losed]:\x61nimate-accordion-up \x64ata-[\x73tate=\x6fpen]:\x61nimate-accordion-down"} style={{ "--radix-accordion-content-height": "var(--radix-collapsible-content-height)", "--radix-accordion-content-width": "var(--radix-collapsible-content-width)" } as CSSProperties} data-state="closed" id="radix-_R_clpaq_" hidden role="region" aria-labelledby="radix-_R_4lpaq_" />
-          </div>
-          <div className={"\x62order-b \x62order-border"} data-state="closed">
-            <h3 className="flex" data-state="closed">
-              <BookingButton className={"flex flex-1 items-center justify-between text-sm font-medium cursor-pointer transition-all text-left [&[\x64ata-state=\x6fpen]>\x73vg]:\x72otate-180 type-title gap-6 py-6 text-foreground \x68over:\x6eo-underline [&>\x73vg]:\x73ize-5 [&>\x73vg]:\x64uration-300"} type="button" aria-expanded="false" data-state="closed" id="radix-_R_5lpaq_">Quanto tempo dura a sessão e preciso de afastamento?<svg className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></BookingButton>
-            </h3>
-            <div className={"overflow-hidden text-sm duration-500 ease-calm \x64ata-[\x73tate=\x63losed]:\x61nimate-accordion-up \x64ata-[\x73tate=\x6fpen]:\x61nimate-accordion-down"} style={{ "--radix-accordion-content-height": "var(--radix-collapsible-content-height)", "--radix-accordion-content-width": "var(--radix-collapsible-content-width)" } as CSSProperties} data-state="closed" id="radix-_R_dlpaq_" hidden role="region" aria-labelledby="radix-_R_5lpaq_" />
-          </div>
-          <div className={"\x62order-b \x62order-border"} data-state="closed">
-            <h3 className="flex" data-state="closed">
-              <BookingButton className={"flex flex-1 items-center justify-between text-sm font-medium cursor-pointer transition-all text-left [&[\x64ata-state=\x6fpen]>\x73vg]:\x72otate-180 type-title gap-6 py-6 text-foreground \x68over:\x6eo-underline [&>\x73vg]:\x73ize-5 [&>\x73vg]:\x64uration-300"} type="button" aria-expanded="false" data-state="closed" id="radix-_R_6lpaq_">Como funciona o acompanhamento após a sessão?<svg className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></BookingButton>
-            </h3>
-            <div className={"overflow-hidden text-sm duration-500 ease-calm \x64ata-[\x73tate=\x63losed]:\x61nimate-accordion-up \x64ata-[\x73tate=\x6fpen]:\x61nimate-accordion-down"} style={{ "--radix-accordion-content-height": "var(--radix-collapsible-content-height)", "--radix-accordion-content-width": "var(--radix-collapsible-content-width)" } as CSSProperties} data-state="closed" id="radix-_R_elpaq_" hidden role="region" aria-labelledby="radix-_R_6lpaq_" />
-          </div>
+        <div className="reveal border-t border-border lg:col-span-7" style={{ "--reveal-delay": "120ms" } as CSSProperties}>
+          {FAQ_ITEMS.map(([question, answer], index) => {
+            const open = openFaq === index;
+            return (
+              <div className="border-b border-border" data-state={open ? "open" : "closed"} key={question}>
+                <h3 className="flex" data-state={open ? "open" : "closed"}>
+                  <BookingButton
+                    className="flex flex-1 cursor-pointer items-center justify-between gap-6 py-6 text-left text-sm font-medium text-foreground transition-all hover:no-underline focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [&[data-state=open]>svg]:rotate-180 [&>svg]:size-5 [&>svg]:duration-300"
+                    type="button"
+                    aria-controls={`faq-answer-${index}`}
+                    aria-expanded={open}
+                    data-state={open ? "open" : "closed"}
+                    id={`faq-question-${index}`}
+                    onClick={() => setOpenFaq(open ? -1 : index)}
+                  >
+                    {question}
+                    <svg className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                  </BookingButton>
+                </h3>
+                <div className="overflow-hidden text-sm duration-500 ease-calm data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down" data-state={open ? "open" : "closed"} id={`faq-answer-${index}`} role="region" aria-labelledby={`faq-question-${index}`} hidden={!open}>
+                  <div className="type-body max-w-2xl pt-0 pr-10 pb-7 text-muted-foreground">{answer}</div>
+                </div>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>
