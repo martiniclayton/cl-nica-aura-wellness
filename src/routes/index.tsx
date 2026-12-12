@@ -660,7 +660,43 @@ function ImportedSectionResultadosReais() {
   );
 }
 
+function useCountUp(target: number) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const [value, setValue] = useState(0);
+
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setValue(target);
+      return;
+    }
+    let frame = 0;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry?.isIntersecting) return;
+      observer.disconnect();
+      const start = performance.now();
+      const animate = (now: number) => {
+        const progress = Math.min(1, (now - start) / 1400);
+        setValue(Math.round(target * (1 - Math.pow(1 - progress, 3))));
+        if (progress < 1) frame = requestAnimationFrame(animate);
+      };
+      frame = requestAnimationFrame(animate);
+    }, { threshold: 0.3 });
+    observer.observe(node);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    };
+  }, [target]);
+
+  return { ref, value };
+}
+
 function ImportedSectionDraHelenaVasconcelos() {
+  const years = useCountUp(13);
+  const procedures = useCountUp(5000);
+
   return (
     <section className={"\x73croll-mt-24 \x62order-y \x62order-border \x62g-card py-16 md:py-24"} id="quem-cuida">
       <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8 grid min-w-0 items-center gap-10 lg:grid-cols-12 lg:gap-16">
@@ -684,14 +720,14 @@ function ImportedSectionDraHelenaVasconcelos() {
             <div className="flex min-w-0 flex-col items-start gap-1.5">
               <dt className={"type-small min-w-0 \x62reak-words text-muted-foreground"}>anos de experiência</dt>
               <dd className={"\x6frder-first min-w-0 \x62reak-words \x74ext-[\x63lamp(\x32rem,\x31.\x36rem+\x31.\x36vw,\x33rem)] leading-none font-light tracking-tight text-foreground"}>
-                <span className="tabular-nums" aria-hidden="true">13+</span>
+                <span ref={years.ref} className="tabular-nums" aria-hidden="true">{years.value}+</span>
                 <span className={"\x73r-only"}>13+</span>
               </dd>
             </div>
             <div className="flex min-w-0 flex-col items-start gap-1.5">
               <dt className={"type-small min-w-0 \x62reak-words text-muted-foreground"}>procedimentos realizados</dt>
               <dd className={"\x6frder-first min-w-0 \x62reak-words \x74ext-[\x63lamp(\x32rem,\x31.\x36rem+\x31.\x36vw,\x33rem)] leading-none font-light tracking-tight text-foreground"}>
-                <span className="tabular-nums" aria-hidden="true">5.000+</span>
+                <span ref={procedures.ref} className="tabular-nums" aria-hidden="true">{new Intl.NumberFormat("pt-BR").format(procedures.value)}+</span>
                 <span className={"\x73r-only"}>5.000+</span>
               </dd>
             </div>
