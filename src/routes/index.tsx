@@ -61,12 +61,26 @@ function Index() {
 }
 
 function ImportedHeader() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setMenuOpen(false);
+      menuButtonRef.current?.focus();
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [menuOpen]);
+
   return (
-    <header className={"fixed z-40 transition-[top,left,right] duration-300 ease-calm \x69nset-x-3 top-3 \x73m:\x69nset-x-5 sm:top-5"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"inset-x-0\",\"top-0\"],\"removed\":[\"inset-x-3\",\"top-3\",\"sm:inset-x-5\",\"sm:top-5\"],\"threshold\":648},\"mobile\":{\"added\":[\"inset-x-0\",\"top-0\"],\"removed\":[\"inset-x-3\",\"top-3\",\"sm:inset-x-5\",\"sm:top-5\"],\"threshold\":633}}"}>
-      <div className={"mx-auto w-full max-w-[1400px] \x72ounded-b-2xl \x62order transition-[background-color,border-color,box-shadow,color] duration-300 ease-calm \x62order-transparent bg-transparent text-primary-foreground"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"border-border/70\",\"bg-background/75\",\"text-foreground\",\"shadow-[0_10px_30px_-18px_color-mix(in_oklab,var(--primary)_35%,transparent)]\",\"backdrop-blur-md\"],\"removed\":[\"border-transparent\",\"bg-transparent\",\"text-primary-foreground\"],\"threshold\":648},\"mobile\":{\"added\":[\"border-border/70\",\"bg-background/75\",\"text-foreground\",\"shadow-[0_10px_30px_-18px_color-mix(in_oklab,var(--primary)_35%,transparent)]\",\"backdrop-blur-md\"],\"removed\":[\"border-transparent\",\"bg-transparent\",\"text-primary-foreground\"],\"threshold\":633}}"}>
+    <header data-import-menu-open={menuOpen ? "true" : undefined} className={"fixed z-40 transition-[top,left,right] duration-300 ease-calm \x69nset-x-3 top-3 \x73m:\x69nset-x-5 sm:top-5"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"inset-x-0\",\"top-0\"],\"removed\":[\"inset-x-3\",\"top-3\",\"sm:inset-x-5\",\"sm:top-5\"],\"threshold\":648},\"mobile\":{\"added\":[\"inset-x-0\",\"top-0\"],\"removed\":[\"inset-x-3\",\"top-3\",\"sm:inset-x-5\",\"sm:top-5\"],\"threshold\":633}}"}>
+      <div data-import-menu-open={menuOpen ? "true" : undefined} className={`mx-auto w-full max-w-[1400px] rounded-b-2xl border transition-[background-color,border-color,box-shadow,color] duration-300 ease-calm ${menuOpen ? "border-border/70 bg-background text-foreground shadow-[0_10px_30px_-18px_color-mix(in_oklab,var(--primary)_35%,transparent)] backdrop-blur-md" : "border-transparent bg-transparent text-primary-foreground"}`} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"border-border/70\",\"bg-background/75\",\"text-foreground\",\"shadow-[0_10px_30px_-18px_color-mix(in_oklab,var(--primary)_35%,transparent)]\",\"backdrop-blur-md\"],\"removed\":[\"border-transparent\",\"bg-transparent\",\"text-primary-foreground\"],\"threshold\":648},\"mobile\":{\"added\":[\"border-border/70\",\"bg-background/75\",\"text-foreground\",\"shadow-[0_10px_30px_-18px_color-mix(in_oklab,var(--primary)_35%,transparent)]\",\"backdrop-blur-md\"],\"removed\":[\"border-transparent\",\"bg-transparent\",\"text-primary-foreground\"],\"threshold\":633}}"}>
         <div className="grid h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 sm:px-7 xl:grid-cols-[auto_minmax(0,1fr)_auto]">
           <a className={"flex w-fit items-center \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x75nderline"} href="#inicio">
-            <img className={"h-8 w-auto max-w-[140px] transition-[filter] duration-300 \x62rightness-0 \x69nvert"} src="/site-assets/c853c2c20642cf47-63743d8649b573a84f634811b3831880.png" alt="Clínica Aura" data-site-import-scroll-header={"{\"desktop\":{\"added\":[],\"removed\":[\"brightness-0\",\"invert\"],\"threshold\":648},\"mobile\":{\"added\":[],\"removed\":[\"brightness-0\",\"invert\"],\"threshold\":633}}"} />
+            <img data-import-menu-open={menuOpen ? "true" : undefined} className={`h-8 w-auto max-w-[140px] transition-[filter] duration-300 ${menuOpen ? "" : "brightness-0 invert"}`} src="/site-assets/c853c2c20642cf47-63743d8649b573a84f634811b3831880.png" alt="Clínica Aura" data-site-import-scroll-header={"{\"desktop\":{\"added\":[],\"removed\":[\"brightness-0\",\"invert\"],\"threshold\":648},\"mobile\":{\"added\":[],\"removed\":[\"brightness-0\",\"invert\"],\"threshold\":633}}"} />
           </a>
           <nav className={"hidden \x78l:\x62lock"} aria-label="Navegação principal">
             <ul className="flex items-center justify-center gap-6">
@@ -95,15 +109,33 @@ function ImportedHeader() {
           </nav>
           <div className="flex items-center justify-end gap-2">
             <BookingButton className={"cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-medium tracking-[0.01em] transition-[background-color,color,border-color,transform,box-shadow] duration-200 ease-calm \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x66ocus-visible:\x72ing-offset-background \x61ctive:\x73cale-[\x30.\x398] \x64isabled:\x70ointer-events-none disabled:opacity-50 \x62order \x62order-black/\x310 \x62g-white/\x375 text-neutral-900 \x73hadow-sm \x62ackdrop-blur-md \x68over:\x62g-white/\x390 hidden h-10 px-5 \x73m:\x69nline-flex"} type="button">Agendar avaliação</BookingButton>
-            <BookingButton className={"flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors duration-200 \x68over:\x62g-current/\x310 \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-current \x78l:\x68idden"} type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Abrir menu">
+            <BookingButton ref={menuButtonRef} className={"flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors duration-200 \x68over:\x62g-current/\x310 \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-current \x78l:\x68idden"} type="button" aria-expanded={menuOpen} aria-controls="menu-mobile" aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} onClick={() => setMenuOpen((open) => !open)}>
               <svg className="size-5" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M4 5h16" />
-                <path d="M4 12h16" />
-                <path d="M4 19h16" />
+                {menuOpen ? <><path d="M18 6 6 18" /><path d="m6 6 12 12" /></> : <><path d="M4 5h16" /><path d="M4 12h16" /><path d="M4 19h16" /></>}
               </svg>
             </BookingButton>
           </div>
         </div>
+        {menuOpen && (
+          <nav id="menu-mobile" aria-label="Menu" className="animate-in fade-in-0 slide-in-from-top-2 border-t border-border/70 px-5 pt-2 pb-5 duration-300 ease-calm sm:px-7">
+            <ul className="grid sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-3">
+              {[
+                ["Antes e depois", "#resultados"],
+                ["Especialidades", "#procedimentos"],
+                ["Resultados reais", "#resultados-reais"],
+                ["Quem cuida de você", "#quem-cuida"],
+                ["Conheça a clínica", "#conheca"],
+                ["Como Funciona", "#clinica"],
+                ["Depoimentos", "#depoimentos"],
+                ["FAQ", "#faq"],
+                ["Localização", "#localizacao"],
+              ].map(([label, href]) => (
+                <li key={href} className="border-b border-border/70"><a href={href} className="block py-4 text-base font-normal text-foreground" onClick={() => setMenuOpen(false)}>{label}</a></li>
+              ))}
+            </ul>
+            <BookingButton type="button" className="mt-5 inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-full border border-black/10 bg-white/75 px-7 text-sm font-medium tracking-[0.01em] whitespace-nowrap text-neutral-900 shadow-sm backdrop-blur-md transition-colors duration-200 hover:bg-white/90 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:hidden" onClick={() => setMenuOpen(false)}>Agendar avaliação</BookingButton>
+          </nav>
+        )}
       </div>
     </header>
   );
