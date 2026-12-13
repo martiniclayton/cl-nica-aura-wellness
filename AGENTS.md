@@ -28,3 +28,5 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+- Reference uploaded page photography through Lovable Assets JSON pointers so media stays CDN-hosted rather than bundled in the repository.
