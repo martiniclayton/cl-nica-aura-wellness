@@ -10,10 +10,6 @@ import type {
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import capturedCSS from "../styles/site.css?raw";
-import dentistPhoto from "../assets/dentista-aura.jpg.asset.json";
-import dentalExam from "../assets/avaliacao-odontologica.jpg.asset.json";
-import dentalAligner from "../assets/alinhador-dental.jpg.asset.json";
-import dentalOffice from "../assets/consultorio-odontologico.jpg.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -48,7 +44,7 @@ function Index() {
         <section className="py-16 md:py-24">
           <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
             <figure className="reveal relative isolate flex min-h-[340px] items-center justify-center overflow-hidden rounded-[20px] px-6 py-16 sm:min-h-[420px] sm:px-12">
-              <img className={"absolute \x69nset-x-0 -top-[15%] -z-20 h-[130%] w-full object-cover will-change-transform"} style={{ transform: "translate3d(0px, 27.5px, 0px)" }} src={dentalAligner.url} alt="Paciente colocando alinhador transparente — foto ilustrativa" loading="lazy" width="1920" height="1280" data-site-import-responsive="546" />
+              <img className={"absolute \x69nset-x-0 -top-[15%] -z-20 h-[130%] w-full object-cover will-change-transform"} style={{ transform: "translate3d(0px, 27.5px, 0px)" }} src={"/site-assets/alinhador-dental.jpg"} alt="Paciente colocando alinhador transparente — foto ilustrativa" loading="lazy" width="1920" height="1280" data-site-import-responsive="546" />
               <div className={"\x62g-scrim-strong absolute inset-0 -z-10"} aria-hidden="true" />
               <blockquote className="type-statement max-w-3xl text-center text-primary-foreground">Quando o cuidado começa com a saúde, a naturalidade aparece em cada sorriso.</blockquote>
             </figure>
@@ -60,7 +56,7 @@ function Index() {
         <section className={"\x62order-t \x62order-border pt-8 pb-12 md:pt-12 md:pb-16"}>
           <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8">
             <div className="reveal relative isolate flex min-h-[380px] flex-col items-center justify-center gap-6 overflow-hidden rounded-[20px] px-6 py-16 text-center sm:min-h-[460px] sm:px-12">
-              <img className={"absolute \x69nset-x-0 -top-[15%] -z-20 h-[130%] w-full object-cover will-change-transform"} style={{ transform: "translate3d(0px, 51.4px, 0px)" }} src={dentalOffice.url} alt="Consultório com cadeira e equipamentos odontológicos — foto ilustrativa" loading="lazy" width="1920" height="1280" data-site-import-responsive="748" />
+              <img className={"absolute \x69nset-x-0 -top-[15%] -z-20 h-[130%] w-full object-cover will-change-transform"} style={{ transform: "translate3d(0px, 51.4px, 0px)" }} src={"/site-assets/consultorio-odontologico.jpg"} alt="Consultório com cadeira e equipamentos odontológicos — foto ilustrativa" loading="lazy" width="1920" height="1280" data-site-import-responsive="748" />
               <div className={"\x62g-scrim-soft absolute inset-0 -z-10"} aria-hidden="true" />
               <span className={"type-eyebrow \x74ext-primary-foreground/\x380"}>Avaliação Individualizada</span>
               <h2 className="type-headline max-w-2xl text-primary-foreground">Vamos cuidar da saúde e da naturalidade do seu sorriso?</h2>
@@ -91,10 +87,10 @@ function ImportedHeader() {
 
   return (
     <header data-import-menu-open={menuOpen ? "true" : undefined} className={"fixed z-40 transition-[top,left,right] duration-300 ease-calm \x69nset-x-3 top-3 \x73m:\x69nset-x-5 sm:top-5"} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"inset-x-0\",\"top-0\"],\"removed\":[\"inset-x-3\",\"top-3\",\"sm:inset-x-5\",\"sm:top-5\"],\"threshold\":648},\"mobile\":{\"added\":[\"inset-x-0\",\"top-0\"],\"removed\":[\"inset-x-3\",\"top-3\",\"sm:inset-x-5\",\"sm:top-5\"],\"threshold\":633}}"}>
-      <div data-import-menu-open={menuOpen ? "true" : undefined} className={`mx-auto w-full max-w-[1400px] rounded-b-2xl border transition-[background-color,border-color,box-shadow,color] duration-300 ease-calm ${menuOpen ? "border-border/70 bg-background text-foreground shadow-[0_10px_30px_-18px_color-mix(in_oklab,var(--primary)_35%,transparent)] backdrop-blur-md" : "border-transparent bg-transparent text-primary-foreground"}`} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"border-border/70\",\"bg-background/75\",\"text-foreground\",\"shadow-[0_10px_30px_-18px_color-mix(in_oklab,var(--primary)_35%,transparent)]\",\"backdrop-blur-md\"],\"removed\":[\"border-transparent\",\"bg-transparent\",\"text-primary-foreground\"],\"threshold\":648},\"mobile\":{\"added\":[\"border-border/70\",\"bg-background/75\",\"text-foreground\",\"shadow-[0_10px_30px_-18px_color-mix(in_oklab,var(--primary)_35%,transparent)]\",\"backdrop-blur-md\"],\"removed\":[\"border-transparent\",\"bg-transparent\",\"text-primary-foreground\"],\"threshold\":633}}"}>
+      <div data-import-menu-open={menuOpen ? "true" : undefined} className={`mx-auto w-full max-w-[1400px] rounded-b-2xl border transition-[background-color,border-color,box-shadow,color] duration-300 ease-calm ${menuOpen ? "border-border/70 bg-background text-foreground shadow-[0_10px_30px_-18px_color-mix(in_oklab,var(--primary)_35%,transparent)] backdrop-blur-md" : "border-transparent bg-transparent text-primary-foreground lg:text-foreground"}`} data-site-import-scroll-header={"{\"desktop\":{\"added\":[\"border-border/70\",\"bg-background/75\",\"text-foreground\",\"shadow-[0_10px_30px_-18px_color-mix(in_oklab,var(--primary)_35%,transparent)]\",\"backdrop-blur-md\"],\"removed\":[\"border-transparent\",\"bg-transparent\",\"text-primary-foreground\"],\"threshold\":648},\"mobile\":{\"added\":[\"border-border/70\",\"bg-background/75\",\"text-foreground\",\"shadow-[0_10px_30px_-18px_color-mix(in_oklab,var(--primary)_35%,transparent)]\",\"backdrop-blur-md\"],\"removed\":[\"border-transparent\",\"bg-transparent\",\"text-primary-foreground\"],\"threshold\":633}}"}>
         <div className="grid h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-5 sm:px-7 xl:grid-cols-[auto_minmax(0,1fr)_auto]">
           <a className={"flex w-fit items-center \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x75nderline"} href="#inicio">
-            <img data-import-menu-open={menuOpen ? "true" : undefined} className={`h-8 w-auto max-w-[140px] [clip-path:inset(0_0_25%_0)] transition-[filter] duration-300 ${menuOpen ? "" : "brightness-0 invert"}`} src="/site-assets/c853c2c20642cf47-63743d8649b573a84f634811b3831880.png" alt="Clínica Aura" data-site-import-scroll-header={"{\"desktop\":{\"added\":[],\"removed\":[\"brightness-0\",\"invert\"],\"threshold\":648},\"mobile\":{\"added\":[],\"removed\":[\"brightness-0\",\"invert\"],\"threshold\":633}}"} />
+            <img data-import-menu-open={menuOpen ? "true" : undefined} className={`h-8 w-auto max-w-[140px] [clip-path:inset(0_0_25%_0)] transition-[filter] duration-300 ${menuOpen ? "" : "brightness-0 invert lg:brightness-0 lg:invert-0"}`} src="/site-assets/c853c2c20642cf47-63743d8649b573a84f634811b3831880.png" alt="Clínica Aura" data-site-import-scroll-header={"{\"desktop\":{\"added\":[],\"removed\":[\"brightness-0\",\"invert\"],\"threshold\":648},\"mobile\":{\"added\":[],\"removed\":[\"brightness-0\",\"invert\"],\"threshold\":633}}"} />
           </a>
           <nav className={"hidden \x78l:\x62lock"} aria-label="Navegação principal">
             <ul className="flex items-center justify-center gap-6">
@@ -159,7 +155,7 @@ function ImportedSectionNaturalidadeCuidadoEPrecis() {
   return (
     <section className="px-3 pt-3 sm:px-5 sm:pt-5">
       <div className="relative isolate mx-auto flex h-[calc(100svh-1.5rem)] max-h-[820px] min-h-[560px] w-full max-w-[1400px] flex-col items-center justify-end pb-12 sm:pb-16 overflow-hidden rounded-[20px] sm:h-[calc(100svh-2.5rem)]">
-        <img className="absolute inset-0 -z-20 size-full object-cover object-top" src={dentistPhoto.url} alt="Dentista de máscara e óculos, com os braços cruzados" width={768} height={1152} fetchPriority="high" />
+        <img className="absolute inset-0 -z-20 size-full object-cover object-top" src={"/site-assets/dentista-aura.jpg"} alt="Dentista de máscara e óculos, com os braços cruzados" width={768} height={1152} fetchPriority="high" />
         <div className={"\x62g-scrim-hero absolute inset-0 -z-10"} aria-hidden="true" />
         <div className="flex max-w-3xl flex-col items-center gap-7 px-6 pt-16 text-center sm:gap-8 sm:px-9">
           <span className={"type-eyebrow hero-rise \x74ext-primary-foreground/\x385"} style={{ "--reveal-delay": "150ms", transform: "translateY(0px)", opacity: "1" } as CSSProperties}>Clínica Aura</span>
@@ -272,9 +268,9 @@ function ImportedSectionCadaResultadoComeA() {
         </div>
         <div className="reveal flex flex-col gap-4 lg:col-span-7" style={{ "--reveal-delay": "120ms" } as CSSProperties}>
           <div ref={comparisonRef} className={"relative aspect-[4/5] w-full \x63ursor-ew-resize touch-pan-y overflow-hidden rounded-[20px] \x62g-muted select-none sm:aspect-square lg:aspect-[6/5]"} onPointerDown={handlePointerDown} onPointerMove={handlePointerMove}>
-            <img className={"absolute inset-0 size-full object-cover \x6fbject-[\x350%\x5f30%]"} src={dentalExam.url} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" loading="lazy" draggable="false" width="1152" height="1440" />
+            <img className={"absolute inset-0 size-full object-cover \x6fbject-[\x350%\x5f30%]"} src={"/site-assets/avaliacao-odontologica.jpg"} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" loading="lazy" draggable="false" width="1152" height="1440" />
             <div className="absolute inset-0" style={{ clipPath: `inset(0px ${100 - position}% 0px 0px)` } as CSSProperties}>
-              <img className={"absolute inset-0 size-full object-cover \x6fbject-[\x350%\x5f30%]"} src={dentalExam.url} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" loading="lazy" draggable="false" width="1152" height="1440" />
+              <img className={"absolute inset-0 size-full object-cover \x6fbject-[\x350%\x5f30%]"} src={"/site-assets/avaliacao-odontologica.jpg"} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" loading="lazy" draggable="false" width="1152" height="1440" />
             </div>
             <span className={"type-eyebrow pointer-events-none absolute top-4 left-4 rounded-full \x62g-card/\x380 px-3 py-1.5 text-foreground \x62ackdrop-blur-md"}>Antes</span>
             <span className={"type-eyebrow pointer-events-none absolute top-4 right-4 rounded-full \x62g-card/\x380 px-3 py-1.5 text-foreground \x62ackdrop-blur-md"}>Depois</span>
@@ -320,7 +316,7 @@ function ImportedSectionTratamentosParaRostoE() {
           <li className="reveal w-full min-w-0 max-w-full" style={{ "--reveal-delay": "0ms" } as CSSProperties}>
             <div className={"\x61nimate-in fade-in-0 slide-in-from-bottom-3 min-w-0 w-full max-w-full \x66ill-mode-both duration-700 ease-calm"} style={{ animationDelay: "0ms", transform: "translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotate(0deg)", filter: "blur(0px)", opacity: "1" } as CSSProperties}>
               <article className={"group relative isolate flex aspect-[4/5] min-h-[440px] w-full min-w-0 max-w-full flex-col justify-end overflow-hidden rounded-[20px] \x62g-muted"}>
-                <img className={"absolute inset-0 -z-20 h-full w-full max-w-full object-cover transition-transform duration-1000 ease-calm \x67roup-hover:\x73cale-[\x31.\x304]"} src={dentalExam.url} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" width="1200" height="900" loading="lazy" decoding="async" />
+                <img className={"absolute inset-0 -z-20 h-full w-full max-w-full object-cover transition-transform duration-1000 ease-calm \x67roup-hover:\x73cale-[\x31.\x304]"} src={"/site-assets/avaliacao-odontologica.jpg"} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" width="1200" height="900" loading="lazy" decoding="async" />
                 <div className={"\x62g-scrim-card absolute inset-0 -z-10"} aria-hidden="true" />
                 <span className={"type-eyebrow absolute left-4 top-4 inline-flex h-7 items-center rounded-full \x62g-card px-3 text-foreground \x73hadow-sm"}>Sorriso</span>
                 <div className="flex min-w-0 max-w-full flex-col gap-2 p-6 text-primary-foreground sm:p-7">
@@ -334,7 +330,7 @@ function ImportedSectionTratamentosParaRostoE() {
           <li className="reveal w-full min-w-0 max-w-full" style={{ "--reveal-delay": "80ms" } as CSSProperties}>
             <div className={"\x61nimate-in fade-in-0 slide-in-from-bottom-3 min-w-0 w-full max-w-full \x66ill-mode-both duration-700 ease-calm"} style={{ animationDelay: "60ms", transform: "translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotate(0deg)", filter: "blur(0px)", opacity: "1" } as CSSProperties}>
               <article className={"group relative isolate flex aspect-[4/5] min-h-[440px] w-full min-w-0 max-w-full flex-col justify-end overflow-hidden rounded-[20px] \x62g-muted"}>
-                <img className={"absolute inset-0 -z-20 h-full w-full max-w-full object-cover transition-transform duration-1000 ease-calm \x67roup-hover:\x73cale-[\x31.\x304]"} src={dentalExam.url} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" width="1200" height="900" loading="lazy" decoding="async" />
+                <img className={"absolute inset-0 -z-20 h-full w-full max-w-full object-cover transition-transform duration-1000 ease-calm \x67roup-hover:\x73cale-[\x31.\x304]"} src={"/site-assets/avaliacao-odontologica.jpg"} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" width="1200" height="900" loading="lazy" decoding="async" />
                 <div className={"\x62g-scrim-card absolute inset-0 -z-10"} aria-hidden="true" />
                 <span className={"type-eyebrow absolute left-4 top-4 inline-flex h-7 items-center rounded-full \x62g-card px-3 text-foreground \x73hadow-sm"}>Sorriso</span>
                 <div className="flex min-w-0 max-w-full flex-col gap-2 p-6 text-primary-foreground sm:p-7">
@@ -348,7 +344,7 @@ function ImportedSectionTratamentosParaRostoE() {
           <li className="reveal w-full min-w-0 max-w-full" style={{ "--reveal-delay": "160ms" } as CSSProperties}>
             <div className={"\x61nimate-in fade-in-0 slide-in-from-bottom-3 min-w-0 w-full max-w-full \x66ill-mode-both duration-700 ease-calm"} style={{ animationDelay: "120ms", transform: "translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotate(0deg)", filter: "blur(0px)", opacity: "1" } as CSSProperties}>
               <article className={"group relative isolate flex aspect-[4/5] min-h-[440px] w-full min-w-0 max-w-full flex-col justify-end overflow-hidden rounded-[20px] \x62g-muted"}>
-                <img className={"absolute inset-0 -z-20 h-full w-full max-w-full object-cover transition-transform duration-1000 ease-calm \x67roup-hover:\x73cale-[\x31.\x304]"} src={dentalAligner.url} alt="Paciente colocando alinhador transparente — foto ilustrativa" width="1200" height="900" loading="lazy" decoding="async" />
+                <img className={"absolute inset-0 -z-20 h-full w-full max-w-full object-cover transition-transform duration-1000 ease-calm \x67roup-hover:\x73cale-[\x31.\x304]"} src={"/site-assets/alinhador-dental.jpg"} alt="Paciente colocando alinhador transparente — foto ilustrativa" width="1200" height="900" loading="lazy" decoding="async" />
                 <div className={"\x62g-scrim-card absolute inset-0 -z-10"} aria-hidden="true" />
                 <span className={"type-eyebrow absolute left-4 top-4 inline-flex h-7 items-center rounded-full \x62g-card px-3 text-foreground \x73hadow-sm"}>Sorriso</span>
                 <div className="flex min-w-0 max-w-full flex-col gap-2 p-6 text-primary-foreground sm:p-7">
@@ -362,7 +358,7 @@ function ImportedSectionTratamentosParaRostoE() {
           <li className="reveal w-full min-w-0 max-w-full" style={{ "--reveal-delay": "0ms" } as CSSProperties}>
             <div className={"\x61nimate-in fade-in-0 slide-in-from-bottom-3 min-w-0 w-full max-w-full \x66ill-mode-both duration-700 ease-calm"} style={{ animationDelay: "180ms", transform: "translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotate(0deg)", filter: "blur(0px)", opacity: "1" } as CSSProperties}>
               <article className={"group relative isolate flex aspect-[4/5] min-h-[440px] w-full min-w-0 max-w-full flex-col justify-end overflow-hidden rounded-[20px] \x62g-muted"}>
-                <img className={"absolute inset-0 -z-20 h-full w-full max-w-full object-cover transition-transform duration-1000 ease-calm \x67roup-hover:\x73cale-[\x31.\x304]"} src={dentalOffice.url} alt="Consultório com cadeira e equipamentos odontológicos — foto ilustrativa" width="1200" height="900" loading="lazy" decoding="async" />
+                <img className={"absolute inset-0 -z-20 h-full w-full max-w-full object-cover transition-transform duration-1000 ease-calm \x67roup-hover:\x73cale-[\x31.\x304]"} src={"/site-assets/consultorio-odontologico.jpg"} alt="Consultório com cadeira e equipamentos odontológicos — foto ilustrativa" width="1200" height="900" loading="lazy" decoding="async" />
                 <div className={"\x62g-scrim-card absolute inset-0 -z-10"} aria-hidden="true" />
                 <span className={"type-eyebrow absolute left-4 top-4 inline-flex h-7 items-center rounded-full \x62g-card px-3 text-foreground \x73hadow-sm"}>Reabilitação</span>
                 <div className="flex min-w-0 max-w-full flex-col gap-2 p-6 text-primary-foreground sm:p-7">
@@ -376,7 +372,7 @@ function ImportedSectionTratamentosParaRostoE() {
           <li className="reveal w-full min-w-0 max-w-full" style={{ "--reveal-delay": "80ms" } as CSSProperties}>
             <div className={"\x61nimate-in fade-in-0 slide-in-from-bottom-3 min-w-0 w-full max-w-full \x66ill-mode-both duration-700 ease-calm"} style={{ animationDelay: "240ms", transform: "translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotate(0deg)", filter: "blur(0px)", opacity: "1" } as CSSProperties}>
               <article className={"group relative isolate flex aspect-[4/5] min-h-[440px] w-full min-w-0 max-w-full flex-col justify-end overflow-hidden rounded-[20px] \x62g-muted"}>
-                <img className={"absolute inset-0 -z-20 h-full w-full max-w-full object-cover transition-transform duration-1000 ease-calm \x67roup-hover:\x73cale-[\x31.\x304]"} src={dentalOffice.url} alt="Consultório com cadeira e equipamentos odontológicos — foto ilustrativa" width="1200" height="900" loading="lazy" decoding="async" />
+                <img className={"absolute inset-0 -z-20 h-full w-full max-w-full object-cover transition-transform duration-1000 ease-calm \x67roup-hover:\x73cale-[\x31.\x304]"} src={"/site-assets/consultorio-odontologico.jpg"} alt="Consultório com cadeira e equipamentos odontológicos — foto ilustrativa" width="1200" height="900" loading="lazy" decoding="async" />
                 <div className={"\x62g-scrim-card absolute inset-0 -z-10"} aria-hidden="true" />
                 <span className={"type-eyebrow absolute left-4 top-4 inline-flex h-7 items-center rounded-full \x62g-card px-3 text-foreground \x73hadow-sm"}>Reabilitação</span>
                 <div className="flex min-w-0 max-w-full flex-col gap-2 p-6 text-primary-foreground sm:p-7">
@@ -390,7 +386,7 @@ function ImportedSectionTratamentosParaRostoE() {
           <li className="reveal w-full min-w-0 max-w-full" style={{ "--reveal-delay": "160ms" } as CSSProperties}>
             <div className={"\x61nimate-in fade-in-0 slide-in-from-bottom-3 min-w-0 w-full max-w-full \x66ill-mode-both duration-700 ease-calm"} style={{ animationDelay: "300ms", transform: "translate3d(0px, 0px, 0px) scale3d(1, 1, 1) rotate(0deg)", filter: "blur(0px)", opacity: "1" } as CSSProperties}>
               <article className={"group relative isolate flex aspect-[4/5] min-h-[440px] w-full min-w-0 max-w-full flex-col justify-end overflow-hidden rounded-[20px] \x62g-muted"}>
-                <img className={"absolute inset-0 -z-20 h-full w-full max-w-full object-cover transition-transform duration-1000 ease-calm \x67roup-hover:\x73cale-[\x31.\x304]"} src={dentalExam.url} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" width="1200" height="900" loading="lazy" decoding="async" />
+                <img className={"absolute inset-0 -z-20 h-full w-full max-w-full object-cover transition-transform duration-1000 ease-calm \x67roup-hover:\x73cale-[\x31.\x304]"} src={"/site-assets/avaliacao-odontologica.jpg"} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" width="1200" height="900" loading="lazy" decoding="async" />
                 <div className={"\x62g-scrim-card absolute inset-0 -z-10"} aria-hidden="true" />
                 <span className={"type-eyebrow absolute left-4 top-4 inline-flex h-7 items-center rounded-full \x62g-card px-3 text-foreground \x73hadow-sm"}>Reabilitação</span>
                 <div className="flex min-w-0 max-w-full flex-col gap-2 p-6 text-primary-foreground sm:p-7">
@@ -468,165 +464,165 @@ function ImportedSectionResultadosReais() {
             <div ref={trackRef} className={"flex w-max cursor-grab touch-pan-y will-change-transform select-none \x64ata-[\x64ragging=\x74rue]:\x63ursor-grabbing"} data-dragging={dragging} style={{ transform: `translate3d(${offset}px, 0px, 0px)` }} onPointerDown={startDrag} onPointerMove={moveDrag} onPointerUp={endDrag} onPointerCancel={endDrag}>
               <div className="flex shrink-0">
                 <figure className={"reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden \x62g-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"} style={{ "--reveal-delay": "0ms" } as CSSProperties}>
-                  <img className="pointer-events-none size-full object-cover" src={dentalExam.url} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
+                  <img className="pointer-events-none size-full object-cover" src={"/site-assets/avaliacao-odontologica.jpg"} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
                   <figcaption className={"absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md sm:bottom-5 sm:left-5"}>Clareamento Dental</figcaption>
                 </figure>
                 <figure className={"reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden \x62g-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"} style={{ "--reveal-delay": "90ms" } as CSSProperties}>
-                  <img className="pointer-events-none size-full object-cover" src={dentalExam.url} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
+                  <img className="pointer-events-none size-full object-cover" src={"/site-assets/avaliacao-odontologica.jpg"} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
                   <figcaption className={"absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md sm:bottom-5 sm:left-5"}>Lentes de Contato Dental</figcaption>
                 </figure>
                 <figure className={"reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden \x62g-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"} style={{ "--reveal-delay": "180ms" } as CSSProperties}>
-                  <img className="pointer-events-none size-full object-cover" src={dentalOffice.url} alt="Consultório com cadeira e equipamentos odontológicos — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
+                  <img className="pointer-events-none size-full object-cover" src={"/site-assets/consultorio-odontologico.jpg"} alt="Consultório com cadeira e equipamentos odontológicos — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
                   <figcaption className={"absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md sm:bottom-5 sm:left-5"}>Reabilitação Oral</figcaption>
                 </figure>
                 <figure className={"reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden \x62g-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"} style={{ "--reveal-delay": "270ms" } as CSSProperties}>
-                  <img className="pointer-events-none size-full object-cover" src={dentalAligner.url} alt="Paciente colocando alinhador transparente — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
+                  <img className="pointer-events-none size-full object-cover" src={"/site-assets/alinhador-dental.jpg"} alt="Paciente colocando alinhador transparente — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
                   <figcaption className={"absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md sm:bottom-5 sm:left-5"}>Odontologia Preventiva</figcaption>
                 </figure>
                 <figure className={"reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden \x62g-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"} style={{ "--reveal-delay": "360ms" } as CSSProperties}>
-                  <img className="pointer-events-none size-full object-cover" src={dentalExam.url} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
+                  <img className="pointer-events-none size-full object-cover" src={"/site-assets/avaliacao-odontologica.jpg"} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
                   <figcaption className={"absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md sm:bottom-5 sm:left-5"}>Lentes de Contato Dental</figcaption>
                 </figure>
                 <figure className={"reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden \x62g-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"} style={{ "--reveal-delay": "360ms" } as CSSProperties}>
-                  <img className="pointer-events-none size-full object-cover" src={dentalExam.url} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
+                  <img className="pointer-events-none size-full object-cover" src={"/site-assets/avaliacao-odontologica.jpg"} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
                   <figcaption className={"absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md sm:bottom-5 sm:left-5"}>Clareamento Dental</figcaption>
                 </figure>
                 <figure className={"reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden \x62g-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"} style={{ "--reveal-delay": "360ms" } as CSSProperties}>
-                  <img className="pointer-events-none size-full object-cover" src={dentalAligner.url} alt="Paciente colocando alinhador transparente — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
+                  <img className="pointer-events-none size-full object-cover" src={"/site-assets/alinhador-dental.jpg"} alt="Paciente colocando alinhador transparente — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
                   <figcaption className={"absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md sm:bottom-5 sm:left-5"}>Ortodontia</figcaption>
                 </figure>
                 <figure className={"reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden \x62g-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"} style={{ "--reveal-delay": "360ms" } as CSSProperties}>
-                  <img className="pointer-events-none size-full object-cover" src={dentalOffice.url} alt="Consultório com cadeira e equipamentos odontológicos — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
+                  <img className="pointer-events-none size-full object-cover" src={"/site-assets/consultorio-odontologico.jpg"} alt="Consultório com cadeira e equipamentos odontológicos — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
                   <figcaption className={"absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md sm:bottom-5 sm:left-5"}>Implantes Dentários</figcaption>
                 </figure>
                 <figure className={"reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden \x62g-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"} style={{ "--reveal-delay": "360ms" } as CSSProperties}>
-                  <img className="pointer-events-none size-full object-cover" src={dentalOffice.url} alt="Consultório com cadeira e equipamentos odontológicos — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
+                  <img className="pointer-events-none size-full object-cover" src={"/site-assets/consultorio-odontologico.jpg"} alt="Consultório com cadeira e equipamentos odontológicos — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
                   <figcaption className={"absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md sm:bottom-5 sm:left-5"}>Reabilitação Oral</figcaption>
                 </figure>
                 <figure className={"reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden \x62g-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"} style={{ "--reveal-delay": "360ms" } as CSSProperties}>
-                  <img className="pointer-events-none size-full object-cover" src={dentalExam.url} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
+                  <img className="pointer-events-none size-full object-cover" src={"/site-assets/avaliacao-odontologica.jpg"} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
                   <figcaption className={"absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md sm:bottom-5 sm:left-5"}>Odontologia Preventiva</figcaption>
                 </figure>
                 <figure className={"reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden \x62g-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"} style={{ "--reveal-delay": "360ms" } as CSSProperties}>
-                  <img className="pointer-events-none size-full object-cover" src={dentalExam.url} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
+                  <img className="pointer-events-none size-full object-cover" src={"/site-assets/avaliacao-odontologica.jpg"} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
                   <figcaption className={"absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md sm:bottom-5 sm:left-5"}>Clareamento Dental</figcaption>
                 </figure>
                 <figure className={"reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden \x62g-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"} style={{ "--reveal-delay": "360ms" } as CSSProperties}>
-                  <img className="pointer-events-none size-full object-cover" src={dentalExam.url} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
+                  <img className="pointer-events-none size-full object-cover" src={"/site-assets/avaliacao-odontologica.jpg"} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
                   <figcaption className={"absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md sm:bottom-5 sm:left-5"}>Lentes de Contato Dental</figcaption>
                 </figure>
                 <figure className={"reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden \x62g-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"} style={{ "--reveal-delay": "360ms" } as CSSProperties}>
-                  <img className="pointer-events-none size-full object-cover" src={dentalOffice.url} alt="Consultório com cadeira e equipamentos odontológicos — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
+                  <img className="pointer-events-none size-full object-cover" src={"/site-assets/consultorio-odontologico.jpg"} alt="Consultório com cadeira e equipamentos odontológicos — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
                   <figcaption className={"absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md sm:bottom-5 sm:left-5"}>Reabilitação Oral</figcaption>
                 </figure>
                 <figure className={"reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden \x62g-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"} style={{ "--reveal-delay": "360ms" } as CSSProperties}>
-                  <img className="pointer-events-none size-full object-cover" src={dentalAligner.url} alt="Paciente colocando alinhador transparente — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
+                  <img className="pointer-events-none size-full object-cover" src={"/site-assets/alinhador-dental.jpg"} alt="Paciente colocando alinhador transparente — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
                   <figcaption className={"absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md sm:bottom-5 sm:left-5"}>Odontologia Preventiva</figcaption>
                 </figure>
                 <figure className={"reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden \x62g-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"} style={{ "--reveal-delay": "360ms" } as CSSProperties}>
-                  <img className="pointer-events-none size-full object-cover" src={dentalExam.url} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
+                  <img className="pointer-events-none size-full object-cover" src={"/site-assets/avaliacao-odontologica.jpg"} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
                   <figcaption className={"absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md sm:bottom-5 sm:left-5"}>Lentes de Contato Dental</figcaption>
                 </figure>
                 <figure className={"reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden \x62g-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"} style={{ "--reveal-delay": "360ms" } as CSSProperties}>
-                  <img className="pointer-events-none size-full object-cover" src={dentalExam.url} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
+                  <img className="pointer-events-none size-full object-cover" src={"/site-assets/avaliacao-odontologica.jpg"} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
                   <figcaption className={"absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md sm:bottom-5 sm:left-5"}>Clareamento Dental</figcaption>
                 </figure>
                 <figure className={"reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden \x62g-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"} style={{ "--reveal-delay": "360ms" } as CSSProperties}>
-                  <img className="pointer-events-none size-full object-cover" src={dentalAligner.url} alt="Paciente colocando alinhador transparente — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
+                  <img className="pointer-events-none size-full object-cover" src={"/site-assets/alinhador-dental.jpg"} alt="Paciente colocando alinhador transparente — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
                   <figcaption className={"absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md sm:bottom-5 sm:left-5"}>Ortodontia</figcaption>
                 </figure>
                 <figure className={"reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden \x62g-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"} style={{ "--reveal-delay": "360ms" } as CSSProperties}>
-                  <img className="pointer-events-none size-full object-cover" src={dentalOffice.url} alt="Consultório com cadeira e equipamentos odontológicos — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
+                  <img className="pointer-events-none size-full object-cover" src={"/site-assets/consultorio-odontologico.jpg"} alt="Consultório com cadeira e equipamentos odontológicos — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
                   <figcaption className={"absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md sm:bottom-5 sm:left-5"}>Implantes Dentários</figcaption>
                 </figure>
                 <figure className={"reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden \x62g-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"} style={{ "--reveal-delay": "360ms" } as CSSProperties}>
-                  <img className="pointer-events-none size-full object-cover" src={dentalOffice.url} alt="Consultório com cadeira e equipamentos odontológicos — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
+                  <img className="pointer-events-none size-full object-cover" src={"/site-assets/consultorio-odontologico.jpg"} alt="Consultório com cadeira e equipamentos odontológicos — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
                   <figcaption className={"absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md sm:bottom-5 sm:left-5"}>Reabilitação Oral</figcaption>
                 </figure>
                 <figure className={"reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden \x62g-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"} style={{ "--reveal-delay": "360ms" } as CSSProperties}>
-                  <img className="pointer-events-none size-full object-cover" src={dentalExam.url} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
+                  <img className="pointer-events-none size-full object-cover" src={"/site-assets/avaliacao-odontologica.jpg"} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
                   <figcaption className={"absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md sm:bottom-5 sm:left-5"}>Odontologia Preventiva</figcaption>
                 </figure>
               </div>
               <div className="flex shrink-0" aria-hidden="true">
                 <figure className={"reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden \x62g-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"} style={{ "--reveal-delay": "0ms" } as CSSProperties}>
-                  <img className="pointer-events-none size-full object-cover" src={dentalExam.url} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
+                  <img className="pointer-events-none size-full object-cover" src={"/site-assets/avaliacao-odontologica.jpg"} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
                   <figcaption className={"absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md sm:bottom-5 sm:left-5"}>Clareamento Dental</figcaption>
                 </figure>
                 <figure className={"reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden \x62g-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"} style={{ "--reveal-delay": "90ms" } as CSSProperties}>
-                  <img className="pointer-events-none size-full object-cover" src={dentalExam.url} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
+                  <img className="pointer-events-none size-full object-cover" src={"/site-assets/avaliacao-odontologica.jpg"} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
                   <figcaption className={"absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md sm:bottom-5 sm:left-5"}>Lentes de Contato Dental</figcaption>
                 </figure>
                 <figure className={"reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden \x62g-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"} style={{ "--reveal-delay": "180ms" } as CSSProperties}>
-                  <img className="pointer-events-none size-full object-cover" src={dentalOffice.url} alt="Consultório com cadeira e equipamentos odontológicos — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
+                  <img className="pointer-events-none size-full object-cover" src={"/site-assets/consultorio-odontologico.jpg"} alt="Consultório com cadeira e equipamentos odontológicos — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
                   <figcaption className={"absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md sm:bottom-5 sm:left-5"}>Reabilitação Oral</figcaption>
                 </figure>
                 <figure className={"reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden \x62g-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"} style={{ "--reveal-delay": "270ms" } as CSSProperties}>
-                  <img className="pointer-events-none size-full object-cover" src={dentalAligner.url} alt="Paciente colocando alinhador transparente — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
+                  <img className="pointer-events-none size-full object-cover" src={"/site-assets/alinhador-dental.jpg"} alt="Paciente colocando alinhador transparente — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
                   <figcaption className={"absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md sm:bottom-5 sm:left-5"}>Odontologia Preventiva</figcaption>
                 </figure>
                 <figure className={"reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden \x62g-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"} style={{ "--reveal-delay": "360ms" } as CSSProperties}>
-                  <img className="pointer-events-none size-full object-cover" src={dentalExam.url} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
+                  <img className="pointer-events-none size-full object-cover" src={"/site-assets/avaliacao-odontologica.jpg"} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
                   <figcaption className={"absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md sm:bottom-5 sm:left-5"}>Lentes de Contato Dental</figcaption>
                 </figure>
                 <figure className={"reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden \x62g-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"} style={{ "--reveal-delay": "360ms" } as CSSProperties}>
-                  <img className="pointer-events-none size-full object-cover" src={dentalExam.url} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
+                  <img className="pointer-events-none size-full object-cover" src={"/site-assets/avaliacao-odontologica.jpg"} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
                   <figcaption className={"absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md sm:bottom-5 sm:left-5"}>Clareamento Dental</figcaption>
                 </figure>
                 <figure className={"reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden \x62g-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"} style={{ "--reveal-delay": "360ms" } as CSSProperties}>
-                  <img className="pointer-events-none size-full object-cover" src={dentalAligner.url} alt="Paciente colocando alinhador transparente — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
+                  <img className="pointer-events-none size-full object-cover" src={"/site-assets/alinhador-dental.jpg"} alt="Paciente colocando alinhador transparente — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
                   <figcaption className={"absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md sm:bottom-5 sm:left-5"}>Ortodontia</figcaption>
                 </figure>
                 <figure className={"reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden \x62g-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"} style={{ "--reveal-delay": "360ms" } as CSSProperties}>
-                  <img className="pointer-events-none size-full object-cover" src={dentalOffice.url} alt="Consultório com cadeira e equipamentos odontológicos — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
+                  <img className="pointer-events-none size-full object-cover" src={"/site-assets/consultorio-odontologico.jpg"} alt="Consultório com cadeira e equipamentos odontológicos — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
                   <figcaption className={"absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md sm:bottom-5 sm:left-5"}>Implantes Dentários</figcaption>
                 </figure>
                 <figure className={"reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden \x62g-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"} style={{ "--reveal-delay": "360ms" } as CSSProperties}>
-                  <img className="pointer-events-none size-full object-cover" src={dentalOffice.url} alt="Consultório com cadeira e equipamentos odontológicos — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
+                  <img className="pointer-events-none size-full object-cover" src={"/site-assets/consultorio-odontologico.jpg"} alt="Consultório com cadeira e equipamentos odontológicos — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
                   <figcaption className={"absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md sm:bottom-5 sm:left-5"}>Reabilitação Oral</figcaption>
                 </figure>
                 <figure className={"reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden \x62g-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"} style={{ "--reveal-delay": "360ms" } as CSSProperties}>
-                  <img className="pointer-events-none size-full object-cover" src={dentalExam.url} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
+                  <img className="pointer-events-none size-full object-cover" src={"/site-assets/avaliacao-odontologica.jpg"} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
                   <figcaption className={"absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md sm:bottom-5 sm:left-5"}>Odontologia Preventiva</figcaption>
                 </figure>
                 <figure className={"reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden \x62g-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"} style={{ "--reveal-delay": "360ms" } as CSSProperties}>
-                  <img className="pointer-events-none size-full object-cover" src={dentalExam.url} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
+                  <img className="pointer-events-none size-full object-cover" src={"/site-assets/avaliacao-odontologica.jpg"} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
                   <figcaption className={"absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md sm:bottom-5 sm:left-5"}>Clareamento Dental</figcaption>
                 </figure>
                 <figure className={"reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden \x62g-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"} style={{ "--reveal-delay": "360ms" } as CSSProperties}>
-                  <img className="pointer-events-none size-full object-cover" src={dentalExam.url} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
+                  <img className="pointer-events-none size-full object-cover" src={"/site-assets/avaliacao-odontologica.jpg"} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
                   <figcaption className={"absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md sm:bottom-5 sm:left-5"}>Lentes de Contato Dental</figcaption>
                 </figure>
                 <figure className={"reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden \x62g-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"} style={{ "--reveal-delay": "360ms" } as CSSProperties}>
-                  <img className="pointer-events-none size-full object-cover" src={dentalOffice.url} alt="Consultório com cadeira e equipamentos odontológicos — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
+                  <img className="pointer-events-none size-full object-cover" src={"/site-assets/consultorio-odontologico.jpg"} alt="Consultório com cadeira e equipamentos odontológicos — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
                   <figcaption className={"absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md sm:bottom-5 sm:left-5"}>Reabilitação Oral</figcaption>
                 </figure>
                 <figure className={"reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden \x62g-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"} style={{ "--reveal-delay": "360ms" } as CSSProperties}>
-                  <img className="pointer-events-none size-full object-cover" src={dentalAligner.url} alt="Paciente colocando alinhador transparente — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
+                  <img className="pointer-events-none size-full object-cover" src={"/site-assets/alinhador-dental.jpg"} alt="Paciente colocando alinhador transparente — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
                   <figcaption className={"absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md sm:bottom-5 sm:left-5"}>Odontologia Preventiva</figcaption>
                 </figure>
                 <figure className={"reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden \x62g-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"} style={{ "--reveal-delay": "360ms" } as CSSProperties}>
-                  <img className="pointer-events-none size-full object-cover" src={dentalExam.url} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
+                  <img className="pointer-events-none size-full object-cover" src={"/site-assets/avaliacao-odontologica.jpg"} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
                   <figcaption className={"absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md sm:bottom-5 sm:left-5"}>Lentes de Contato Dental</figcaption>
                 </figure>
                 <figure className={"reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden \x62g-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"} style={{ "--reveal-delay": "360ms" } as CSSProperties}>
-                  <img className="pointer-events-none size-full object-cover" src={dentalExam.url} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
+                  <img className="pointer-events-none size-full object-cover" src={"/site-assets/avaliacao-odontologica.jpg"} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
                   <figcaption className={"absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md sm:bottom-5 sm:left-5"}>Clareamento Dental</figcaption>
                 </figure>
                 <figure className={"reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden \x62g-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"} style={{ "--reveal-delay": "360ms" } as CSSProperties}>
-                  <img className="pointer-events-none size-full object-cover" src={dentalAligner.url} alt="Paciente colocando alinhador transparente — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
+                  <img className="pointer-events-none size-full object-cover" src={"/site-assets/alinhador-dental.jpg"} alt="Paciente colocando alinhador transparente — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
                   <figcaption className={"absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md sm:bottom-5 sm:left-5"}>Ortodontia</figcaption>
                 </figure>
                 <figure className={"reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden \x62g-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"} style={{ "--reveal-delay": "360ms" } as CSSProperties}>
-                  <img className="pointer-events-none size-full object-cover" src={dentalOffice.url} alt="Consultório com cadeira e equipamentos odontológicos — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
+                  <img className="pointer-events-none size-full object-cover" src={"/site-assets/consultorio-odontologico.jpg"} alt="Consultório com cadeira e equipamentos odontológicos — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
                   <figcaption className={"absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md sm:bottom-5 sm:left-5"}>Implantes Dentários</figcaption>
                 </figure>
                 <figure className={"reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden \x62g-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"} style={{ "--reveal-delay": "360ms" } as CSSProperties}>
-                  <img className="pointer-events-none size-full object-cover" src={dentalOffice.url} alt="Consultório com cadeira e equipamentos odontológicos — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
+                  <img className="pointer-events-none size-full object-cover" src={"/site-assets/consultorio-odontologico.jpg"} alt="Consultório com cadeira e equipamentos odontológicos — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
                   <figcaption className={"absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md sm:bottom-5 sm:left-5"}>Reabilitação Oral</figcaption>
                 </figure>
                 <figure className={"reveal-mask relative aspect-[4/5] w-[85vw] shrink-0 overflow-hidden \x62g-muted sm:aspect-[3/4] sm:w-[36vw] lg:w-[24vw]"} style={{ "--reveal-delay": "360ms" } as CSSProperties}>
-                  <img className="pointer-events-none size-full object-cover" src={dentalExam.url} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
+                  <img className="pointer-events-none size-full object-cover" src={"/site-assets/avaliacao-odontologica.jpg"} alt="Avaliação odontológica com espelho clínico — foto ilustrativa" loading="lazy" width="1104" height="1472" draggable="false" />
                   <figcaption className={"absolute bottom-3 left-3 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md sm:bottom-5 sm:left-5"}>Odontologia Preventiva</figcaption>
                 </figure>
               </div>
@@ -686,7 +682,7 @@ function ImportedSectionDraHelenaVasconcelos() {
         <div className="reveal flex flex-col gap-4 lg:col-span-5">
           <span className={"type-eyebrow text-muted-foreground \x6cg:\x68idden"}>Quem cuida de você</span>
           <div className={"aspect-[4/5] overflow-hidden rounded-[20px] \x62g-muted"}>
-            <img className={"size-full object-cover \x6fbject-top"} src={dentistPhoto.url} alt="Profissional de odontologia — foto ilustrativa" loading="lazy" width="1152" height="1440" />
+            <img className={"size-full object-cover \x6fbject-top"} src={"/site-assets/dentista-aura.jpg"} alt="Profissional de odontologia — foto ilustrativa" loading="lazy" width="1152" height="1440" />
           </div>
         </div>
         <div className="reveal flex flex-col gap-8 lg:col-span-7" style={{ "--reveal-delay": "120ms" } as CSSProperties}>
@@ -781,9 +777,9 @@ const CLINIC_PHOTOS = [
   { name: "Recepção", src: "/site-assets/f60bfddd5c994add.jpg", alt: "Recepção ampla e clara, com poltronas e um jardim interno" },
   { name: "Entrada", src: "/site-assets/5f9ecb9d92f9c2c7.jpg", alt: "Hall de entrada com poltronas e portas de vidro" },
   { name: "Sala de avaliação", src: "/site-assets/33ab2839f7799720.jpg", alt: "Consultório com mesa de atendimento e poltronas" },
-  { name: "Sala de atendimento", src: dentalOffice.url, alt: "Consultório odontológico — foto ilustrativa" },
-  { name: "Consultório odontológico", src: dentalOffice.url, alt: "Consultório odontológico — foto ilustrativa" },
-  { name: "Sala de planejamento", src: dentalOffice.url, alt: "Planejamento odontológico — foto ilustrativa" },
+  { name: "Sala de atendimento", src: "/site-assets/consultorio-odontologico.jpg", alt: "Consultório odontológico — foto ilustrativa" },
+  { name: "Consultório odontológico", src: "/site-assets/consultorio-odontologico.jpg", alt: "Consultório odontológico — foto ilustrativa" },
+  { name: "Sala de planejamento", src: "/site-assets/consultorio-odontologico.jpg", alt: "Planejamento odontológico — foto ilustrativa" },
   { name: "Sala de espera", src: "/site-assets/305e72712409764f.jpg", alt: "Ambiente de espera com poltrona e bancada" },
   { name: "Coffee", src: "/site-assets/809590311977b2a0.jpg", alt: "Cantinho do café com máquina e xícaras" },
 ];
@@ -859,19 +855,19 @@ function ImportedSectionConheAACl() {
             </li>
             <li className={"reveal-mask shrink-0 basis-[84%] \x73nap-start sm:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-2.5rem)/3)]"} style={{ "--reveal-delay": "270ms" } as CSSProperties}>
               <BookingButton className={"group relative block aspect-[4/5] w-full \x63ursor-zoom-in overflow-hidden rounded-[20px] \x62g-muted \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2"} type="button" aria-label="Ampliar foto: Sala de atendimento">
-                <img className={"size-full object-cover transition-transform duration-700 ease-calm \x67roup-hover:\x73cale-[\x31.\x303]"} src={dentalOffice.url} alt="Consultório com cadeira e equipamentos odontológicos — foto ilustrativa" loading="lazy" width="1600" height="1200" />
+                <img className={"size-full object-cover transition-transform duration-700 ease-calm \x67roup-hover:\x73cale-[\x31.\x303]"} src={"/site-assets/consultorio-odontologico.jpg"} alt="Consultório com cadeira e equipamentos odontológicos — foto ilustrativa" loading="lazy" width="1600" height="1200" />
                 <span className={"absolute bottom-4 left-4 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md"}>Sala de atendimento</span>
               </BookingButton>
             </li>
             <li className={"reveal-mask shrink-0 basis-[84%] \x73nap-start sm:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-2.5rem)/3)]"} style={{ "--reveal-delay": "270ms" } as CSSProperties}>
               <BookingButton className={"group relative block aspect-[4/5] w-full \x63ursor-zoom-in overflow-hidden rounded-[20px] \x62g-muted \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2"} type="button" aria-label="Ampliar foto: Consultório odontológico">
-                <img className={"size-full object-cover transition-transform duration-700 ease-calm \x67roup-hover:\x73cale-[\x31.\x303]"} src={dentalOffice.url} alt="Consultório com cadeira e equipamentos odontológicos — foto ilustrativa" loading="lazy" width="1600" height="1200" />
+                <img className={"size-full object-cover transition-transform duration-700 ease-calm \x67roup-hover:\x73cale-[\x31.\x303]"} src={"/site-assets/consultorio-odontologico.jpg"} alt="Consultório com cadeira e equipamentos odontológicos — foto ilustrativa" loading="lazy" width="1600" height="1200" />
                 <span className={"absolute bottom-4 left-4 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md"}>Consultório odontológico</span>
               </BookingButton>
             </li>
             <li className={"reveal-mask shrink-0 basis-[84%] \x73nap-start sm:basis-[calc((100%-1rem)/2)] lg:basis-[calc((100%-2.5rem)/3)]"} style={{ "--reveal-delay": "270ms" } as CSSProperties}>
               <BookingButton className={"group relative block aspect-[4/5] w-full \x63ursor-zoom-in overflow-hidden rounded-[20px] \x62g-muted \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2"} type="button" aria-label="Ampliar foto: Sala de planejamento">
-                <img className={"size-full object-cover transition-transform duration-700 ease-calm \x67roup-hover:\x73cale-[\x31.\x303]"} src={dentalOffice.url} alt="Consultório com cadeira e equipamentos odontológicos — foto ilustrativa" loading="lazy" width="1600" height="1200" />
+                <img className={"size-full object-cover transition-transform duration-700 ease-calm \x67roup-hover:\x73cale-[\x31.\x303]"} src={"/site-assets/consultorio-odontologico.jpg"} alt="Consultório com cadeira e equipamentos odontológicos — foto ilustrativa" loading="lazy" width="1600" height="1200" />
                 <span className={"absolute bottom-4 left-4 inline-flex h-8 items-center rounded-full \x62g-card/\x390 px-4 text-[0.8125rem] font-medium text-foreground \x73hadow-sm \x62ackdrop-blur-md"}>Sala de planejamento</span>
               </BookingButton>
             </li>
@@ -917,17 +913,17 @@ function ImportedSectionConheAACl() {
           </li>
           <li className="shrink-0">
             <BookingButton className={"block aspect-[4/3] w-16 cursor-pointer overflow-hidden rounded-lg \x62g-muted transition-opacity duration-200 \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 sm:w-20 opacity-55 hover:opacity-100"} type="button" aria-label="Ir para a foto 4: Sala de atendimento" aria-current={selectedPhoto === 3}>
-              <img className="size-full object-cover" src={dentalOffice.url} alt="Consultório com cadeira e equipamentos odontológicos — foto ilustrativa" loading="lazy" width="160" height="120" />
+              <img className="size-full object-cover" src={"/site-assets/consultorio-odontologico.jpg"} alt="Consultório com cadeira e equipamentos odontológicos — foto ilustrativa" loading="lazy" width="160" height="120" />
             </BookingButton>
           </li>
           <li className="shrink-0">
             <BookingButton className={"block aspect-[4/3] w-16 cursor-pointer overflow-hidden rounded-lg \x62g-muted transition-opacity duration-200 \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 sm:w-20 opacity-55 hover:opacity-100"} type="button" aria-label="Ir para a foto 5: Consultório odontológico" aria-current={selectedPhoto === 4}>
-              <img className="size-full object-cover" src={dentalOffice.url} alt="Consultório com cadeira e equipamentos odontológicos — foto ilustrativa" loading="lazy" width="160" height="120" />
+              <img className="size-full object-cover" src={"/site-assets/consultorio-odontologico.jpg"} alt="Consultório com cadeira e equipamentos odontológicos — foto ilustrativa" loading="lazy" width="160" height="120" />
             </BookingButton>
           </li>
           <li className="shrink-0">
             <BookingButton className={"block aspect-[4/3] w-16 cursor-pointer overflow-hidden rounded-lg \x62g-muted transition-opacity duration-200 \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 sm:w-20 opacity-55 hover:opacity-100"} type="button" aria-label="Ir para a foto 6: Sala de planejamento" aria-current={selectedPhoto === 5}>
-              <img className="size-full object-cover" src={dentalOffice.url} alt="Consultório com cadeira e equipamentos odontológicos — foto ilustrativa" loading="lazy" width="160" height="120" />
+              <img className="size-full object-cover" src={"/site-assets/consultorio-odontologico.jpg"} alt="Consultório com cadeira e equipamentos odontológicos — foto ilustrativa" loading="lazy" width="160" height="120" />
             </BookingButton>
           </li>
           <li className="shrink-0">
