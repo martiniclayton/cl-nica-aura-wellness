@@ -153,15 +153,18 @@ function ImportedHeader() {
 
 function ImportedSectionNaturalidadeCuidadoEPrecis() {
   return (
-    <section className="px-3 pt-3 sm:px-5 sm:pt-5">
-      <div className="relative isolate mx-auto flex h-[calc(100svh-1.5rem)] max-h-[820px] min-h-[560px] w-full max-w-[1400px] flex-col items-center justify-end pb-12 sm:pb-16 overflow-hidden rounded-[20px] sm:h-[calc(100svh-2.5rem)]">
-        <img className="absolute inset-0 -z-20 size-full object-cover object-top" src={"/site-assets/dentista-aura.jpg"} alt="Dentista de máscara e óculos, com os braços cruzados" width={768} height={1152} fetchPriority="high" />
-        <div className={"\x62g-scrim-hero absolute inset-0 -z-10"} aria-hidden="true" />
-        <div className="flex max-w-3xl flex-col items-center gap-7 px-6 pt-16 text-center sm:gap-8 sm:px-9">
-          <span className={"type-eyebrow hero-rise \x74ext-primary-foreground/\x385"} style={{ "--reveal-delay": "150ms", transform: "translateY(0px)", opacity: "1" } as CSSProperties}>Clínica Aura</span>
-          <h1 className="type-display hero-rise text-primary-foreground" style={{ "--reveal-delay": "300ms", transform: "translateY(0px)", opacity: "1" } as CSSProperties}>Naturalidade, cuidado e precisão em cada sorriso.</h1>
-          <BookingButton className={"inline-flex h-12 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-7 text-sm font-medium tracking-[0.01em] transition-[background-color,color,border-color,transform,box-shadow] duration-200 ease-calm \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x66ocus-visible:\x72ing-offset-background \x61ctive:\x73cale-[\x30.\x398] \x64isabled:\x70ointer-events-none disabled:opacity-50 \x62order \x62order-black/\x310 \x62g-white/\x375 text-neutral-900 \x73hadow-sm \x62ackdrop-blur-md \x68over:\x62g-white/\x390 hero-rise"} style={{ "--reveal-delay": "450ms", transform: "translateY(0px)", opacity: "1" } as CSSProperties} type="button">Agendar avaliação</BookingButton>
+    <section className="px-3 pt-3 sm:px-5 sm:pt-5" aria-labelledby="hero-title">
+      <div className="relative isolate mx-auto flex h-[calc(100svh-1.5rem)] max-h-[820px] min-h-[560px] w-full max-w-[1400px] flex-col items-center justify-end overflow-hidden rounded-[20px] pb-12 sm:h-[calc(100svh-2.5rem)] sm:pb-16 lg:grid lg:grid-cols-2 lg:items-stretch lg:justify-stretch lg:bg-card lg:pb-0">
+        <div className="relative z-10 flex max-w-3xl flex-col items-center gap-7 px-6 pt-16 text-center sm:gap-8 sm:px-9 lg:h-full lg:max-w-none lg:items-start lg:justify-center lg:gap-6 lg:px-12 lg:py-24 lg:text-left xl:px-16">
+          <span className={"type-eyebrow hero-rise \x74ext-primary-foreground/\x385 lg:text-muted-foreground"} style={{ "--reveal-delay": "150ms", transform: "translateY(0px)", opacity: "1" } as CSSProperties}>Clínica Aura</span>
+          <h1 id="hero-title" className="type-display hero-rise text-primary-foreground lg:max-w-[12ch] lg:text-foreground" style={{ "--reveal-delay": "300ms", transform: "translateY(0px)", opacity: "1" } as CSSProperties}>Sorrisos naturais com precisão e cuidado.</h1>
+          <p className="type-body hero-rise max-w-xl text-primary-foreground/85 lg:max-w-lg lg:text-muted-foreground" style={{ "--reveal-delay": "400ms", transform: "translateY(0px)", opacity: "1" } as CSSProperties}>Odontologia com avaliação individualizada, planejamento cuidadoso e atenção à saúde bucal para valorizar o seu sorriso com naturalidade.</p>
+          <BookingButton className={"inline-flex h-12 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-7 text-sm font-medium tracking-[0.01em] transition-[background-color,color,border-color,transform,box-shadow] duration-200 ease-calm \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x66ocus-visible:\x72ing-offset-background \x61ctive:\x73cale-[\x30.\x398] \x64isabled:\x70ointer-events-none disabled:opacity-50 \x62order \x62order-black/\x310 \x62g-white/\x375 text-neutral-900 \x73hadow-sm \x62ackdrop-blur-md \x68over:\x62g-white/\x390 hero-rise lg:border-primary lg:bg-primary lg:text-primary-foreground lg:hover:bg-primary/90"} style={{ "--reveal-delay": "550ms", transform: "translateY(0px)", opacity: "1" } as CSSProperties} type="button">Agendar avaliação</BookingButton>
         </div>
+        <div className="absolute inset-0 -z-20 lg:relative lg:inset-auto lg:z-0 lg:min-h-full lg:p-3">
+          <img className="size-full object-cover object-top lg:rounded-[16px]" src="/site-assets/dentista-aura.jpg" alt="Dentista de máscara e óculos, com os braços cruzados" width={1280} height={1920} fetchPriority="high" />
+        </div>
+        <div className={"\x62g-scrim-hero absolute inset-0 -z-10 lg:hidden"} aria-hidden="true" />
       </div>
     </section>
   );
