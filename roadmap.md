@@ -2,4 +2,4 @@
 - [ ] Adaptar todos os textos e especialidades sem alterar a identidade visual.
 - [ ] Substituir imagens de estética por fotografias odontológicas ilustrativas.
 - [ ] Preservar e verificar filtros, agendamento, comparação e galerias.
-- [ ] Receber nome/CRO e casos/depoimentos odontológicos autorizados (aguarda usuário).
+- [ ] Usar perfil genérico sem nome/CRO inventados; identificar imagens e relatos como ilustrativos.
