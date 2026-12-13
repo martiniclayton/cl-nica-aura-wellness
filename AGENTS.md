@@ -30,3 +30,5 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Reference uploaded page photography through Lovable Assets JSON pointers so media stays CDN-hosted rather than bundled in the repository.
+
+- Keep stock dental photography and sample narratives explicitly illustrative; the comparison must not imply clinical before/after results without authorized case assets.
