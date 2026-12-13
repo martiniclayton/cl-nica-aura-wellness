@@ -154,7 +154,7 @@ function ImportedHeader() {
 function ImportedSectionNaturalidadeCuidadoEPrecis() {
   return (
     <section className="px-3 pt-3 sm:px-5 sm:pt-5" aria-labelledby="hero-title">
-      <div className="relative isolate mx-auto flex h-[calc(100svh-1.5rem)] max-h-[820px] min-h-[560px] w-full max-w-[1400px] flex-col items-center justify-end overflow-hidden rounded-[20px] pb-12 sm:h-[calc(100svh-2.5rem)] sm:pb-16 lg:grid lg:grid-cols-2 lg:items-stretch lg:justify-stretch lg:bg-card lg:pb-0">
+      <div className="relative isolate mx-auto flex h-[calc(100svh-1.5rem)] max-h-[820px] min-h-[560px] w-full max-w-[1400px] flex-col items-center justify-end overflow-hidden rounded-[20px] pb-12 sm:h-[calc(100svh-2.5rem)] sm:pb-16 hero-layout lg:grid-cols-2 lg:items-stretch lg:justify-stretch lg:bg-card lg:pb-0">
         <div className="relative z-10 flex max-w-3xl flex-col items-center gap-7 px-6 pt-16 text-center sm:gap-8 sm:px-9 lg:h-full lg:max-w-none lg:items-start lg:justify-center lg:gap-6 lg:px-12 lg:py-24 lg:text-left xl:px-16">
           <span className={"type-eyebrow hero-rise \x74ext-primary-foreground/\x385 lg:text-muted-foreground"} style={{ "--reveal-delay": "150ms", transform: "translateY(0px)", opacity: "1" } as CSSProperties}>Clínica Aura</span>
           <h1 id="hero-title" className="type-display hero-rise text-primary-foreground lg:max-w-[12ch] lg:text-foreground" style={{ "--reveal-delay": "300ms", transform: "translateY(0px)", opacity: "1" } as CSSProperties}>Sorrisos naturais com precisão e cuidado.</h1>

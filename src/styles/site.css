@@ -1552,4 +1552,11 @@
   box-shadow: 0 0 0 2px var(--background), 0 0 0 4px var(--primary);
 }
 
+/* Keep the original stacked Hero on mobile and split it only on desktop. */
+@media (min-width: 1024px) {
+  .hero-layout {
+    display: grid;
+  }
+}
+
 
