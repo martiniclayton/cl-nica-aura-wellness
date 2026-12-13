@@ -1533,8 +1533,8 @@
 }
 
 /* Interactive states restored from the source page. */
-#procedimentos ul[data-filter="Facial"] > li:nth-child(n + 4),
-#procedimentos ul[data-filter="Corporal"] > li:nth-child(-n + 3) {
+#procedimentos ul[data-filter="Sorriso"] > li:nth-child(n + 4),
+#procedimentos ul[data-filter="Reabilitação"] > li:nth-child(-n + 3) {
   display: none;
 }
 
