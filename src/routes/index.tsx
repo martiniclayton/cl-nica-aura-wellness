@@ -162,7 +162,7 @@ function ImportedSectionNaturalidadeCuidadoEPrecis() {
           <BookingButton className={"inline-flex h-12 cursor-pointer items-center justify-center gap-2 whitespace-nowrap rounded-full px-7 text-sm font-medium tracking-[0.01em] transition-[background-color,color,border-color,transform,box-shadow] duration-200 ease-calm \x66ocus-visible:\x6futline-hidden \x66ocus-visible:\x72ing-2 \x66ocus-visible:\x72ing-ring \x66ocus-visible:\x72ing-offset-2 \x66ocus-visible:\x72ing-offset-background \x61ctive:\x73cale-[\x30.\x398] \x64isabled:\x70ointer-events-none disabled:opacity-50 \x62order \x62order-black/\x310 \x62g-white/\x375 text-neutral-900 \x73hadow-sm \x62ackdrop-blur-md \x68over:\x62g-white/\x390 hero-rise hero-button lg:border-primary lg:bg-primary lg:text-primary-foreground lg:hover:bg-primary/90"} style={{ "--reveal-delay": "550ms", transform: "translateY(0px)", opacity: "1" } as CSSProperties} type="button">Agendar avaliação</BookingButton>
         </div>
         <div className="hero-photo absolute inset-0 -z-20 lg:relative lg:inset-auto lg:z-0 lg:min-h-full lg:p-3">
-          <img className="size-full object-cover object-top lg:rounded-[16px]" src="/site-assets/dentista-aura.jpg" alt="Dentista de máscara e óculos, com os braços cruzados" width={1280} height={1920} fetchPriority="high" />
+          <img className="size-full object-cover object-top lg:rounded-[16px]" src="/site-assets/doutor-hero.jpg" alt="Dentista sorrindo, sentado de jaleco branco" width={756} height={1344} fetchPriority="high" />
         </div>
         <div className={"\x62g-scrim-hero hero-scrim absolute inset-0 -z-10 lg:hidden"} aria-hidden="true" />
       </div>
