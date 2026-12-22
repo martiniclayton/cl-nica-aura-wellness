@@ -28,6 +28,7 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   useImportedLayout();
+  useScrollReveal();
   return (
     <BookingProvider>
       <style>{capturedCSS}</style>
@@ -664,7 +665,7 @@ function useCountUp(target: number) {
         if (progress < 1) frame = requestAnimationFrame(animate);
       };
       frame = requestAnimationFrame(animate);
-    }, { threshold: 0.3 });
+    }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
     observer.observe(node);
     return () => {
       observer.disconnect();
@@ -1314,7 +1315,7 @@ function ImportedFooter() {
   return (
     <footer className="px-3 pb-3 sm:px-5 sm:pb-5" id="contato">
       <div className={"mx-auto w-full max-w-[1400px] rounded-[20px] \x62order \x62order-border \x62g-card"}>
-        <div className="mx-auto w-full max-w-[1200px] px-5 sm:px-8 py-12 md:py-16">
+        <div className="reveal mx-auto w-full max-w-[1200px] px-5 sm:px-8 py-12 md:py-16">
           <div className="grid gap-10 md:grid-cols-12 md:gap-8">
             <div className="flex flex-col gap-4 md:col-span-5">
               <span className="text-2xl font-light tracking-tight text-foreground">Clínica Aura</span>
@@ -1654,6 +1655,73 @@ function ClinicLightbox({ index, onChange, onClose }: { index: number; onChange:
     </div>
     </>
   );
+}
+
+/**
+ * Scroll reveal — padrão aprovado (link na bio): fade + blur + subida suave,
+ * uma vez por elemento. Sem JS, sem IntersectionObserver ou com
+ * prefers-reduced-motion, nada é escondido: o conteúdo fica visível.
+ * Elementos já na tela ao carregar não são escondidos (sem flash).
+ * Estilos em src/styles/site.css (.reveal / .reveal-mask / .reveal-group).
+ */
+function useScrollReveal() {
+  useEffect(() => {
+    if (!("IntersectionObserver" in window)) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const selector = ".reveal, .reveal-mask, .reveal-group";
+    const timers = new Set<number>();
+    const show = (element: Element) => {
+      element.setAttribute("data-reveal", "in");
+      const cleanup = () => element.removeAttribute("data-reveal");
+      if (element.classList.contains("reveal-group")) {
+        const timer = window.setTimeout(() => { timers.delete(timer); cleanup(); }, 2600);
+        timers.add(timer);
+        return;
+      }
+      const onEnd = (event: Event) => {
+        if (event.target !== element) return;
+        element.removeEventListener("animationend", onEnd);
+        cleanup();
+      };
+      element.addEventListener("animationend", onEnd);
+    };
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          observer.unobserve(entry.target);
+          show(entry.target);
+        }
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
+    );
+    const seen = new WeakSet<Element>();
+    const register = (element: Element) => {
+      if (seen.has(element)) return;
+      seen.add(element);
+      if (element.classList.contains("reveal-mask") && element.closest(".reveal-group")) return;
+      if (element.getBoundingClientRect().top < window.innerHeight) return;
+      element.setAttribute("data-reveal", "hidden");
+      observer.observe(element);
+    };
+    const scan = (root: Element) => {
+      if (root.matches(selector)) register(root);
+      root.querySelectorAll(selector).forEach(register);
+    };
+    scan(document.body);
+    const mutations = new MutationObserver((records) => {
+      for (const record of records) {
+        record.addedNodes.forEach((node) => { if (node instanceof Element) scan(node); });
+      }
+    });
+    mutations.observe(document.body, { childList: true, subtree: true });
+    return () => {
+      observer.disconnect();
+      mutations.disconnect();
+      timers.forEach((timer) => window.clearTimeout(timer));
+      document.querySelectorAll("[data-reveal]").forEach((el) => el.removeAttribute("data-reveal"));
+    };
+  }, []);
 }
 
 function useImportedLayout() {
