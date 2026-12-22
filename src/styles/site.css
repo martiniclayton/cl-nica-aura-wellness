@@ -287,7 +287,7 @@
   .animate-in { animation: enter var(--tw-animation-duration,var(--tw-duration,.15s))var(--tw-ease,ease)var(--tw-animation-delay,0s)var(--tw-animation-iteration-count,1)var(--tw-animation-direction,normal)var(--tw-animation-fill-mode,none); }
   
   @media (prefers-reduced-motion: no-preference) {
-  .hero-rise { animation: reveal-up 1s var(--ease-calm) var(--reveal-delay,0s) both; }
+  .hero-rise { animation: hero-rise-up 1s var(--ease-calm) var(--reveal-delay,0s) both; }
   .hero-zoom { animation: hero-zoom 2.5s var(--ease-calm) both; }
 }
   
@@ -1176,8 +1176,18 @@
 @property --tw-exit-translate-y { syntax: "*"; inherits: false; initial-value: 0; }
 :root { --radius: .75rem; --background: oklch(98.2% 0 0); --foreground: oklch(22% .003 197); --card: oklch(100% 0 0); --card-foreground: oklch(22% .003 197); --popover: oklch(100% 0 0); --popover-foreground: oklch(22% .003 197); --primary: oklch(0% 0 0); --primary-foreground: oklch(100% 0 0); --secondary: oklch(96.5% .001 286); --secondary-foreground: oklch(22% .003 197); --muted: oklch(95% 0 0); --muted-foreground: oklch(47% 0 0); --accent: oklch(96.5% .001 286); --accent-foreground: oklch(22% .003 197); --destructive: oklch(50.5% .2 27); --destructive-foreground: oklch(100% 0 0); --border: oklch(90.5% .003 0); --input: oklch(87% .005 0); --ring: oklch(22% .003 197); --chart-1: oklch(64.6% .222 41.116); --chart-2: oklch(60% .118 184.704); --chart-3: oklch(39.8% .07 227.392); --chart-4: oklch(82.8% .189 84.429); --chart-5: oklch(76.9% .188 70.08); --sidebar: oklch(98.2% 0 0); --sidebar-foreground: oklch(22% .003 197); --sidebar-primary: oklch(0% 0 0); --sidebar-primary-foreground: oklch(100% 0 0); --sidebar-accent: oklch(96.5% .001 286); --sidebar-accent-foreground: oklch(22% .003 197); --sidebar-border: oklch(90.5% .003 0); --sidebar-ring: oklch(22% .003 197); --scrim-hero: radial-gradient(ellipse 70% 60% at 50% 52%, oklch(0% 0 0/.56) 0%, oklch(0% 0 0/.36) 100%), linear-gradient(to bottom, oklch(0% 0 0/.4) 0%, oklch(0% 0 0/0) 28%); --scrim-soft: linear-gradient(to top, oklch(0% 0 0/.62), oklch(0% 0 0/.34)); --scrim-strong: linear-gradient(to top, oklch(0% 0 0/.66), oklch(0% 0 0/.56)); --scrim-card: linear-gradient(to top, oklch(0% 0 0/.86) 0%, oklch(0% 0 0/.6) 34%, oklch(0% 0 0/0) 68%); --rating: oklch(79% .16 82); --ease-calm: cubic-bezier(.22, 1, .36, 1); }
 
-@keyframes reveal-up { 
+@keyframes hero-rise-up {
   0% { opacity: 0; transform: translateY(18px); }
+}
+@keyframes reveal-up {
+  0% { opacity: 0; filter: blur(12px); transform: translateY(32px); }
+  100% { opacity: 1; filter: blur(0); transform: translateY(0); }
+}
+@media (max-width: 720px) {
+  @keyframes reveal-up {
+    0% { opacity: 0; filter: blur(8px); transform: translateY(24px); }
+    100% { opacity: 1; filter: blur(0); transform: translateY(0); }
+  }
 }
 @keyframes reveal-mask { 
   0% { clip-path: inset(100% 0px 0px); transform: translateY(18px); }
@@ -1200,7 +1210,7 @@
 
 @media (prefers-reduced-motion:no-preference) {
   .reveal[data-reveal="in"] {
-    animation: reveal-up .9s var(--ease-calm) var(--reveal-delay,0s) both;
+    animation: reveal-up .85s var(--ease-calm) var(--reveal-delay,0s) both; will-change: opacity, filter, transform;
   }
 }
 
